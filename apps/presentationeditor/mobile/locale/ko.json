@@ -33,7 +33,9 @@
       "textResolve": "해결",
       "textSharingSettings": "공유 설정",
       "textTryUndoRedo": "빠른 공동 편집 모드에서 실행 취소 / 다시 실행 기능을 사용할 수 없습니다.",
-      "textUsers": "사용자"
+      "textUsers": "사용자",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "채우기 없음"
@@ -293,7 +295,12 @@
     "textEnterNewFileName": "새 파일 이름을 입력하세요.",
     "textOk": "확인",
     "textRenameFile": "파일 이름 변경",
-    "textSwitchToDesktop": "데스크톱 보기로 전환"
+    "textSwitchToDesktop": "데스크톱 보기로 전환",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -548,7 +555,18 @@
       "textZoomOut": "축소",
       "textZoomRotate": "확대 / 축소 및 회전",
       "txtHeight": "높이",
-      "txtWidth": "너비"
+      "txtWidth": "너비",
+      "textClose": "Close",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "표준 (4 : 3)",
@@ -620,7 +638,25 @@
       "textUnitOfMeasurement": "측정 단위",
       "textUploaded": "업로드 되었습니다",
       "textVersion": "버전",
-      "textVersionHistory": "버전 기록"
+      "textVersionHistory": "버전 기록",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textHelpCenter": "Help Center",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

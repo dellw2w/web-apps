@@ -167,7 +167,9 @@
       "textTryUndoRedo": "Funksionet Zhbëj/Bëj përsëri janë çaktivizuar për modalitetin e bashkë-redaktimit të shpejtë.",
       "textUnderline": "Nënvizim",
       "textUsers": "Përdoruesit",
-      "textWidow": "Dritare e kontrollit"
+      "textWidow": "Dritare e kontrollit",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Pa mbushje"
@@ -426,7 +428,9 @@
     "textWrapText": "Mbështillni tekstin",
     "textYourOption": "Opsioni juaj",
     "txtHeight": "Lartësi",
-    "txtWidth": "Gjerësia"
+    "txtWidth": "Gjerësia",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Koha e konvertimit u tejkalua.",
@@ -832,7 +836,26 @@
     "txtDownloadTxt": "Shkarko TXT",
     "txtIncorrectPwd": "Fjalëkalimi është i gabuar",
     "txtOk": "OK",
-    "txtProtected": "Sapo të futni fjalëkalimin dhe të hapni skedarin, fjalëkalimi aktual do të rivendoset"
+    "txtProtected": "Sapo të futni fjalëkalimin dhe të hapni skedarin, fjalëkalimi aktual do të rivendoset",
+    "textAboutGroup": "About",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "Rinisni tani",
@@ -848,6 +871,11 @@
     "textSwitchedMobileView": "Kaluar në pamjen e telefonit",
     "textSwitchedStandardView": "Kaluar në pamjen standarde",
     "textSwitchToDesktop": "Kaloni në versionin desktop",
-    "warnEmptyRequiredField": "Mbush të gjitha fushat e kërkuara për të dërguar fomularin."
+    "warnEmptyRequiredField": "Mbush të gjitha fushat e kërkuara për të dërguar fomularin.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

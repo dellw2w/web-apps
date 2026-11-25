@@ -66,7 +66,8 @@
     "textTableSize": "حجم الجدول",
     "textWithBlueLinks": "بروابط زرقاء",
     "textWithPageNumbers": "مع أرقام الصفحات",
-    "txtNotUrl": "هذا الحقل يجب ان يحتوي علي رابط بنفس تنسيق\"http://www.example.com\"  "
+    "txtNotUrl": "هذا الحقل يجب ان يحتوي علي رابط بنفس تنسيق\"http://www.example.com\"  ",
+    "textRemovePicture": "Remove picture"
   },
   "Common": {
     "Collaboration": {
@@ -166,7 +167,9 @@
       "textTryUndoRedo": "وظائف الاعادة و التراجع غير مفعلة لوضع التحرير المشترك السريع",
       "textUnderline": "تحته خط",
       "textUsers": "المستخدمون",
-      "textWidow": "التحكم بالنافذة"
+      "textWidow": "التحكم بالنافذة",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "بدون تعبئة"
@@ -415,7 +418,19 @@
     "textWe": "أر",
     "textWrap": "التفاف",
     "textWrappingStyle": "نمط الالتفاف",
-    "textYourOption": "خيارك"
+    "textYourOption": "خيارك",
+    "textBaseline": "Baseline",
+    "textCapitalization": "Capitalization",
+    "textCellOptions": "Cell options",
+    "textCellSize": "Rows & columns size",
+    "textLtrTextDirection": "Left-to-right",
+    "textRtlTextDirection": "Right-to-left",
+    "textTextDirection": "Text Direction",
+    "textWrapText": "Wrap Text",
+    "txtHeight": "Height",
+    "txtWidth": "Width",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "استغرق التحويل وقتا طويلا تم تجاوز المهلة",
@@ -479,7 +494,11 @@
     "uploadDocSizeMessage": "تم تجاوز الحد الأقصى المسموح به لحجم الملف",
     "uploadImageExtMessage": "امتداد صورة غير معروف",
     "uploadImageFileCountMessage": "لم يتم رفع أية صور.",
-    "uploadImageSizeMessage": "حجم الصورة كبير للغاية. اقصى حجم هو 25 ميغابايت"
+    "uploadImageSizeMessage": "حجم الصورة كبير للغاية. اقصى حجم هو 25 ميغابايت",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "جار تحميل البيانات...",
@@ -518,7 +537,8 @@
     "txtEditingMode": "بدء وضع التحرير...",
     "uploadImageTextText": "جار رفع الصورة...",
     "uploadImageTitleText": "رفع الصورة...",
-    "waitText": "الرجاء الانتظار..."
+    "waitText": "الرجاء الانتظار...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "خطأ",
@@ -666,7 +686,11 @@
     "warnNoLicense": "لقد وصلت إلى الحد الأقصى من الاتصالات المتزامنة لـ%1محررات.هذا المستند سيكون للقراءة فقط. تواصل مع %1 فريق المبيعات لتطوير الشروط الشخصية",
     "warnNoResources": "لا يحتوي خادم %1 على موارد كافية لفتح هذا المستند للتحرير. سيتم فتح هذا المستند للعرض فقط.",
     "warnNoLicenseUsers": "لقد وصلت إلى الحد الأقصى من عدد المستخدمين لـ %1. تواصل مع فريق المبيعات لتطوير الشروط الشخصية",
-    "warnProcessRightsChange": "ليس لديك إذن تعديل هذا الملف"
+    "warnProcessRightsChange": "ليس لديك إذن تعديل هذا الملف",
+    "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "titleReadOnly": "Read-Only Mode",
+    "txtSignedForm": "This document has been signed and cannot be edited."
   },
   "Settings": {
     "advDRMOptions": "ملف محمي",
@@ -806,7 +830,32 @@
     "txtDownloadTxt": "تحميل النص",
     "txtIncorrectPwd": "كلمة السر غير صحيحة",
     "txtOk": "موافق",
-    "txtProtected": "بمجرد ادخالك كلمة المرور و فتح الملف ,سيتم اعادة انشاء كلمة المرور للملف"
+    "txtProtected": "بمجرد ادخالك كلمة المرور و فتح الملف ,سيتم اعادة انشاء كلمة المرور للملف",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textDrawing": "Drawing",
+    "textHelpCenter": "Help Center",
+    "textHyphenation": "Hyphenation",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "إعادة التشغيل الآن",
@@ -822,6 +871,11 @@
     "textSwitchedMobileView": "تم التبديل إلى عرض المحمول",
     "textSwitchedStandardView": "تم التبديل إلى العرض القياسي",
     "textSwitchToDesktop": "التحويل إلى وضع سطح المكتب",
-    "warnEmptyRequiredField": "قم بملء كل الحقول المطلوبة لارسال  الاستمارة."
+    "warnEmptyRequiredField": "قم بملء كل الحقول المطلوبة لارسال  الاستمارة.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

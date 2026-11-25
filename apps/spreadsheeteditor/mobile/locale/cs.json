@@ -33,7 +33,9 @@
       "textResolve": "Vyřešit",
       "textSharingSettings": "Nastavení sdílení",
       "textTryUndoRedo": "Funkce Zpět/Znovu jsou vypnuty pro rychlý režim spolupráce.",
-      "textUsers": "Uživatelé"
+      "textUsers": "Uživatelé",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Vlastní barvy",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "Nezobrazovat znovu",
     "textOk": "OK",
     "txtWarnUrl": "Kliknutí na tento odkaz může být škodlivé pro Vaše zařízení a Vaše data. Toto umístění může být nebezpečné:<br>{0}<br>Jste si jistí, že chcete pokračovat?",
-    "warnMergeLostData": "Ve sloučené buňce budou zachována pouze data z původní levé horní buňky.<br>Opravdu chcete pokračovat?"
+    "warnMergeLostData": "Ve sloučené buňce budou zachována pouze data z původní levé horní buňky.<br>Opravdu chcete pokračovat?",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -382,7 +389,10 @@
     "uploadDocSizeMessage": "Překročena maximální velikost dokumentu.",
     "uploadImageExtMessage": "Neznámý formát obrázku.",
     "uploadImageFileCountMessage": "Nenahrány žádné obrázky.",
-    "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB."
+    "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "Heslo",
@@ -426,7 +436,8 @@
     "txtEditingMode": "Nastavit režim úprav…",
     "uploadImageTextText": "Nahrávání obrázku...",
     "uploadImageTitleText": "Nahrávání obrázku",
-    "waitText": "Čekejte prosím..."
+    "waitText": "Čekejte prosím...",
+    "changesSaved": "All changes saved"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Varování",
@@ -453,7 +464,8 @@
     "textTabColor": "Barva záložky",
     "textUnhide": "Odkrýt",
     "textWarnDeleteSheet": "List může obsahovat data. Pokračovat v operaci? ",
-    "warnAddSheetCsv": "Formát CSV nepodporuje ukládání souboru s více listy.<br>Bude uložen pouze aktivní list. Pro zachování celého všech listů zvolte jiný formát."
+    "warnAddSheetCsv": "Formát CSV nepodporuje ukládání souboru s více listy.<br>Bude uložen pouze aktivní list. Pro zachování celého všech listů zvolte jiný formát.",
+    "textUnhideSheets": "Unhide sheets"
   },
   "Toolbar": {
     "btnRestartNow": "Restartovat nyní",
@@ -465,7 +477,12 @@
     "textEnterNewFileName": "Zadejte nový název souboru",
     "textOk": "OK",
     "textRenameFile": "Přejmenovat soubor",
-    "textSwitchToDesktop": "Přepnout na desktopový režim"
+    "textSwitchToDesktop": "Přepnout na desktopový režim",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -531,7 +548,12 @@
       "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\"",
       "txtSorting": "Řazení",
       "txtSortSelected": "Seřadit vybrané",
-      "txtYes": "Ano"
+      "txtYes": "Ano",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "Varování",
@@ -739,7 +761,24 @@
       "textYen": "Jen",
       "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\"",
       "txtSortHigh2Low": "Seřadit od nejvyššího po nejnižší",
-      "txtSortLow2High": "Seřadit od nejnižšího po nejvyšší"
+      "txtSortLow2High": "Seřadit od nejnižšího po nejvyšší",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "Vyberte možnosti CSV",
@@ -899,7 +938,28 @@
       "txtZhtw": "Čínština (Tradiční)",
       "warnDownloadAs": "Pokud budete pokračovat v ukládání v tomto formátu, vše kromě textu bude ztraceno.<br>Opravdu chcete pokračovat?",
       "warnDownloadCsv": "Formát CSV nepodporuje ukládání souboru s více listy a všech prvků kromě textu.<br>Pro uložení pouze vybraného listu do CSV, klikněte na OK.<br>Pro uložení celého sešitu a všech jeho vlastností klikněte na Zrušit a vyberte jiný formát.",
-      "warnDownloadOds": "Uložení tohoto souboru může způsobit ztrátu některých vzorců, formátování buněk nebo vložených objektů kvůli omezené podpoře vybraného formátu.<br>Chcete pokračovat?"
+      "warnDownloadOds": "Uložení tohoto souboru může způsobit ztrátu některých vzorců, formátování buněk nebo vložených objektů kvůli omezené podpoře vybraného formátu.<br>Chcete pokračovat?",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textOpenLocation": "Open location",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

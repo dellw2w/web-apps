@@ -167,7 +167,9 @@
       "textTryUndoRedo": "Desegin/Berregin funtzioak desgaituta daude batera azkar editatzeko moduan.",
       "textUnderline": "Azpimarra",
       "textUsers": "Erabiltzaileak",
-      "textWidow": "Lerro solteen kontrola"
+      "textWidow": "Lerro solteen kontrola",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Betegarririk ez"
@@ -423,7 +425,12 @@
     "textWrap": "Doikuntza",
     "textWrappingStyle": "Egokitze-estiloa",
     "textYourOption": "Zure aukera",
-    "txtHeight": "Altuera"
+    "txtHeight": "Altuera",
+    "textCapitalization": "Capitalization",
+    "textWrapText": "Wrap Text",
+    "txtWidth": "Width",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Bihurketaren denbora-muga gainditu da.",
@@ -486,7 +493,12 @@
     "uploadDocSizeMessage": "Dokumentuaren gehienezko tamaina gainditu da.",
     "uploadImageExtMessage": "Irudi-formatu ezezaguna.",
     "uploadImageFileCountMessage": "Ez da irudirik kargatu.",
-    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da."
+    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da.",
+    "errorEditProtectedRange": "You are not allowed to edit this selection because it is protected.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing.",
+    "errorPDFFormsLocked": "The action cannot be performed as it causes changes in locked forms.",
+    "errorSaveWatermark": "This file contains a watermark image linked to another domain.<br>To make it visible in PDF, update the watermark image so it links from the same domain as your document, or upload it from your computer."
   },
   "LongActions": {
     "applyChangesTextText": "Datuak kargatzen...",
@@ -524,7 +536,9 @@
     "txtEditingMode": "Ezarri edizio modua...",
     "uploadImageTextText": "Irudia kargatzen...",
     "uploadImageTitleText": "Irudia kargatzen",
-    "waitText": "Mesedez, itxaron..."
+    "waitText": "Mesedez, itxaron...",
+    "changesSaved": "All changes saved",
+    "savingText": "Submitting"
   },
   "Main": {
     "criticalErrorTitle": "Errorea",
@@ -619,7 +633,17 @@
       "X Axis": "X ardatza XAS",
       "Y Axis": "Y ardatza",
       "Your text here": "Zure testua hemen",
-      "Zero Divide": "Zatitzailea zero"
+      "Zero Divide": "Zatitzailea zero",
+      "Marquee": "Marquee",
+      "Median": "Median",
+      "Slipstream": "Slipstream",
+      "Strong": "Strong",
+      "Subtle Emphasis": "Subtle emphasis",
+      "Subtle Reference": "Subtle reference",
+      "Violet": "Violet",
+      "Violet II": "Violet II",
+      "Yellow": "Yellow",
+      "Yellow Orange": "Yellow Orange"
     },
     "textAnonymous": "Anonimoa",
     "textBuyNow": "Bisitatu webgunea",
@@ -662,7 +686,11 @@
     "warnNoLicense": "Aldibereko %1 editoreren konexio-mugara iritsi zara. Dokumentu hau ikusteko bakarrik irekiko da. Jarri harremanetan %1 salmenta taldearekin eguneraketa pertsonalaren baldintzak jakiteko.",
     "warnNoResources": "%1 zerbitzariak ez du baliabide nahikorik dokumentu hau editatzeko irekitzeko. Dokumentu hau soilik ikusteko irekiko da.",
     "warnNoLicenseUsers": "Aldi bereko %1 editoreren konexio-mugara iritsi zara. Jarri harremanetan %1 salmenta taldearekin mailaz igotzeko baldintzak ezagutzeko.",
-    "warnProcessRightsChange": "Ez duzu fitxategi hau editatzeko baimenik."
+    "warnProcessRightsChange": "Ez duzu fitxategi hau editatzeko baimenik.",
+    "textConvertForm": "Download file as PDF to save the form in the format ready for filling.",
+    "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "txtSignedForm": "This document has been signed and cannot be edited."
   },
   "Settings": {
     "advDRMOptions": "Babestutako fitxategia",
@@ -804,7 +832,30 @@
     "txtDownloadTxt": "Deskargatu TXT",
     "txtIncorrectPwd": "Pasahitza ez da zuzena",
     "txtOk": "Ados",
-    "txtProtected": "Behin pasahitza sartu eta fitxategia ireki duzula, uneko pasahitza berrezarri egingo da"
+    "txtProtected": "Behin pasahitza sartu eta fitxategia ireki duzula, uneko pasahitza berrezarri egingo da",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHyphenation": "Hyphenation",
+    "textHeadings": "Headings",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnSend": "Bidali",
@@ -818,6 +869,13 @@
     "textRenameFile": "Berrizendatu fitxategia",
     "textSwitchedMobileView": "Mugikorreko ikuspegira aldatu da",
     "textSwitchedStandardView": "Ikuspegi estandarrera aldatu da",
-    "warnEmptyRequiredField": "Bete derrigorrezko eremu guztiak formularioa bidaltzeko."
+    "warnEmptyRequiredField": "Bete derrigorrezko eremu guztiak formularioa bidaltzeko.",
+    "btnRestartNow": "Restart now",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data",
+    "textSwitchToDesktop": "Switch to Desktop"
   }
 }

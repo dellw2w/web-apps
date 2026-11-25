@@ -33,7 +33,9 @@
       "textResolve": "解決する",
       "textSharingSettings": "共有設定",
       "textTryUndoRedo": "高速で共同な編集モードでは、元に戻す/やり直し機能が無効になります。",
-      "textUsers": "ユーザー"
+      "textUsers": "ユーザー",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "ユーザー設定の色",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "再度表示しない",
     "textOk": "OK",
     "txtWarnUrl": "このリンクをクリックすると、デバイスやデータに損害を与える可能性があります。この場所は安全でない可能性があります：<br>{0}<br>続行しますか？",
-    "warnMergeLostData": "セルを結合すると、左上の値のみが保持され、他のセルの値は破棄されます。<br>続行してもよろしいです？"
+    "warnMergeLostData": "セルを結合すると、左上の値のみが保持され、他のセルの値は破棄されます。<br>続行してもよろしいです？",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -384,7 +391,8 @@
     "uploadDocSizeMessage": "文書の最大サイズ制限を超えています。",
     "uploadImageExtMessage": "不明なイメージ形式",
     "uploadImageFileCountMessage": "アップロードしたイメージがない",
-    "uploadImageSizeMessage": "イメージのサイズの上限が超えさせました。サイズの上限が２５MB。"
+    "uploadImageSizeMessage": "イメージのサイズの上限が超えさせました。サイズの上限が２５MB。",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "パスワード",
@@ -469,7 +477,12 @@
     "textEnterNewFileName": "新しいファイル名を入力する",
     "textOk": "OK",
     "textRenameFile": "ファイル名の変更",
-    "textSwitchToDesktop": "デスクトップ版に切り替える"
+    "textSwitchToDesktop": "デスクトップ版に切り替える",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -535,7 +548,12 @@
       "txtNotUrl": "このフィールドは、「http://www.example.com」の形式のURLである必要があります。",
       "txtSorting": "並べ替え中",
       "txtSortSelected": "選択したを並べ替える",
-      "txtYes": "はい"
+      "txtYes": "はい",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": " 警告",
@@ -743,7 +761,24 @@
       "textYen": "円",
       "txtNotUrl": "このフィールドは、「http://www.example.com」の形式のURLである必要があります。",
       "txtSortHigh2Low": " 大きい順に並べ替えます",
-      "txtSortLow2High": "小さい順に並べ替えます。"
+      "txtSortLow2High": "小さい順に並べ替えます。",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "CSVオプションを選択する",
@@ -906,7 +941,25 @@
       "txtZhtw": "中国語（繁体字）",
       "warnDownloadAs": "この形式で保存する続けば、テクスト除いて全てが失います。続けてもよろしいですか？",
       "warnDownloadCsv": "CSV形式では、複数シートを含むファイルやテキスト以外の全要素の保存はサポートされていません。<br>アクティブなシートのみをCSVに保存するには、[OK]をクリックしてください。<br>スプレッドシート全体と全機能を保存するには、[キャンセル]をクリックし、別の形式を選択してください。",
-      "warnDownloadOds": "このファイルを保存すると、サポートされている形式の制限により、一部の数式、セルの書式設定、または埋め込みオブジェクトが失われる可能性があります。<br>続行してもよろしいですか？"
+      "warnDownloadOds": "このファイルを保存すると、サポートされている形式の制限により、一部の数式、セルの書式設定、または埋め込みオブジェクトが失われる可能性があります。<br>続行してもよろしいですか？",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

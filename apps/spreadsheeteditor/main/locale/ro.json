@@ -5402,5 +5402,19 @@
   "SSE.Views.FormatRulesEditDlg.textPointColor": "Culoare",
   "SSE.Controllers.Main.confirmXlsFormatLimit": "Acest registru de lucru conține date care depășesc limitele de rânduri și coloane ale formatului XLS (65.536 de rânduri, 256 de coloane). Aceste date vor fi pierdute la salvare.",
   "SSE.Views.ImageSettings.textRotate": "Rotire",
-  "SSE.Views.ShapeSettings.textRotate": "Rotire"
+  "SSE.Views.ShapeSettings.textRotate": "Rotire",
+  "SSE.Views.DocumentHolder.txtHideRow": "Hide row",
+  "SSE.Views.DocumentHolder.txtHideRows": "Hide rows",
+  "SSE.Views.DocumentHolder.txtHideAllRows": "Hide all rows",
+  "SSE.Views.DocumentHolder.txtHideColumn": "Hide column",
+  "SSE.Views.DocumentHolder.txtHideColumns": "Hide columns",
+  "SSE.Views.DocumentHolder.txtHideAllColumns": "Hide all columns",
+  "SSE.Views.DocumentHolder.txtShowRow": "Show row",
+  "SSE.Views.DocumentHolder.txtShowRows": "Show rows {0}",
+  "SSE.Views.DocumentHolder.txtShowAllRows": "Show all rows",
+  "SSE.Views.DocumentHolder.txtShowSelectedRows": "Show selected rows",
+  "SSE.Views.DocumentHolder.txtShowColumn": "Show column",
+  "SSE.Views.DocumentHolder.txtShowColumns": "Show columns {0}",
+  "SSE.Views.DocumentHolder.txtShowAllColumns": "Show all columns",
+  "SSE.Views.DocumentHolder.txtShowSelectedColumns": "Show selected columns"
 }

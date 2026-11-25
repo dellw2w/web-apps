@@ -33,7 +33,9 @@
       "textResolve": "Реши",
       "textSharingSettings": "Подешавања дељења",
       "textTryUndoRedo": "Поништи/Понови функције су онемогућене за Брзи режим заједничког уређивања.",
-      "textUsers": "Корисници"
+      "textUsers": "Корисници",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Без пуњења"
@@ -180,13 +182,17 @@
       "warnNoLicense": "Достигли сте лимит за истовремене конекције за %1 уреднике. Овај документ ће бити отворен само за приказ. Контактирајте %1 тим за продају за личне услове надоградње.",
       "warnNoResources": "Сервер %1 нема довољно ресурса да отвори овај документ за уређивање. Овај документ биће отворен само за прегледање.",
       "warnNoLicenseUsers": "Достигли сте кориснички лимит за %1 уреднике. Контактирајте %1 тим за продају за личне услове надоградње.",
-      "warnProcessRightsChange": "Немате дозволу да уређујете овај фајл."
+      "warnProcessRightsChange": "Немате дозволу да уређујете овај фајл.",
+      "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "titleReadOnly": "Read-Only Mode"
     }
   },
   "Draw": {
     "textColor": "Боја",
     "textCustomColor": "Прилагођена боја",
-    "textOpacity": "Непрозирност"
+    "textOpacity": "Непрозирност",
+    "textLineSize": "Line size"
   },
   "Error": {
     "convertationTimeoutText": "Временско ограничење преобраћања прекорачено.",
@@ -238,7 +244,11 @@
     "unknownErrorText": "Непозната грешка.",
     "uploadImageExtMessage": "Непознати формат слике.",
     "uploadImageFileCountMessage": "Нема отпремљених слика.",
-    "uploadImageSizeMessage": "Слика је превелика. Максимум величина је 25 МБ."
+    "uploadImageSizeMessage": "Слика је превелика. Максимум величина је 25 МБ.",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Учитавање података...",
@@ -272,7 +282,8 @@
     "txtEditingMode": "Подеси режим уређивања...",
     "uploadImageTextText": "Отпремљивање слике...",
     "uploadImageTitleText": "Отпремљивање слике",
-    "waitText": "Молимо, сачекајте..."
+    "waitText": "Молимо, сачекајте...",
+    "changesSaved": "All changes saved"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Имате несачуване промене у овом документу. Кликните 'Остани на овој страници' да сачекате на ауточување. Кликните 'Напусти ову страницу' да одбаците све несачуване промене.",
@@ -282,7 +293,14 @@
     "textCloseHistory": "Затвори Историју",
     "textEnterNewFileName": "Унеси ново име фајла",
     "textOk": "OK",
-    "textRenameFile": "Преименуј фајл"
+    "textRenameFile": "Преименуј фајл",
+    "btnRestartNow": "Restart now",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data",
+    "textSwitchToDesktop": "Switch to Desktop"
   },
   "View": {
     "Add": {
@@ -325,7 +343,8 @@
       "textSlideNumber": "Број слајда",
       "textTable": "Табела",
       "textTableSize": "Табела величина",
-      "txtNotUrl": "Ово поље би требало да буде URL у \"http://www.example.com\" формату"
+      "txtNotUrl": "Ово поље би требало да буде URL у \"http://www.example.com\" формату",
+      "textDrawing": "Drawing"
     },
     "Edit": {
       "notcriticalErrorTitle": "Упозорење",
@@ -521,7 +540,33 @@
       "textZoomOut": "Зумирај споља",
       "textZoomRotate": "Зумирај и ротирај",
       "txtHeight": "Висина",
-      "txtWidth": "Ширина"
+      "txtWidth": "Ширина",
+      "textBoxZoom": "Box Zoom",
+      "textCapitalization": "Capitalization",
+      "textCenter": "From Center",
+      "textChecker": "Checker",
+      "textClose": "Close",
+      "textComb": "Comb",
+      "textDissolve": "Dissolve",
+      "textDoors": "Doors",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textGallery": "Gallery",
+      "textHoneycomb": "Honeycomb",
+      "textOrbit": "Orbit",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textResetBackground": "Reset background",
+      "textRipple": "Ripple",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "textSwitch": "Switch",
+      "textVortex": "Vortex",
+      "textWindow": "Window",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "Стандардно (4:3)",
@@ -589,7 +634,29 @@
       "textUnitOfMeasurement": "Јединица мере",
       "textUploaded": "Отпремљено",
       "textVersion": "Верзија",
-      "textVersionHistory": "Историја верзија"
+      "textVersionHistory": "Историја верзија",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textHelpCenter": "Help Center",
+      "textLoopSlideshow": "Loop slideshow",
+      "textOpenLocation": "Open location",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

@@ -167,7 +167,9 @@
       "textTryUndoRedo": "在快速共同編輯模式下，撤消/重做功能被禁用。",
       "textUnderline": "底線",
       "textUsers": "使用者",
-      "textWidow": "遺留文字控制"
+      "textWidow": "遺留文字控制",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "無填滿"
@@ -423,7 +425,12 @@
     "textWrapText": "包覆文字",
     "textYourOption": "您的選擇",
     "txtHeight": "\n高度",
-    "txtWidth": "寬度"
+    "txtWidth": "寬度",
+    "textLtrTextDirection": "Left-to-right",
+    "textRtlTextDirection": "Right-to-left",
+    "textTextDirection": "Text Direction",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "轉換逾時。",
@@ -489,7 +496,9 @@
     "uploadDocSizeMessage": "超出最大文檔大小限制。",
     "uploadImageExtMessage": "圖片格式未知。",
     "uploadImageFileCountMessage": "無上傳圖片。",
-    "uploadImageSizeMessage": "圖像超出最大大小限制。最大為25MB。"
+    "uploadImageSizeMessage": "圖像超出最大大小限制。最大為25MB。",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "載入資料中...",
@@ -528,7 +537,8 @@
     "txtEditingMode": "設定編輯模式...",
     "uploadImageTextText": "正在上傳圖片...",
     "uploadImageTitleText": "上傳圖片中",
-    "waitText": "請耐心等待..."
+    "waitText": "請耐心等待...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "錯誤",
@@ -821,7 +831,31 @@
     "txtDownloadTxt": "下載 TXT",
     "txtIncorrectPwd": "密碼錯誤",
     "txtOk": "確定",
-    "txtProtected": "在您輸入密碼並且開啟文件後，目前使用的密碼會被重設。"
+    "txtProtected": "在您輸入密碼並且開啟文件後，目前使用的密碼會被重設。",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHyphenation": "Hyphenation",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "立即重啟",
@@ -837,6 +871,11 @@
     "textSwitchedMobileView": "切換至行動版檢視",
     "textSwitchedStandardView": "切換至標準版檢視",
     "textSwitchToDesktop": "切換至桌面版",
-    "warnEmptyRequiredField": "填寫所有必填欄位以傳送表單。"
+    "warnEmptyRequiredField": "填寫所有必填欄位以傳送表單。",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

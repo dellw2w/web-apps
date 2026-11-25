@@ -87,6 +87,10 @@ define([
                         if (me.header && me.header.btnPrintQuick)
                             me.header.btnPrintQuick[value ? 'show' : 'hide']();*/
                     },
+                    'render:after' : function (toolbar) {
+                        // 工具栏每次重绘后都要把右侧功能区移回标题行（重绘会重建 DOM）
+                        me.moveHeaderRightPanel();
+                    },
                     'view:compact'  : function (toolbar, state) {
                         me.viewport.vlayout.getItem('toolbar').height = state ?
                                 Common.Utils.InternalSettings.get('toolbar-height-compact') : Common.Utils.InternalSettings.get('toolbar-height-normal');
@@ -215,6 +219,11 @@ define([
                     toolbar = me.getApplication().getController('Toolbar').getView();
                     toolbar.btnCollabChanges = me.header.btnSave;
                 }
+
+                // 把工具栏右侧功能区（编辑/搜索/查看用户等）整体移到标题行右侧
+                me.moveHeaderRightPanel();
+                setTimeout(_.bind(me.moveHeaderRightPanel, me), 0);
+                setTimeout(_.bind(me.moveHeaderRightPanel, me), 300);
             }
 
             me.header.btnSearch.on('toggle', me.onSearchToggle.bind(this));
@@ -231,6 +240,28 @@ define([
         },
 
         onAppReady: function (config) {
+            this.moveHeaderRightPanel();
+        },
+
+        /**
+         * 二级标题模式下，把工具栏右侧功能区（编辑/搜索/查看用户等）
+         * 移动到标题行（原头像所在的那一行）的右侧。
+         * 可重复调用：只有当工具栏里出现了新的功能区节点时才移动，
+         * 并清掉标题行里上一次遗留下来的旧节点（工具栏重绘会重建它们）。
+         */
+        moveHeaderRightPanel: function() {
+            var $docTitle = $('#app-title #box-document-title');
+            if (!$docTitle.length)
+                return;
+
+            var $panel = $('.box-tabs > .extra.right > section').first();
+            if (!$panel.length)
+                return;
+
+            // 工具栏重绘后旧面板已经失效，先移除，避免出现两份按钮
+            $docTitle.children('.moved-to-title').remove();
+
+            $panel.addClass('moved-to-title').appendTo($docTitle);
         },
 
         onLayoutChanged: function(area) {

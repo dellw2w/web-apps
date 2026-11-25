@@ -142,7 +142,7 @@ define([
                 this.BorderSize = {ptValue: record.value, pxValue: record.pxValue};
                 this.tableStyler.setVirtualBorderSize(this.BorderSize.pxValue);
             }, this));
-            var rec = this.cmbBorderSize.store.at(2);
+            var rec = this.cmbBorderSize.store.at(3);
             this.cmbBorderSize.setValue(rec.get('value'));
             this.BorderSize = {ptValue: rec.get('value'), pxValue: rec.get('pxValue')};
 

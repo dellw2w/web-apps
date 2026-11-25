@@ -123,7 +123,9 @@
     "unknownErrorText": "Neznámá chyba.",
     "uploadImageExtMessage": "Neznámý formát obrázku.",
     "uploadImageFileCountMessage": "Žádné obrázky nenahrány.",
-    "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB."
+    "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Načítání dat...",
@@ -214,7 +216,8 @@
       "textVersion": "Verze",
       "textVisioInfo": "Prohlížeč diagramů - Informace",
       "textVisioSettings": "Prohlížeč diagramů - Nastavení",
-      "textVisioTitle": "Prohlížeč diagramů - Název"
+      "textVisioTitle": "Prohlížeč diagramů - Název",
+      "textOpenLocation": "Open location"
     }
   }
 }

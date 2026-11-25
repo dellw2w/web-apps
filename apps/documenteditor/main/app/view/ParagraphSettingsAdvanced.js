@@ -49,7 +49,7 @@ define([
     DE.Views.ParagraphSettingsAdvanced = Common.Views.AdvancedSettingsWindow.extend(_.extend({
         options: {
             contentWidth: 370,
-            contentHeight: 340,
+            contentHeight: 380,
             toggleGroup: 'paragraph-adv-settings-group',
             storageName: 'de-para-settings-adv-category'
         },
@@ -83,8 +83,20 @@ define([
             this.Margins = undefined;
             this.FirstLine = undefined;
             this.LeftIndent = undefined;
+            this.RightIndent = undefined;
+            this.LeftChars = null;
+            this.RightChars = null;
+            this.FirstLineChars = null;
+            this.HangingChars = null;
             this.Spacing = null;
             this.spinners = [];
+            var defIndentUnit = this.getDefaultIndentUnit();
+            this._indentUnits = {
+                left    : defIndentUnit,
+                right   : defIndentUnit,
+                // 特殊格式（首行缩进/悬挂缩进）默认以「字符」为单位
+                special : 'char'
+            };
 
             this.tableStylerRows = this.options.tableStylerRows;
             this.tableStylerColumns = this.options.tableStylerColumns;
@@ -108,6 +120,14 @@ define([
                 {displayValue: this.textHanging, value: c_paragraphSpecial.HANGING, defaultValue: 12.7}
             ];
             this.CurSpecial = undefined;
+
+            this._arrUnitsIndent = [
+                {displayValue: this.textUnitPt,   value: 'pt'},
+                {displayValue: this.textUnitInch, value: 'in'},
+                {displayValue: this.textUnitCm,   value: 'cm'},
+                {displayValue: this.textUnitMm,   value: 'mm'},
+                {displayValue: this.textUnitChar, value: 'char'}
+            ];
 
             this._arrTextAlignment = [
                 {displayValue: this.textTabLeft, value: c_paragraphTextAlignment.LEFT},
@@ -154,10 +174,10 @@ define([
             this.numIndentsLeft = new Common.UI.MetricSpinner({
                 el: $('#paragraphadv-spin-indent-left'),
                 step: .1,
-                width: 85,
-                defaultUnit : "cm",
+                width: 70,
+                defaultUnit : "",
                 defaultValue : 0,
-                value: '0 cm',
+                value: '0',
                 maxValue: 55.87,
                 minValue: -55.87
             });
@@ -165,7 +185,11 @@ define([
                 if (this._changedProps) {
                     if (this._changedProps.get_Ind()===null || this._changedProps.get_Ind()===undefined)
                         this._changedProps.put_Ind(new Asc.asc_CParagraphInd());
-                    this._changedProps.get_Ind().put_Left(Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
+                    this._changedProps.get_Ind().put_Left(this._indentToMM(field.getNumberValue(), this._indentUnits.left));
+                    if (this._indentUnits.left === 'char')
+                        this._changedProps.get_Ind().put_LeftChars(Math.max(0, Math.round(field.getNumberValue() * 100)));
+                    else
+                        this._changedProps.get_Ind().put_LeftChars(null);
                 }
             }, this));
             this.spinners.push(this.numIndentsLeft);
@@ -173,10 +197,10 @@ define([
             this.numIndentsRight = new Common.UI.MetricSpinner({
                 el: $('#paragraphadv-spin-indent-right'),
                 step: .1,
-                width: 85,
-                defaultUnit : "cm",
+                width: 70,
+                defaultUnit : "",
                 defaultValue : 0,
-                value: '0 cm',
+                value: '0',
                 maxValue: 55.87,
                 minValue: -55.87
             });
@@ -184,7 +208,11 @@ define([
                 if (this._changedProps) {
                     if (this._changedProps.get_Ind()===null || this._changedProps.get_Ind()===undefined)
                         this._changedProps.put_Ind(new Asc.asc_CParagraphInd());
-                    this._changedProps.get_Ind().put_Right(Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
+                    this._changedProps.get_Ind().put_Right(this._indentToMM(field.getNumberValue(), this._indentUnits.right));
+                    if (this._indentUnits.right === 'char')
+                        this._changedProps.get_Ind().put_RightChars(Math.max(0, Math.round(field.getNumberValue() * 100)));
+                    else
+                        this._changedProps.get_Ind().put_RightChars(null);
                 }
             }, this));
             this.spinners.push(this.numIndentsRight);
@@ -269,6 +297,16 @@ define([
                 }
             }, this));
 
+            this.chSnapToGrid = new Common.UI.CheckBox({
+                el: $('#paragraphadv-checkbox-snap-to-grid'),
+                labelText: this.strSnapToGrid
+            });
+            this.chSnapToGrid.on('change', _.bind(function(field, newValue, oldValue, eOpts){
+                if (this._changedProps) {
+                    this._changedProps.asc_putSnapToGrid(field.getValue()=='checked');
+                }
+            }, this));
+
             this.cmbSpecial = new Common.UI.ComboBox({
                 el: $('#paragraphadv-spin-special'),
                 cls: 'input-group-nr',
@@ -284,15 +322,51 @@ define([
             this.numSpecialBy = new Common.UI.MetricSpinner({
                 el: $('#paragraphadv-spin-special-by'),
                 step: .1,
-                width: 85,
-                defaultUnit : "cm",
+                width: 60,
+                defaultUnit : "",
                 defaultValue : 0,
-                value: '0 cm',
+                value: '0',
                 maxValue: 55.87,
                 minValue: 0
             });
             this.spinners.push(this.numSpecialBy);
             this.numSpecialBy.on('change', _.bind(this.onFirstLineChange, this));
+
+            this.cmbUnitIndentLeft = new Common.UI.ComboBox({
+                el: $('#paragraphadv-unit-indent-left'),
+                cls: 'unit-combo',
+                editable: false,
+                data: this._arrUnitsIndent,
+                style: 'width: 50px;',
+                menuStyle   : 'min-width: 60px;',
+                takeFocusOnClose: true
+            });
+            this.cmbUnitIndentLeft.setValue(this._indentUnits.left);
+            this.cmbUnitIndentLeft.on('selected', _.bind(this.onIndentUnitSelect, this, 'left'));
+
+            this.cmbUnitIndentRight = new Common.UI.ComboBox({
+                el: $('#paragraphadv-unit-indent-right'),
+                cls: 'unit-combo',
+                editable: false,
+                data: this._arrUnitsIndent,
+                style: 'width: 50px;',
+                menuStyle   : 'min-width: 60px;',
+                takeFocusOnClose: true
+            });
+            this.cmbUnitIndentRight.setValue(this._indentUnits.right);
+            this.cmbUnitIndentRight.on('selected', _.bind(this.onIndentUnitSelect, this, 'right'));
+
+            this.cmbUnitSpecialBy = new Common.UI.ComboBox({
+                el: $('#paragraphadv-unit-special-by'),
+                cls: 'unit-combo',
+                editable: false,
+                data: this._arrUnitsIndent,
+                style: 'width: 50px;',
+                menuStyle   : 'min-width: 60px;',
+                takeFocusOnClose: true
+            });
+            this.cmbUnitSpecialBy.setValue(this._indentUnits.special);
+            this.cmbUnitSpecialBy.on('selected', _.bind(this.onIndentUnitSelect, this, 'special'));
 
             this.cmbTextAlignment = new Common.UI.ComboBox({
                 el: $('#paragraphadv-spin-text-alignment'),
@@ -397,7 +471,7 @@ define([
                 style: "width: 93px;",
                 takeFocusOnClose: true
             });
-            var rec = this.cmbBorderSize.store.at(2);
+            var rec = this.cmbBorderSize.store.at(3);
             this.BorderSize = {ptValue: rec.get('value'), pxValue: rec.get('pxValue')};
             this.cmbBorderSize.setValue(this.BorderSize.ptValue);
             this.cmbBorderSize.on('selected', _.bind(this.onBorderSizeSelect, this));
@@ -538,6 +612,28 @@ define([
                 }
             }, this));
             this.spinners.push(this.numPosition);
+
+            this.numScale = new Common.UI.MetricSpinner({
+                el: $('#paragraphadv-spin-compressText'),
+                step: 1,
+                width: 90,
+                defaultUnit : "%",
+                defaultValue : 100,
+                value: '100 %',
+                maxValue: 600,
+                minValue: 1
+            });
+            this.numScale.on('change', _.bind(function(field, newValue, oldValue, eOpts){
+                var v = field.getNumberValue();
+                if (this._changedProps) {
+                    this._changedProps.put_CompressText(v);
+                }
+                if (this.api && !this._noApply) {
+                    var properties = (this._originalProps) ? this._originalProps : new Asc.asc_CParagraphProperty();
+                    properties.put_CompressText(v);
+                    this.api.SetDrawImagePlaceParagraph('paragraphadv-font-img', properties);
+                }
+            }, this));
 
             this._arrLigatures = [
                 {displayValue: this.textNone, value: Asc.LigaturesType.None},
@@ -766,10 +862,10 @@ define([
         getFocusedComponents: function() {
             return this.btnsCategory.concat([
                 this.cmbTextAlignment, this.cmbOutlinelevel, this.numIndentsLeft, this.numIndentsRight, this.cmbSpecial, this.numSpecialBy,
-                this.numSpacingBefore, this.numSpacingAfter, this.cmbLineRule, this.numLineHeight, this.chAddInterval, this.rbDirLtr, this.rbDirRtl, // 0 tab
+                this.numSpacingBefore, this.numSpacingAfter, this.cmbLineRule, this.numLineHeight, this.chAddInterval, this.chSnapToGrid, this.rbDirLtr, this.rbDirRtl, // 0 tab
                 this.chBreakBefore, this.chKeepLines, this.chOrphan, this.chKeepNext, this.chLineNumbers, // 1 tab
                 this.cmbBorderSize, this.btnBorderColor]).concat(this._btnsBorderPosition).concat([this.btnBackColor,  // 2 tab
-                this.chStrike, this.chSubscript, this.chDoubleStrike, this.chSmallCaps, this.chSuperscript, this.chAllCaps, this.numSpacing, this.numPosition, // 3 tab
+                this.chStrike, this.chSubscript, this.chDoubleStrike, this.chSmallCaps, this.chSuperscript, this.chAllCaps, this.numSpacing, this.numPosition, this.numScale, // 3 tab
                 this.numDefaultTab, this.numTab, this.cmbAlign, this.cmbLeader, this.tabList, this.btnAddTab, this.btnRemoveTab, this.btnRemoveAll,// 4 tab
                 this.spnMarginTop, this.spnMarginLeft, this.spnMarginBottom, this.spnMarginRight // 5 tab
             ]).concat(this.getFooterButtons());
@@ -882,6 +978,16 @@ define([
                             this._changedProps.get_Ind().put_Left(left);
                     }
                 }
+
+                // То же самое для отступов, заданных в символах
+                var ind = this._changedProps.get_Ind();
+                var leftChars = (ind.get_LeftChars() !== null && ind.get_LeftChars() !== undefined) ? ind.get_LeftChars() : this.LeftChars;
+                var specialChars = (ind.get_HangingChars() !== null && ind.get_HangingChars() !== undefined) ? -ind.get_HangingChars()
+                    : ((ind.get_FirstLineChars() !== null && ind.get_FirstLineChars() !== undefined) ? ind.get_FirstLineChars() : this.getSpecialChars());
+                if (leftChars !== null && leftChars !== undefined && specialChars !== null && specialChars !== undefined
+                    && (specialChars < 0 || this.FirstLine < 0)) {
+                    ind.put_LeftChars(Math.max(0, Math.round(specialChars < 0 ? leftChars - specialChars : leftChars)));
+                }
             }
 
             if (this.Spacing !== null) {
@@ -901,8 +1007,12 @@ define([
                 this.LeftIndent = (props.get_Ind() !== null) ? props.get_Ind().get_Left() : null;
                 if (this.FirstLine<0 && this.LeftIndent !== null)
                     this.LeftIndent = this.LeftIndent + this.FirstLine;
-                this.numIndentsLeft.setValue(this.LeftIndent!==null ? Common.Utils.Metric.fnRecalcFromMM(this.LeftIndent) : '', true);
-                this.numIndentsRight.setValue((props.get_Ind() !== null && props.get_Ind().get_Right() !== null) ? Common.Utils.Metric.fnRecalcFromMM(props.get_Ind().get_Right()) : '', true);
+                this.RightIndent = (props.get_Ind() !== null) ? props.get_Ind().get_Right() : null;
+                this.LeftChars = (props.get_Ind() !== null) ? props.get_Ind().get_LeftChars() : null;
+                this.RightChars = (props.get_Ind() !== null) ? props.get_Ind().get_RightChars() : null;
+                this.FirstLineChars = (props.get_Ind() !== null) ? props.get_Ind().get_FirstLineChars() : null;
+                this.HangingChars = (props.get_Ind() !== null) ? props.get_Ind().get_HangingChars() : null;
+                this.updateIndentValues();
 
                 var value = props.get_Spacing() ? props.get_Spacing().get_Before() : null;
                 this.numSpacingBefore.setValue((value !== null) ? (value<0 ? value : Common.Utils.Metric.fnRecalcFromMM(value)) : '', true);
@@ -919,12 +1029,12 @@ define([
                 }
 
                 this.chAddInterval.setValue((props.get_ContextualSpacing() !== null && props.get_ContextualSpacing() !== undefined) ? props.get_ContextualSpacing() : 'indeterminate', true);
+                this.chSnapToGrid.setValue(props.get_SnapToGrid() !== false, true);
 
                 if(this.CurSpecial === undefined) {
                     this.CurSpecial = (props.get_Ind().get_FirstLine() === 0) ? c_paragraphSpecial.NONE_SPECIAL : ((props.get_Ind().get_FirstLine() > 0) ? c_paragraphSpecial.FIRST_LINE : c_paragraphSpecial.HANGING);
                 }
                 this.cmbSpecial.setValue(this.CurSpecial);
-                this.numSpecialBy.setValue(this.FirstLine!== null ? Math.abs(Common.Utils.Metric.fnRecalcFromMM(this.FirstLine)) : '', true);
 
                 value = props.asc_getRtlDirection();
                 if (value !== undefined) {
@@ -992,6 +1102,7 @@ define([
 
                 this.numSpacing.setValue((props.get_TextSpacing() !== null && props.get_TextSpacing() !== undefined) ? Common.Utils.Metric.fnRecalcFromMM(props.get_TextSpacing()) : '', true);
                 this.numPosition.setValue((props.get_Position() !== null && props.get_Position() !== undefined) ? Common.Utils.Metric.fnRecalcFromMM(props.get_Position()) : '', true);
+                this.numScale.setValue((props.get_CompressText() !== null && props.get_CompressText() !== undefined) ? props.get_CompressText() : 100, true);
 
                 // Tabs
                 this.numDefaultTab.setValue((props.get_DefaultTab() !== null && props.get_DefaultTab() !== undefined) ? Common.Utils.Metric.fnRecalcFromMM(parseFloat(props.get_DefaultTab().toFixed(1))) : '', true);
@@ -1035,13 +1146,16 @@ define([
             if (this.spinners) {
                 for (var i=0; i<this.spinners.length; i++) {
                     var spinner = this.spinners[i];
-                    spinner.setDefaultUnit(Common.Utils.Metric.getCurrentMetricName());
+                    var isIndentSpinner = (spinner.el.id == 'paragraphadv-spin-indent-left' || spinner.el.id == 'paragraphadv-spin-indent-right' || spinner.el.id == 'paragraphadv-spin-special-by');
+                    if (!isIndentSpinner)
+                        spinner.setDefaultUnit(Common.Utils.Metric.getCurrentMetricName());
                     if (spinner.el.id == 'paragraphadv-spin-spacing' || spinner.el.id == 'paragraphadv-spin-position' || spinner.el.id == 'paragraphadv-spin-spacing-before' || spinner.el.id == 'paragraphadv-spin-spacing-after')
                         spinner.setStep(Common.Utils.Metric.getCurrentMetric()==Common.Utils.Metric.c_MetricUnits.pt ? 1 : 0.01);
                     else
                         spinner.setStep(Common.Utils.Metric.getCurrentMetric()==Common.Utils.Metric.c_MetricUnits.pt ? 1 : 0.1);
                 }
             }
+            this.updateIndentValues();
             this._arrLineRule[2].defaultUnit =  this._arrLineRule[0].defaultUnit = Common.Utils.Metric.getCurrentMetricName();
             this._arrLineRule[2].minValue =  this._arrLineRule[0].minValue = parseFloat(Common.Utils.Metric.fnRecalcFromMM(0.3).toFixed(2));
             this._arrLineRule[2].step =  this._arrLineRule[0].step = (Common.Utils.Metric.getCurrentMetric()==Common.Utils.Metric.c_MetricUnits.pt) ? 1 : 0.01;
@@ -1491,6 +1605,79 @@ define([
             this.Spacing.put_Line((this.cmbLineRule.getValue()==c_paragraphLinerule.LINERULE_AUTO) ? field.getNumberValue() : Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
         },
 
+        // Единица измерения отступа по умолчанию — та же, что и в настройках документа.
+        // Символы используются только если пользователь явно выбрал их в списке единиц.
+        getDefaultIndentUnit: function() {
+            var metric = Common.Utils.Metric.getCurrentMetric();
+            if (metric === Common.Utils.Metric.c_MetricUnits.pt)
+                return 'pt';
+            if (metric === Common.Utils.Metric.c_MetricUnits.inch)
+                return 'in';
+            return 'cm';
+        },
+
+        // Ширина одного символа (в миллиметрах) для текущего абзаца
+        getCharWidth: function() {
+            var fontSize = 12;
+            if (this.api && this.api.get_TextProps) {
+                try {
+                    var textProps = this.api.get_TextProps();
+                    if (textProps && textProps.get_TextPr && textProps.get_TextPr().get_FontSize())
+                        fontSize = textProps.get_TextPr().get_FontSize();
+                } catch (e) {
+                }
+            }
+            return fontSize * 25.4 / 72.0;
+        },
+
+        indentToMM: function(value, unit) {
+            if (value === null || value === undefined)
+                return value;
+            if (unit === 'char')
+                return value * this.getCharWidth();
+            return Common.Utils.Metric.fnRecalcToMMByUnit(value, unit);
+        },
+
+        indentFromMM: function(value, unit) {
+            if (value === null || value === undefined)
+                return value;
+            if (unit === 'char') {
+                var width = this.getCharWidth();
+                return width > 0 ? parseFloat((value / width).toFixed(2)) : 0;
+            }
+            return Common.Utils.Metric.fnRecalcFromMMByUnit(value, unit);
+        },
+
+        indentDisplayValue: function(valueMM, unit, chars) {
+            if (unit === 'char' && chars !== null && chars !== undefined)
+                return parseFloat((chars / 100).toFixed(2));
+            // Отступ задан только в символах — показываем эквивалент в текущей единице
+            if ((valueMM === null || valueMM === undefined) && chars !== null && chars !== undefined)
+                valueMM = chars / 100 * this.getCharWidth();
+            if (valueMM === null || valueMM === undefined)
+                return '';
+            return this.indentFromMM(valueMM, unit);
+        },
+
+        getSpecialChars: function() {
+            if (this.FirstLineChars !== null && this.FirstLineChars !== undefined)
+                return this.FirstLineChars;
+            if (this.HangingChars !== null && this.HangingChars !== undefined)
+                return -this.HangingChars;
+            return null;
+        },
+
+        updateIndentValues: function() {
+            this.numIndentsLeft.setValue(this.indentDisplayValue(this.LeftIndent, this._indentUnits.left, this.LeftChars), true);
+            this.numIndentsRight.setValue(this.indentDisplayValue(this.RightIndent, this._indentUnits.right, this.RightChars), true);
+            this.numSpecialBy.setValue(this.FirstLine !== null && this.FirstLine !== undefined ? Math.abs(this.indentDisplayValue(this.FirstLine, this._indentUnits.special, this.getSpecialChars())) : '', true);
+        },
+
+        onIndentUnitSelect: function(name, combo, record) {
+            this._indentUnits[name] = record.value;
+            this.updateIndentValues();
+        },
+
         onSpecialSelect: function(combo, record) {
             this.CurSpecial = record.value;
             if (this.CurSpecial === c_paragraphSpecial.NONE_SPECIAL) {
@@ -1499,15 +1686,31 @@ define([
             if (this._changedProps) {
                 if (this._changedProps.get_Ind()===null || this._changedProps.get_Ind()===undefined)
                     this._changedProps.put_Ind(new Asc.asc_CParagraphInd());
-                var value = Common.Utils.Metric.fnRecalcToMM(this.numSpecialBy.getNumberValue());
-                if (value === 0) {
-                    this.numSpecialBy.setValue(Common.Utils.Metric.fnRecalcFromMM(this._arrSpecial[record.value].defaultValue), true);
-                    value = this._arrSpecial[record.value].defaultValue;
+                var unit = this._indentUnits.special,
+                    value = this.indentToMM(this.numSpecialBy.getNumberValue(), unit);
+                // 选择「首行缩进 / 悬挂缩进」时若还未设置缩进值，默认 2 个字符
+                if (!value && record.value !== c_paragraphSpecial.NONE_SPECIAL) {
+                    value = 2 * this.getCharWidth();
+                    this.numSpecialBy.setValue(this.indentFromMM(value, unit), true);
                 }
                 if (this.CurSpecial === c_paragraphSpecial.HANGING) {
                     value = -value;
                 }
                 this._changedProps.get_Ind().put_FirstLine(value);
+
+                if (unit === 'char') {
+                    var specialChars = Math.round(Math.abs(value) / this.getCharWidth() * 100);
+                    if (this.CurSpecial === c_paragraphSpecial.HANGING) {
+                        this._changedProps.get_Ind().put_HangingChars(specialChars);
+                        this._changedProps.get_Ind().put_FirstLineChars(null);
+                    } else {
+                        this._changedProps.get_Ind().put_FirstLineChars(this.CurSpecial === c_paragraphSpecial.NONE_SPECIAL ? 0 : specialChars);
+                        this._changedProps.get_Ind().put_HangingChars(null);
+                    }
+                } else {
+                    this._changedProps.get_Ind().put_FirstLineChars(null);
+                    this._changedProps.get_Ind().put_HangingChars(null);
+                }
             }
         },
 
@@ -1515,7 +1718,8 @@ define([
             if (this._changedProps) {
                 if (this._changedProps.get_Ind()===null || this._changedProps.get_Ind()===undefined)
                     this._changedProps.put_Ind(new Asc.asc_CParagraphInd());
-                var value = Common.Utils.Metric.fnRecalcToMM(field.getNumberValue());
+                var unit = this._indentUnits.special,
+                    value = this.indentToMM(field.getNumberValue(), unit);
                 if (this.CurSpecial === c_paragraphSpecial.NONE_SPECIAL && value > 0 )  {
                     this.CurSpecial = c_paragraphSpecial.FIRST_LINE;
                     this.cmbSpecial.setValue(c_paragraphSpecial.FIRST_LINE);
@@ -1526,6 +1730,20 @@ define([
                     value = -value;
                 }
                 this._changedProps.get_Ind().put_FirstLine(value);
+
+                if (unit === 'char') {
+                    var specialChars = Math.round(Math.abs(value) / this.getCharWidth() * 100);
+                    if (value < 0) {
+                        this._changedProps.get_Ind().put_HangingChars(specialChars);
+                        this._changedProps.get_Ind().put_FirstLineChars(null);
+                    } else {
+                        this._changedProps.get_Ind().put_FirstLineChars(specialChars);
+                        this._changedProps.get_Ind().put_HangingChars(null);
+                    }
+                } else {
+                    this._changedProps.get_Ind().put_FirstLineChars(null);
+                    this._changedProps.get_Ind().put_HangingChars(null);
+                }
             }
         },
 
@@ -1557,6 +1775,7 @@ define([
         strParagraphFont:   'Font',
         strBreakBefore:         'Page break before',
         strKeepLines:           'Keep lines together',
+        strSnapToGrid:          'Snap to grid',
         strBorders:             'Borders & Fill',
         textBorderWidth:        'Border Size',
         textBorderColor:        'Border Color',
@@ -1567,6 +1786,7 @@ define([
         textCharacterSpacing: 'Character Spacing',
         textSpacing: 'Spacing',
         textPosition: 'Position',
+        textCompress: 'Scale',
         strDoubleStrike: 'Double strikethrough',
         strStrike: 'Strikethrough',
         strSuperscript: 'Superscript',
@@ -1619,6 +1839,12 @@ define([
         textLevel: 'Level',
         strIndentsOutlinelevel: 'Outline level',
         strIndent: 'Indents',
+        strIndentsBy: 'By',
+        textUnitPt: 'pt',
+        textUnitInch: 'in',
+        textUnitCm: 'cm',
+        textUnitMm: 'mm',
+        textUnitChar: 'char',
         strSpacing: 'Spacing',
         strSuppressLineNumbers: 'Suppress line numbers',
         textOpenType: 'OpenType Features',

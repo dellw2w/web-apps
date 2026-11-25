@@ -66,7 +66,8 @@
     "textTableSize": "Ukuran Tabel",
     "textWithBlueLinks": "Dengan Tautan Warna Biru",
     "textWithPageNumbers": "Dengan Nomor Halaman",
-    "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”"
+    "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”",
+    "textRemovePicture": "Remove picture"
   },
   "Common": {
     "Collaboration": {
@@ -166,7 +167,9 @@
       "textTryUndoRedo": "Fungsi Undo/Redo dinonaktifkan untuk mode Co-editing Cepat.",
       "textUnderline": "Garis bawah",
       "textUsers": "Pengguna",
-      "textWidow": "Kontrol widow"
+      "textWidow": "Kontrol widow",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Tanpa Isi"
@@ -415,7 +418,19 @@
     "textWe": "Rab",
     "textWrap": "Wrap",
     "textWrappingStyle": "Gaya Pembungkusan",
-    "textYourOption": "Opsi Anda"
+    "textYourOption": "Opsi Anda",
+    "textBaseline": "Baseline",
+    "textCapitalization": "Capitalization",
+    "textCellOptions": "Cell options",
+    "textCellSize": "Rows & columns size",
+    "textLtrTextDirection": "Left-to-right",
+    "textRtlTextDirection": "Right-to-left",
+    "textTextDirection": "Text Direction",
+    "textWrapText": "Wrap Text",
+    "txtHeight": "Height",
+    "txtWidth": "Width",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Waktu konversi habis.",
@@ -479,7 +494,11 @@
     "uploadDocSizeMessage": "Batas ukuran maksimum dokumen terlampaui.",
     "uploadImageExtMessage": "Format gambar tidak dikenal.",
     "uploadImageFileCountMessage": "Tidak ada gambar yang diunggah.",
-    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB."
+    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB.",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Memuat data...",
@@ -518,7 +537,8 @@
     "txtEditingMode": "Atur mode editing...",
     "uploadImageTextText": "Mengunggah gambar...",
     "uploadImageTitleText": "Mengunggah Gambar",
-    "waitText": "Silahkan menunggu"
+    "waitText": "Silahkan menunggu",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "Kesalahan",
@@ -666,7 +686,11 @@
     "warnNoLicense": "Anda sudah mencapai batas untuk koneksi bersamaan ke %1 editor. Dokumen ini akan dibuka untuk dilihat saja. Hubungi %1 tim sales untuk syarat personal upgrade.",
     "warnNoResources": "Server %1 tidak memiliki cukup sumber daya untuk membuka dokumen ini untuk diedit. Dokumen ini akan dibuka hanya untuk dilihat.",
     "warnNoLicenseUsers": "Anda sudah mencapai batas user untuk %1 editor. Hubungi %1 tim sales untuk syarat personal upgrade.",
-    "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini."
+    "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini.",
+    "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "titleReadOnly": "Read-Only Mode",
+    "txtSignedForm": "This document has been signed and cannot be edited."
   },
   "Settings": {
     "advDRMOptions": "File yang Diproteksi",
@@ -806,7 +830,32 @@
     "txtDownloadTxt": "Download TXT",
     "txtIncorrectPwd": "Password salah",
     "txtOk": "OK",
-    "txtProtected": "Jika Anda memasukkan password dan membuka file, password file saat ini akan di reset."
+    "txtProtected": "Jika Anda memasukkan password dan membuka file, password file saat ini akan di reset.",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textDrawing": "Drawing",
+    "textHelpCenter": "Help Center",
+    "textHyphenation": "Hyphenation",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "Restart sekarang",
@@ -822,6 +871,11 @@
     "textSwitchedMobileView": "Beralih ke Tampilan seluler",
     "textSwitchedStandardView": "Beralih ke Tampilan standar",
     "textSwitchToDesktop": "Beralih ke Desktop",
-    "warnEmptyRequiredField": "Isi semua ruas yang dibutuhkan untuk mengirim formulir."
+    "warnEmptyRequiredField": "Isi semua ruas yang dibutuhkan untuk mengirim formulir.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

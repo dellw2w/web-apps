@@ -123,7 +123,9 @@
     "unknownErrorText": "未知錯誤。",
     "uploadImageExtMessage": "圖片格式未知。",
     "uploadImageFileCountMessage": "沒有上傳圖片。",
-    "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。"
+    "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "加載數據中...",
@@ -214,7 +216,8 @@
       "textVersion": "版本",
       "textVisioInfo": "圖表檢視器資訊",
       "textVisioSettings": "圖表檢視器設定",
-      "textVisioTitle": "圖表檢視器標題"
+      "textVisioTitle": "圖表檢視器標題",
+      "textOpenLocation": "Open location"
     }
   }
 }

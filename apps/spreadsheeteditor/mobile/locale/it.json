@@ -34,7 +34,8 @@
       "textSharingSettings": "Impostazioni di condivisione",
       "textTryUndoRedo": "Le funzioni Annulla/Ripeti sono disattivate nella modalità rapida di modifica collaborativa.",
       "textUsers": "Utenti",
-      "textEnterComment": "Inserisci commento"
+      "textEnterComment": "Inserisci commento",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Colori personalizzati",
@@ -89,7 +90,12 @@
     "textDoNotShowAgain": "Non mostrare di nuovo",
     "textOk": "Ok",
     "txtWarnUrl": "Cliccare su questo collegamento può danneggiare il tuo dispositivo e i dati.<br>Sei sicuro di voler continuare?",
-    "warnMergeLostData": "Solo i dati dalla cella sinistra superiore rimangono nella cella unita.<br>Sei sicuro di voler continuare?"
+    "warnMergeLostData": "Solo i dati dalla cella sinistra superiore rimangono nella cella unita.<br>Sei sicuro di voler continuare?",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -385,7 +391,8 @@
     "uploadDocSizeMessage": "Il limite massimo delle dimensioni del documento è stato superato.",
     "uploadImageExtMessage": "Formato d'immagine sconosciuto.",
     "uploadImageFileCountMessage": "Nessuna immagine caricata.",
-    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB."
+    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "Password",
@@ -541,7 +548,12 @@
       "txtNotUrl": "Questo campo dev'essere un URL nel formato \"http://www.example.com\"",
       "txtSorting": "Ordinamento",
       "txtSortSelected": "Ordina selezionato",
-      "txtYes": "Sì"
+      "txtYes": "Sì",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "Avvertimento",
@@ -749,7 +761,24 @@
       "textYen": "Yen",
       "txtNotUrl": "Questo campo dev'essere un URL nel formato \"http://www.example.com\"",
       "txtSortHigh2Low": "Ordina dal più alto al più basso",
-      "txtSortLow2High": "Ordina dal più basso al più alto"
+      "txtSortLow2High": "Ordina dal più basso al più alto",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "Scegli le opzioni CSV",
@@ -910,7 +939,27 @@
       "txtZhtw": "Cinese (tradizionale)",
       "warnDownloadAs": "Se continui a salvare in questo formato, tutte le funzioni tranne il testo saranno perse.<br>Sei sicuro di voler continuare?",
       "warnDownloadCsv": "Il formato CSV non supporta il salvataggio di file con più fogli e di tutti gli elementi, ad eccezione del testo.<br>Per salvare solo il foglio attivo in CSV, premi OK.<br>Per salvare l'intero foglio di calcolo e tutte le funzionalità, fai clicca su Annulla e seleziona un altro formato.",
-      "warnDownloadOds": "Il salvataggio di questo file potrebbe causare la perdita di alcune formule, formattazioni delle celle o oggetti incorporati a causa del supporto limitato del formato.<br>Sei sicuro di voler continuare?"
+      "warnDownloadOds": "Il salvataggio di questo file potrebbe causare la perdita di alcune formule, formattazioni delle celle o oggetti incorporati a causa del supporto limitato del formato.<br>Sei sicuro di voler continuare?",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

@@ -654,6 +654,42 @@ define([], function () {
                 return value;
             },
 
+            // Пересчет в миллиметры для явно заданной единицы измерения
+            fnRecalcToMMByUnit: function (value, unit) {
+                if (value === null || value === undefined)
+                    return value;
+
+                switch (unit) {
+                    case 'cm':
+                        return value * 10;
+                    case 'pt':
+                        return value * 25.4 / 72.0;
+                    case 'in':
+                        return value * 25.4;
+                    case 'mm':
+                        return value;
+                }
+                return value;
+            },
+
+            // Пересчет из миллиметров для явно заданной единицы измерения
+            fnRecalcFromMMByUnit: function (value, unit) {
+                if (value === null || value === undefined)
+                    return value;
+
+                switch (unit) {
+                    case 'cm':
+                        return parseFloat((value / 10.).toFixed(2));
+                    case 'pt':
+                        return parseFloat((value * 72.0 / 25.4).toFixed(1));
+                    case 'in':
+                        return parseFloat((value / 25.4).toFixed(2));
+                    case 'mm':
+                        return parseFloat(value.toFixed(1));
+                }
+                return value;
+            },
+
             fnRecalcToPt: function (value) {
                 // value in mm/cm/inch. need to convert to pt
                 if (value !== null && value !== undefined) {

@@ -355,7 +355,7 @@ define([
                     lock: [_set.lostConnect, _set.notLineType, _set.coAuth, _set.sparkLocked, _set.wsLock,],
                     allowNoBorders: false
                 })
-                this.BorderSize = this.cmbBorderSize.store.at(1).get('value');
+                this.BorderSize = this.cmbBorderSize.store.at(2).get('value');
                 this.cmbBorderSize.setValue(this.BorderSize);
                 this.lockedControls.push(this.cmbBorderSize);
 

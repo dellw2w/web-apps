@@ -79,3 +79,38 @@ label {
     width: 100%;
     height: 100%;
 }
+
+// 精简界面：隐藏右上角的当前用户头像
+// 并把「查看用户」（协作用户列表）按钮排到最右侧
+#box-right-btn-group [data-layout-name="header-user"],
+#box-document-title [data-layout-name="header-user"] {
+    display: none !important;
+}
+
+// #box-right-btn-group 为 flex 容器（display: inherit 自 .extra > section），
+// 因此用 order 就能把用户按钮挪到最后，不影响其他按钮
+#box-right-btn-group > .hedset[data-layout-name="header-users"] {
+    order: 1;
+}
+
+// 精简界面：隐藏右上角“打开文件所在位置”和“收藏”按钮
+// 同时隐藏它们的插槽，避免留下空白间距
+#slot-btn-back,
+#btn-go-back,
+#slot-btn-favorite,
+#id-btn-favorite {
+    display: none !important;
+}
+
+// 二级标题模式：右侧功能区（编辑/搜索/查看用户等）被脚本移动到标题行右侧
+// 这里补齐原来由 .extra > section 提供的高度/对齐，并去掉标题行里多余的文档名占位
+#box-document-title > .moved-to-title {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    #box-doc-name {
+        display: none !important;
+    }
+}

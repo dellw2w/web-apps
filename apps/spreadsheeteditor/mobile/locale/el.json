@@ -33,7 +33,9 @@
       "textResolve": "Επίλυση",
       "textSharingSettings": "Ρυθμίσεις διαμοιρασμού",
       "textTryUndoRedo": "Οι λειτουργίες Αναίρεση/Επανάληψη είναι απενεργοποιημένες στην κατάσταση Γρήγορης συν-επεξεργασίας.",
-      "textUsers": "Χρήστες"
+      "textUsers": "Χρήστες",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Προσαρμοσμένα Χρώματα",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "Να μην εμφανιστεί ξανά",
     "textOk": "Εντάξει",
     "txtWarnUrl": "Το κλικ σε αυτό το σύνδεσμο μπορεί να είναι επιβλαβές για τη συσκευή και τα δεδομένα σας. Αυτή η τοποθεσία μπορεί να είναι ανασφαλής:<br>{0}<br>Είστε σίγουροι ότι θέλετε να συνεχίσετε;",
-    "warnMergeLostData": "Μόνο τα δεδομένα από το επάνω αριστερό κελί θα παραμείνουν στο συγχωνευμένο κελί.<br>Είστε σίγουροι ότι θέλετε να συνεχίσετε;"
+    "warnMergeLostData": "Μόνο τα δεδομένα από το επάνω αριστερό κελί θα παραμείνουν στο συγχωνευμένο κελί.<br>Είστε σίγουροι ότι θέλετε να συνεχίσετε;",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -384,7 +391,8 @@
     "uploadDocSizeMessage": "Ξεπεράστηκε το μέγιστο μέγεθος εγγράφου.",
     "uploadImageExtMessage": "Άγνωστη μορφή εικόνας.",
     "uploadImageFileCountMessage": "Δεν μεταφορτώθηκαν εικόνες.",
-    "uploadImageSizeMessage": "Η εικόνα είναι πολύ μεγάλη. Το μέγιστο μέγεθος είναι 25MB."
+    "uploadImageSizeMessage": "Η εικόνα είναι πολύ μεγάλη. Το μέγιστο μέγεθος είναι 25MB.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "Συνθηματικό",
@@ -428,7 +436,8 @@
     "txtEditingMode": "Ορισμός λειτουργίας επεξεργασίας...",
     "uploadImageTextText": "Μεταφόρτωση εικόνας...",
     "uploadImageTitleText": "Μεταφόρτωση Εικόνας",
-    "waitText": "Παρακαλούμε, περιμένετε..."
+    "waitText": "Παρακαλούμε, περιμένετε...",
+    "changesSaved": "All changes saved"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Προειδοποίηση",
@@ -468,7 +477,12 @@
     "textEnterNewFileName": "Εισαγάγετε ένα νέο όνομα αρχείου",
     "textOk": "Εντάξει",
     "textRenameFile": "Μετονομασία αρχείου",
-    "textSwitchToDesktop": "Μετάβαση στην επιφάνεια εργασίας"
+    "textSwitchToDesktop": "Μετάβαση στην επιφάνεια εργασίας",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -534,7 +548,12 @@
       "txtNotUrl": "Αυτό το πεδίο πρέπει να είναι μια διεύθυνση URL με τη μορφή «http://www.example.com»",
       "txtSorting": "Ταξινόμηση",
       "txtSortSelected": "Ταξινόμηση επιλεγμένων",
-      "txtYes": "Ναι"
+      "txtYes": "Ναι",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "Προειδοποίηση",
@@ -742,7 +761,24 @@
       "textYen": "Γιέν",
       "txtNotUrl": "Αυτό το πεδίο πρέπει να είναι μια διεύθυνση URL με τη μορφή «http://www.example.com»",
       "txtSortHigh2Low": "Ταξινόμηση από το Υψηλότερο στο Χαμηλότερο",
-      "txtSortLow2High": "Ταξινόμηση από το Χαμηλότερο στο Υψηλότερο"
+      "txtSortLow2High": "Ταξινόμηση από το Χαμηλότερο στο Υψηλότερο",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "Επιλέξτε CSV επιλογές",
@@ -903,7 +939,27 @@
       "txtZhtw": "Κινεζικά (παραδοσιακά)",
       "warnDownloadAs": "Αν προχωρήσετε με την αποθήκευση σε αυτή τη μορφή, όλα τα χαρακτηριστικά πλην του κειμένου θα χαθούν.<br>Θέλετε σίγουρα να συνεχίσετε;",
       "warnDownloadCsv": "Η μορφή CSV δεν υποστηρίζει την αποθήκευση ενός αρχείου με πολλές σελίδες και όλα τα στοιχεία, εκτός από το κείμενο.<br>Για να αποθηκεύσετε μόνο την επιλεγμένη σελίδα σε μορφή CSV, πατήστε OK.<br>Για να αποθηκεύσετε ολόκληρο το φύλλο εργασίας και όλα τα χαρακτηριστικά, κάντε κλικ στην Ακύρωση και επιλέξτε μια άλλη μορφή.",
-      "warnDownloadOds": "Η αποθήκευση αυτού του αρχείου ενδέχεται να προκαλέσει την απώλεια ορισμένων τύπων, μορφοποίησης κελιών ή ενσωματωμένων αντικειμένων λόγω περιορισμένης υποστήριξης μορφής.<br>Είστε σίγουροι ότι θέλετε να συνεχίσετε;"
+      "warnDownloadOds": "Η αποθήκευση αυτού του αρχείου ενδέχεται να προκαλέσει την απώλεια ορισμένων τύπων, μορφοποίησης κελιών ή ενσωματωμένων αντικειμένων λόγω περιορισμένης υποστήριξης μορφής.<br>Είστε σίγουροι ότι θέλετε να συνεχίσετε;",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

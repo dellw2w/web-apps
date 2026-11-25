@@ -1759,6 +1759,28 @@ define([
                     });
                     this.paragraphControls.push(this.cmbFontName);
 
+                    this.btnTimesNewRoman = new Common.UI.Button({
+                        id: 'id-toolbar-btn-tnr',
+                        cls: 'btn-toolbar',
+                        iconCls: 'toolbar__icon btn-times-new-roman',
+                        hint: this.tipTNR,
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'top'
+                    });
+                    this.toolbarControls.push(this.btnTimesNewRoman);
+
+                    this.btnChineseLayout = new Common.UI.Button({
+                        id: 'id-toolbar-btn-chinese-layout',
+                        cls: 'btn-toolbar',
+                        iconCls: 'toolbar__icon btn-chinese-layout',
+                        hint: this.tipChineseLayout,
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'top'
+                    });
+                    this.toolbarControls.push(this.btnChineseLayout);
+
                     this.listStylesAdditionalMenuItem = new Common.UI.MenuItem({
                         cls: 'save-style-container',
                         iconCls: 'menu__icon btn-zoomup',
@@ -1790,7 +1812,7 @@ define([
                         beforeOpenHandler: function (e) {
                             var cmp = this,
                                 menu = cmp.openButton.menu,
-                                minMenuColumn = 6;
+                                minMenuColumn = 2;
 
                             if (menu.cmpEl) {
                                 var itemEl = $(cmp.cmpEl.find('.dataview.inner .style').get(0)).parent();
@@ -2165,6 +2187,8 @@ define([
 
                 _injectComponent('#slot-btn-text-from-file', this.btnTextFromFile);
                 _injectComponent('#slot-field-fontname', this.cmbFontName);
+                _injectComponent('#slot-btn-tnr', this.btnTimesNewRoman);
+                _injectComponent('#slot-btn-chinese-layout', this.btnChineseLayout);
                 _injectComponent('#slot-field-fontsize', this.cmbFontSize);
                 _injectComponent('#slot-btn-print', this.btnPrint);
                 _injectComponent('#slot-btn-save', this.btnSave);
@@ -2910,6 +2934,7 @@ define([
                                         id: 'toolbar-menu-borders-width',
                                         items: [
                                             { template: itemTemplate, stopPropagation: true, checkable: true, toggleGroup: 'border-width', displayValue: '0.5' + txtPt,   value: 0.5,  pxValue: 0.5,  imgId: 'half-pt', checked:true},
+                                            { template: itemTemplate, stopPropagation: true, checkable: true, toggleGroup: 'border-width', displayValue: '0.75' + txtPt,  value: 0.75, pxValue: 1,    imgId: 'three-quarter-pt' },
                                             { template: itemTemplate, stopPropagation: true, checkable: true, toggleGroup: 'border-width', displayValue: '1 ' + txtPt,    value: 1,    pxValue: 1,    imgId: 'one-pt' },
                                             { template: itemTemplate, stopPropagation: true, checkable: true, toggleGroup: 'border-width', displayValue: '1.5 ' + txtPt,  value: 1.5,  pxValue: 2,    imgId: 'one-and-half-pt' },
                                             { template: itemTemplate, stopPropagation: true, checkable: true, toggleGroup: 'border-width', displayValue: '2.25 ' + txtPt, value: 2.25, pxValue: 3,    imgId: 'two-and-quarter-pt' },

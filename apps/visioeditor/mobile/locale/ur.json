@@ -123,7 +123,9 @@
     "unknownErrorText": "نامعلوم خرابی",
     "uploadImageExtMessage": "نامعلوم تصویر کا فارمیٹ۔",
     "uploadImageFileCountMessage": "کوئ تصاویر اپلوڈ نہیں کی گیئں",
-    "uploadImageSizeMessage": " تصویر بہت بڑی ہے۔ زیادہ سے زیادہ سائز ہے  پچیس ایم بی "
+    "uploadImageSizeMessage": " تصویر بہت بڑی ہے۔ زیادہ سے زیادہ سائز ہے  پچیس ایم بی ",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "ڈیٹا لوڈ ہو رہا ہے…",
@@ -214,7 +216,8 @@
       "textVersion": "ورژن",
       "textVisioInfo": "خاکہ دیکھنے والے کی معلومات",
       "textVisioSettings": "ڈایاگرام دیکھنے والے کی ترتیبات",
-      "textVisioTitle": "خاکہ دیکھنے والے کا عنوان"
+      "textVisioTitle": "خاکہ دیکھنے والے کا عنوان",
+      "textOpenLocation": "Open location"
     }
   }
 }

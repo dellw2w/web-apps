@@ -167,7 +167,9 @@
       "textUsers": "Users",
       "textWidow": "Widow control",
       "textOk": "Ok",
-      "textSharingSettings": "Sharing Settings"
+      "textSharingSettings": "Sharing Settings",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Custom Colors",
@@ -424,7 +426,9 @@
     "textWrapText": "Wrap Text",
     "textLtrTextDirection": "Left-to-right",
     "textRtlTextDirection": "Right-to-left",
-    "textTextDirection": "Text Direction"
+    "textTextDirection": "Text Direction",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Conversion timeout exceeded.",
@@ -490,7 +494,9 @@
     "errorPDFFormsLocked": "The action cannot be performed as it causes changes in locked forms.",
     "errorEditProtectedRange": "You are not allowed to edit this selection because it is protected.",
     "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
-    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied."
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Loading data...",
@@ -529,7 +535,8 @@
     "confirmMaxChangesSize": "The size of actions exceeds the limitation set for your server.<br>Press \"Undo\" to cancel your last action or press \"Continue\" to keep action locally (you need to download the file or copy its content to make sure nothing is lost).",
     "textUndo": "Undo",
     "textContinue": "Continue",
-    "savingText": "Saving"
+    "savingText": "Saving",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "Error",
@@ -857,7 +864,29 @@
     "textClose": "Close",
     "textDrawing": "Drawing",
     "textHyphenation": "Hyphenation",
-    "textOpenLocation": "Open location"
+    "textOpenLocation": "Open location",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "You have unsaved changes. Click 'Stay on this Page' to wait for autosave. Click 'Leave this Page' to discard all the unsaved changes.",
@@ -875,7 +904,12 @@
     "btnSwitchToDesktop": "Switch to Desktop",
     "del_btnSwitchToDesktop": "Switch to Desktop",
     "textSwitchToDesktop": "Switch to Desktop",
-    "btnRestartNow": "Restart now"
+    "btnRestartNow": "Restart now",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "Draw": {
     "textColor": "Color",

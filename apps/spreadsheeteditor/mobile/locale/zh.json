@@ -33,7 +33,9 @@
       "textResolve": "解決",
       "textSharingSettings": "分享设置",
       "textTryUndoRedo": "快速共同编辑模式下，撤销/重做功能被禁用。",
-      "textUsers": "用户"
+      "textUsers": "用户",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "自定义颜色",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "不要再显示",
     "textOk": "确定",
     "txtWarnUrl": "点击此链接可能会对您的设备和数据造成损害。此位置可能不安全：<br>{0}<br>您确定要继续吗？",
-    "warnMergeLostData": "只有来自左上方单元格的数据将保留在合并的单元格中。 <br>您确定要继续吗？"
+    "warnMergeLostData": "只有来自左上方单元格的数据将保留在合并的单元格中。 <br>您确定要继续吗？",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -384,7 +391,8 @@
     "uploadDocSizeMessage": "超出最大文件大小限制。",
     "uploadImageExtMessage": "未知图像格式。",
     "uploadImageFileCountMessage": "没有上传图片",
-    "uploadImageSizeMessage": "图像太大。最大大小为25 MB。"
+    "uploadImageSizeMessage": "图像太大。最大大小为25 MB。",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "密码",
@@ -428,7 +436,8 @@
     "txtEditingMode": "设置编辑模式..",
     "uploadImageTextText": "上传图片...",
     "uploadImageTitleText": "图片上传中",
-    "waitText": "请稍候..."
+    "waitText": "请稍候...",
+    "changesSaved": "All changes saved"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "警告",
@@ -468,7 +477,12 @@
     "textEnterNewFileName": "输入新的文件名称",
     "textOk": "确定",
     "textRenameFile": "重命名文件",
-    "textSwitchToDesktop": "切换到桌面模式"
+    "textSwitchToDesktop": "切换到桌面模式",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -534,7 +548,12 @@
       "txtNotUrl": "该字段应为“http://www.example.com”格式的URL",
       "txtSorting": "排序中",
       "txtSortSelected": "对所选内容排序",
-      "txtYes": "是"
+      "txtYes": "是",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "警告",
@@ -742,7 +761,24 @@
       "textYen": "日元",
       "txtNotUrl": "该字段应为“http://www.example.com”格式的URL",
       "txtSortHigh2Low": "从高到低排序",
-      "txtSortLow2High": "从低到高排序"
+      "txtSortLow2High": "从低到高排序",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "选择CSV选项",
@@ -903,7 +939,27 @@
       "txtZhtw": "中文（繁体）",
       "warnDownloadAs": "如果您继续以此格式保存，除文本之外的所有功能将丢失。<br>您确定要继续吗？",
       "warnDownloadCsv": "CSV格式不支持保存有多个工作表的文件和除文本之外的所有元素。<br>若只要将选择的工作表保存为CSV，请点击“确定”。<br>要保存整个电子表格和所有功能，请单击“取消”并选择其他格式。",
-      "warnDownloadOds": "由于格式支持有限，保存此文件可能会导致部分公式、单元格格式或嵌入对象丢失。<br>您确定要继续吗？"
+      "warnDownloadOds": "由于格式支持有限，保存此文件可能会导致部分公式、单元格格式或嵌入对象丢失。<br>您确定要继续吗？",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

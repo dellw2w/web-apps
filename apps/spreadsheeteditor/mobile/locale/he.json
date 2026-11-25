@@ -33,7 +33,9 @@
       "textResolve": "פתרון",
       "textSharingSettings": "הגדרות שיתוף",
       "textTryUndoRedo": "פונקציות ביטול / ביצוע-מחדש מושבתות עבור מצב עריכה משותפת מהירה.",
-      "textUsers": "משתמשים"
+      "textUsers": "משתמשים",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "צבעים מותאמים אישית",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "ללא הצגה נוספת",
     "textOk": "בסדר",
     "txtWarnUrl": "לחיצה על קישור זה עלולה להזיק למכשיר ולנתונים שלך.<br>האם להמשיך בכל-זאת?",
-    "warnMergeLostData": "רק הנתונים מהתא השמאלי העליון יישארו בתא הממוזג. <br>האם אתה/את בטוח/ה שברצונך להמשיך?"
+    "warnMergeLostData": "רק הנתונים מהתא השמאלי העליון יישארו בתא הממוזג. <br>האם אתה/את בטוח/ה שברצונך להמשיך?",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -384,7 +391,8 @@
     "uploadDocSizeMessage": "חריגה ממגבלת גודל המסמך המרבי.",
     "uploadImageExtMessage": "פורמט תמונה לא ידוע.",
     "uploadImageFileCountMessage": "לא הועלו תמונות.",
-    "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט."
+    "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "סיסמה",
@@ -428,7 +436,8 @@
     "txtEditingMode": "הגדרת מצב עריכה...",
     "uploadImageTextText": "העלאת תמונה...",
     "uploadImageTitleText": "העלאת תמונה",
-    "waitText": "נא להמתין..."
+    "waitText": "נא להמתין...",
+    "changesSaved": "All changes saved"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "אזהרה",
@@ -468,7 +477,12 @@
     "textEnterNewFileName": "הזנת שם קובץ חדש",
     "textOk": "אוקיי",
     "textRenameFile": "שינוי שם קובץ",
-    "textSwitchToDesktop": "עבור לשולחן העבודה"
+    "textSwitchToDesktop": "עבור לשולחן העבודה",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -534,7 +548,12 @@
       "txtNotUrl": "שדה זה אמור להיות כתובת אתר בפורמט \"http://www.example.com\"",
       "txtSorting": "מיון",
       "txtSortSelected": "מיון נבחר",
-      "txtYes": "כן"
+      "txtYes": "כן",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "אזהרה",
@@ -742,7 +761,24 @@
       "textYen": "ין",
       "txtNotUrl": "שדה זה אמור להיות כתובת אתר בפורמט \"http://www.example.com\"",
       "txtSortHigh2Low": "מיון הגבוה ביותר לנמוך ביותר",
-      "txtSortLow2High": "מיון מהנמוך לגבוה ביותר"
+      "txtSortLow2High": "מיון מהנמוך לגבוה ביותר",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "בחירת אפשרויות",
@@ -902,7 +938,28 @@
       "txtZhtw": "סינית (מסורתית)",
       "warnDownloadAs": "אם תימשך השמירה בפורמט זה כל התכונות מלבד הטקסט יאבדו.<br>האם להמשיך בוודאות?",
       "warnDownloadCsv": "פורמט CSV אינו תומך בשמירת קובץ מרובה גיליונות וכל הרכיבים, למעט טקסט.<br>כדי לשמור רק את הגיליון הפעיל בפורמט CSV, לחץ על אישור.<br>כדי לשמור את כל הגיליון האלקטרוני וכל התכונות, לחץ על ביטול ובחר פורמט אחר.",
-      "warnDownloadOds": "שמירת קובץ זה עלולה לגרום לאובדן של נוסחאות, עיצוב תאים או אובייקטים מוטמעים עקב תמיכה מוגבלת בפורמטים.<br>האם אתה בטוח שברצונך להמשיך?"
+      "warnDownloadOds": "שמירת קובץ זה עלולה לגרום לאובדן של נוסחאות, עיצוב תאים או אובייקטים מוטמעים עקב תמיכה מוגבלת בפורמטים.<br>האם אתה בטוח שברצונך להמשיך?",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textOpenLocation": "Open location",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

@@ -33,7 +33,9 @@
       "textResolve": "解決",
       "textSharingSettings": "分享设置",
       "textTryUndoRedo": "快速共同编辑模式下，撤销/重做功能被禁用。",
-      "textUsers": "用户"
+      "textUsers": "用户",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "无填充"
@@ -293,7 +295,12 @@
     "textEnterNewFileName": "输入新的文件名称",
     "textOk": "确定",
     "textRenameFile": "重命名文件",
-    "textSwitchToDesktop": "切换到桌面模式"
+    "textSwitchToDesktop": "切换到桌面模式",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -553,7 +560,13 @@
       "textZoomOut": "缩小",
       "textZoomRotate": "缩放并旋转",
       "txtHeight": "高度",
-      "txtWidth": "宽度"
+      "txtWidth": "宽度",
+      "textClose": "Close",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textSlideXofY": "Slide {0} of {1}",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideLandscape": "横向",
@@ -628,7 +641,22 @@
       "textUnitOfMeasurement": "测量单位",
       "textUploaded": "已上传",
       "textVersion": "版本",
-      "textVersionHistory": "版本历史"
+      "textVersionHistory": "版本历史",
+      "textPreferences": "Preferences",
+      "textHelpCenter": "Help Center",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

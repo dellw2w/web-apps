@@ -333,7 +333,7 @@ define([
                 dataHintOffset: 'big',
                 ariaLabel: this.textBorders
             });
-            this.BorderSize = this.cmbBorderSize.store.at(2).get('value');
+            this.BorderSize = this.cmbBorderSize.store.at(3).get('value');
             this.cmbBorderSize.setValue(this.BorderSize);
             this.cmbBorderSize.on('selected', _.bind(this.onBorderSizeSelect, this));
             this.lockedControls.push(this.cmbBorderSize);

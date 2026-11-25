@@ -65,7 +65,9 @@
     "textTableSize": "Табела величина",
     "textWithBlueLinks": "Са плавим линковима",
     "textWithPageNumbers": "Са бројевима страница",
-    "txtNotUrl": "Ово поље би требало да буде URL у \"http://www.example.com\" формату"
+    "txtNotUrl": "Ово поље би требало да буде URL у \"http://www.example.com\" формату",
+    "textDrawing": "Drawing",
+    "textRemovePicture": "Remove picture"
   },
   "Common": {
     "Collaboration": {
@@ -165,7 +167,9 @@
       "textTryUndoRedo": "Поништи/Понови функције су онемогућене за Брзи режим заједничког уређивања.",
       "textUnderline": "Подвуци",
       "textUsers": "Корисници",
-      "textWidow": "Контрола удовице"
+      "textWidow": "Контрола удовице",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Без пуњења"
@@ -231,7 +235,8 @@
   "Draw": {
     "textColor": "Боја",
     "textCustomColor": "Прилагођена боја",
-    "textOpacity": "Непрозирност"
+    "textOpacity": "Непрозирност",
+    "textLineSize": "Line size"
   },
   "Edit": {
     "notcriticalErrorTitle": "Упозорење",
@@ -422,7 +427,10 @@
     "textWrapText": "Упакуј текст",
     "textYourOption": "Твоја опција",
     "txtHeight": "Висина",
-    "txtWidth": "Ширина"
+    "txtWidth": "Ширина",
+    "textCapitalization": "Capitalization",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Временско ограничење преобраћања прекорачено.",
@@ -485,7 +493,12 @@
     "uploadDocSizeMessage": "Максимум лимит величине документа прекорачен.",
     "uploadImageExtMessage": "Непознати формат слике.",
     "uploadImageFileCountMessage": "Нема отпремљених слика.",
-    "uploadImageSizeMessage": "Слика је превелика. Максимум величина је 25 МБ."
+    "uploadImageSizeMessage": "Слика је превелика. Максимум величина је 25 МБ.",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorEditProtectedRange": "You are not allowed to edit this selection because it is protected.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Учитавање података...",
@@ -524,7 +537,8 @@
     "txtEditingMode": "Подеси режим уређивања...",
     "uploadImageTextText": "Отпремљивање слике...",
     "uploadImageTitleText": "Отпремљивање слике",
-    "waitText": "Молимо, сачекајте..."
+    "waitText": "Молимо, сачекајте...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "Грешка",
@@ -672,7 +686,11 @@
     "warnNoLicense": "Достигли сте лимит за истовремене конекције за %1 уреднике. Овај документ ће бити отворен само за приказ. Контактирајте %1 тим за продају за личне услове надоградње.",
     "warnNoResources": "Сервер %1 нема довољно ресурса да отвори овај документ за уређивање. Овај документ биће отворен само за прегледање.",
     "warnNoLicenseUsers": "Достигли сте кориснички лимит за %1 уреднике. Контактирајте %1 тим за продају за личне услове надоградње.",
-    "warnProcessRightsChange": "Немате дозволу да уређујете овај фајл."
+    "warnProcessRightsChange": "Немате дозволу да уређујете овај фајл.",
+    "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "titleReadOnly": "Read-Only Mode",
+    "txtSignedForm": "This document has been signed and cannot be edited."
   },
   "Settings": {
     "advDRMOptions": "Заштићен фајл",
@@ -813,7 +831,31 @@
     "txtDownloadTxt": "Преузмите TXT",
     "txtIncorrectPwd": "Лозинка је нетачна",
     "txtOk": "OK",
-    "txtProtected": "Када укуцате лозинку и отворите фајл, тренутна лозинка ће бити ресетована"
+    "txtProtected": "Када укуцате лозинку и отворите фајл, тренутна лозинка ће бити ресетована",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textDrawing": "Drawing",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnSend": "Пошаљи",
@@ -827,6 +869,13 @@
     "textRenameFile": "Преименуј фајл",
     "textSwitchedMobileView": "Пребачено на мобилни приказ",
     "textSwitchedStandardView": "Пребачено на стандардни приказ",
-    "warnEmptyRequiredField": "Попуни сва потребна поља за слање обрасца."
+    "warnEmptyRequiredField": "Попуни сва потребна поља за слање обрасца.",
+    "btnRestartNow": "Restart now",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data",
+    "textSwitchToDesktop": "Switch to Desktop"
   }
 }

@@ -167,7 +167,9 @@
       "textTryUndoRedo": "פונקציות ביטול וביצוע-מחדש מושבתות במצב עריכה מהירה במשותף.",
       "textUnderline": "קו תחתון",
       "textUsers": "משתמשים",
-      "textWidow": "שליטה על מילה מיותמת"
+      "textWidow": "שליטה על מילה מיותמת",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "ללא מילוי"
@@ -426,7 +428,9 @@
     "textWrapText": "גלישת טקסט",
     "textYourOption": "האפשרות שלך",
     "txtHeight": "גובה",
-    "txtWidth": "רוחב"
+    "txtWidth": "רוחב",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "ההמרה חרגה מהזמן הקצוב.",
@@ -533,7 +537,8 @@
     "txtEditingMode": "הגדרת מצב עריכה...",
     "uploadImageTextText": "העלאת תמונה...",
     "uploadImageTitleText": "העלאת התמונה",
-    "waitText": "נא להמתין..."
+    "waitText": "נא להמתין...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "שגיאה",
@@ -827,7 +832,30 @@
     "txtDownloadTxt": "הורדת TXT",
     "txtIncorrectPwd": "הסיסמה שגויה",
     "txtOk": "אישור",
-    "txtProtected": "לאחר הזנת הסיסמה ופתיחת הקובץ, הסיסמה הנוכחית תאופס"
+    "txtProtected": "לאחר הזנת הסיסמה ופתיחת הקובץ, הסיסמה הנוכחית תאופס",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "הפעל מחדש עכשיו",
@@ -843,6 +871,11 @@
     "textSwitchedMobileView": "החלפה לתצוגה ניידת",
     "textSwitchedStandardView": "החלפה לתצוגה רגילה",
     "textSwitchToDesktop": "עבור לשולחן העבודה",
-    "warnEmptyRequiredField": "יש להזין את כל שדות החובה לשליחת הטופס."
+    "warnEmptyRequiredField": "יש להזין את כל שדות החובה לשליחת הטופס.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

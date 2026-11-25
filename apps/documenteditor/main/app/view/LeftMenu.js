@@ -160,6 +160,21 @@ define([
 
             /** coauthoring end **/
 
+            this.btnHistory = new Common.UI.Button({
+                el: $markup.elementById('#left-btn-history'),
+                hint: this.tipHistory,
+                disabled: true,
+                iconCls: 'btn-version-history'
+            });
+            this.btnHistory.hide();
+            this.btnHistory.on('click', _.bind(function () {
+                Common.NotificationCenter.trigger('collaboration:history');
+            }, this));
+            // “更多”菜单中的点击会调用 toggle，这里保持非切换按钮的状态
+            this.btnHistory.on('toggle', _.bind(function (btn, state) {
+                state && btn.toggle(false, true);
+            }, this));
+
             this.btnNavigation = new Common.UI.Button({
                 el: $markup.elementById('#left-btn-navigation'),
                 hint: this.tipOutline,
@@ -519,7 +534,7 @@ define([
         },
 
         setButtons: function () {
-            var allButtons = [this.btnSearchBar, this.btnComments, this.btnChat, this.btnNavigation, this.btnThumbnails, this.btnSupport, this.btnAbout];
+            var allButtons = [this.btnSearchBar, this.btnComments, this.btnChat, this.btnHistory, this.btnNavigation, this.btnThumbnails, this.btnSupport, this.btnAbout];
             Common.UI.SideMenu.prototype.setButtons.apply(this, [allButtons]);
         },
 
@@ -527,6 +542,7 @@ define([
         tipComments : 'Comments',
         tipChat     : 'Chat',
         /** coauthoring end **/
+        tipHistory  : 'Version History',
         tipAbout    : 'About',
         tipSupport  : 'Feedback & Support',
         tipSearch   : 'Search',

@@ -375,6 +375,8 @@ define([
             toolbar.cmbFontName.on('hide:after',                        _.bind(this.onHideMenus, this));
             toolbar.cmbFontName.on('combo:blur',                        _.bind(this.onComboBlur, this));
             toolbar.cmbFontName.on('combo:focusin',                     _.bind(this.onComboOpen, this, false));
+            toolbar.btnTimesNewRoman.on('click',                        _.bind(this.onTimesNewRomanClick, this));
+            toolbar.btnChineseLayout.on('click',                        _.bind(this.onChineseLayoutClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -1455,6 +1457,27 @@ define([
                     this.api.put_TextPrFontName(record.name);
                 }
             }
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onTimesNewRomanClick: function() {
+            if (this.api) {
+                this.api.put_TextPrFontNameLatin('Times New Roman');
+            }
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onChineseLayoutClick: function() {
+            if (!this.api)
+                return;
+
+            var win = new DE.Views.ChineseLayoutDialog({
+                api: this.api,
+                fontStore: this.toolbar.cmbFontName && this.toolbar.cmbFontName.store
+            });
+            win.show();
+            win.setSettings(this.api.asc_GetSectionProps());
+
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },
 
@@ -3616,15 +3639,28 @@ define([
             }
 
             var arr = [];
+            var arrAll = [];
             var mainController = this.getApplication().getController('Main');
+            // 公文常用样式白名单：其余内置样式不在“预设格式”里显示
+            var allowedStyles = ['正文', '标题', '副标题', '标题 1', '标题 2', '标题 3', '标题 4',
+                'Normal', 'Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Heading 3', 'Heading 4'];
             _.each(styles.get_MergedStyles(), function(style){
-                arr.push({
+                let sName = style.get_Name();
+                let rec = {
                     imageUrl: style.asc_getImage(),
-                    title   : style.get_Name(),
-                    tip     : mainController.translationTable[style.get_Name()] || style.get_Name(),
+                    title   : sName,
+                    tip     : mainController.translationTable[sName] || sName,
                     id      : Common.UI.getId()
-                });
+                };
+
+                arrAll.push(rec);
+                if (-1 !== allowedStyles.indexOf(sName))
+                    arr.push(rec);
             });
+
+            // 若名称未匹配（不同语言/自定义样式集），回退为全部样式，避免样式条为空
+            if (0 === arr.length)
+                arr = arrAll;
             listStyles.menuPicker.store.reset(arr); // remove all
 
             if (listStyles.menuPicker.store.length > 0 && listStyles.rendered){

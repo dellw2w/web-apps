@@ -33,7 +33,9 @@
       "textResolve": "Megold",
       "textSharingSettings": "Megosztási beállítások",
       "textTryUndoRedo": "A Visszavonás/Újra funkciók le vannak tiltva a Gyors társszerkesztés módban.",
-      "textUsers": "Felhasználók"
+      "textUsers": "Felhasználók",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Nincs kitöltés"
@@ -293,7 +295,12 @@
     "textEnterNewFileName": "Írjon be egy új fájlnevet",
     "textOk": "OK",
     "textRenameFile": "Fájl Átnevezése",
-    "textSwitchToDesktop": "Váltás asztali gépre"
+    "textSwitchToDesktop": "Váltás asztali gépre",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -549,7 +556,17 @@
       "textZoomOut": "Kicsinyítés",
       "textZoomRotate": "Zoom és elforgatás",
       "txtHeight": "Magasság",
-      "txtWidth": "Szélesség"
+      "txtWidth": "Szélesség",
+      "textClose": "Close",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "Sztenderd (4:3)",
@@ -621,7 +638,25 @@
       "textUnitOfMeasurement": "Mértékegység",
       "textUploaded": "Feltöltve",
       "textVersion": "Verzió",
-      "textVersionHistory": "Naplótörténet"
+      "textVersionHistory": "Naplótörténet",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textHelpCenter": "Help Center",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

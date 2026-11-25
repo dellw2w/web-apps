@@ -44,6 +44,52 @@ if (Common === undefined)
 
 var FONT_TYPE_RECENT = 4;
 
+// 汉字字体名单（英文家族名），用于把中文字体排到字体列表前面
+var CJK_FONT_NAME_KEYS = {
+    'simsun':1, 'nsimsun':1, 'simhei':1, 'simkai':1, 'simfang':1, 'fangsong':1, 'kaiti':1, 'heiti':1,
+    'microsoft yahei':1, 'microsoft jhenghei':1, 'dengxian':1,
+    'stsong':1, 'stkaiti':1, 'stfangsong':1, 'stheiti':1, 'stxihei':1, 'songti':1, 'kaiti_sc':1,
+    'mingliu':1, 'pmingliu':1, 'dfkai-sb':1,
+    'ms gothic':1, 'ms mincho':1, 'meiryo':1, 'yu gothic':1, 'yu mincho':1,
+    'malgun gothic':1, 'batang':1, 'gulim':1, 'dotum':1, 'takao':1
+};
+// 判断字体名是否属于"汉字字体"：名称里含汉字，或属于常见中文字体的英文名
+function isCJKFontName(name) {
+    if (!name)
+        return false;
+
+    for (var i = 0, c; i < name.length; ++i) {
+        c = name.charCodeAt(i);
+        if ((c >= 0x3400 && c <= 0x4DBF) || (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF))
+            return true;
+    }
+
+    var lower = String(name).toLowerCase();
+    for (var key in CJK_FONT_NAME_KEYS) {
+        if (CJK_FONT_NAME_KEYS.hasOwnProperty(key) && lower.indexOf(key) === 0)
+            return true;
+    }
+
+    return false;
+}
+// 汉字字体排前，其余保持原有顺序（稳定排序）
+function sortFontsCJKFirst(list) {
+    if (!list || list.length < 2)
+        return list;
+
+    var indexed = list.map(function (font, index) {
+        return {font: font, index: index, group: isCJKFontName(font.name) ? 0 : 1};
+    });
+
+    indexed.sort(function (a, b) {
+        return (a.group - b.group) || (a.index - b.index);
+    });
+
+    return indexed.map(function (item) {
+        return item.font;
+    });
+}
+
 define([
     'common/main/lib/component/ComboBox'
 ], function () {
@@ -558,7 +604,8 @@ define([
 
                 this.loadSprite(function() {
                     spriteCols = Math.floor(me.spriteThumbs.width / (thumbs[thumbIdx].width)) || 1;
-                    me.store.set(store.toJSON());
+                    // 汉字字体排在字体列表前面
+                    me.store.set(sortFontsCJKFirst(store.toJSON()));
 
                     me.rendered = false;
                     if (!_.isUndefined(me.scroller)) {

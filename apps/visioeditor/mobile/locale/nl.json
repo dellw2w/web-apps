@@ -123,7 +123,9 @@
     "unknownErrorText": "Onbekende fout.",
     "uploadImageExtMessage": "Onbekend afbeeldingformaat. ",
     "uploadImageFileCountMessage": "Geen afbeeldingen geüpload.",
-    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB."
+    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Gegevens worden geladen...",
@@ -214,7 +216,8 @@
       "textVersion": "Versie",
       "textVisioInfo": "Info over diagram viewer ",
       "textVisioSettings": "Instellingen voor diagram viewer",
-      "textVisioTitle": "Titel van diagram viewer"
+      "textVisioTitle": "Titel van diagram viewer",
+      "textOpenLocation": "Open location"
     }
   }
 }

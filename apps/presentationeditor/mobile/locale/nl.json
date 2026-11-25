@@ -33,7 +33,9 @@
       "textResolve": "Oplossen",
       "textSharingSettings": "Instellingen delen",
       "textTryUndoRedo": "De functies Ongedaan maken/Annuleren zijn uitgeschakeld in de Modus Gezamenlijk bewerken.",
-      "textUsers": "Gebruikers"
+      "textUsers": "Gebruikers",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Geen vulling"
@@ -244,7 +246,9 @@
     "unknownErrorText": "Onbekende fout.",
     "uploadImageExtMessage": "Onbekende afbeeldingsindeling.",
     "uploadImageFileCountMessage": "Geen afbeeldingen geüpload.",
-    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB."
+    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Gegevens worden geladen...",
@@ -278,7 +282,8 @@
     "txtEditingMode": "Bewerkmodus instellen...",
     "uploadImageTextText": "Afbeelding wordt geüpload...",
     "uploadImageTitleText": "Afbeelding wordt geüpload",
-    "waitText": "Een moment geduld..."
+    "waitText": "Een moment geduld...",
+    "changesSaved": "All changes saved"
   },
   "Toolbar": {
     "btnRestartNow": "Nu opnieuw starten",
@@ -290,7 +295,12 @@
     "textEnterNewFileName": "Vul een nieuwe bestandsnaam in",
     "textOk": "OK",
     "textRenameFile": "Bestand hernoemen",
-    "textSwitchToDesktop": "Omschakelen naar desktopweergave"
+    "textSwitchToDesktop": "Omschakelen naar desktopweergave",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -508,7 +518,55 @@
       "textZoomOut": "Uitzoomen",
       "textZoomRotate": "Zoomen en draaien",
       "txtHeight": "Hoogte",
-      "txtWidth": "Breedte"
+      "txtWidth": "Breedte",
+      "textBlinds": "Blinds",
+      "textBox": "Box",
+      "textBoxZoom": "Box Zoom",
+      "textCenter": "From Center",
+      "textChecker": "Checker",
+      "textCircle": "Circle",
+      "textClose": "Close",
+      "textComb": "Comb",
+      "textCube": "Cube",
+      "textCut": "Cut",
+      "textDiamond": "Diamond",
+      "textDissolve": "Dissolve",
+      "textDoors": "Doors",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textFlip": "Flip",
+      "textFromBottom": "From Bottom",
+      "textFromBottomLeft": "From Bottom-Left",
+      "textFromBottomRight": "From Bottom-Right",
+      "textFromLeft": "From Left",
+      "textFromRight": "From Right",
+      "textFromTop": "From Top",
+      "textFromTopLeft": "From Top-Left",
+      "textFromTopRight": "From Top-Right",
+      "textGallery": "Gallery",
+      "textHoneycomb": "Honeycomb",
+      "textHorizontal": "Horizontal",
+      "textIn": "In",
+      "textMorph": "Morph",
+      "textOrbit": "Orbit",
+      "textOut": "Out",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textPlus": "Plus",
+      "textRandom": "Random",
+      "textRandomBars": "Random Bars",
+      "textRipple": "Ripple",
+      "textRotate": "Rotate",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "textSwitch": "Switch",
+      "textVertical": "Vertical",
+      "textVortex": "Vortex",
+      "textWindow": "Window",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "Standaard (4:3)",
@@ -577,7 +635,28 @@
       "textUnitOfMeasurement": "Maateenheid",
       "textUploaded": "Geüpload",
       "textVersion": "Versie",
-      "textVersionHistory": "Versiegeschiedenis"
+      "textVersionHistory": "Versiegeschiedenis",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textHelpCenter": "Help Center",
+      "textOpenLocation": "Open location",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

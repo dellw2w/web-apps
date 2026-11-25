@@ -167,7 +167,9 @@
       "textTryUndoRedo": "快速共同编辑模式下，撤销/重做功能被禁用。",
       "textUnderline": "下划线",
       "textUsers": "用户",
-      "textWidow": "孤行控制"
+      "textWidow": "孤行控制",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "无填充"
@@ -426,7 +428,9 @@
     "textWrapText": "环绕文字",
     "textYourOption": "您的选择",
     "txtHeight": "高度",
-    "txtWidth": "宽度"
+    "txtWidth": "宽度",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "转换超时",
@@ -533,7 +537,8 @@
     "txtEditingMode": "设置编辑模式..",
     "uploadImageTextText": "上传图片...",
     "uploadImageTitleText": "图片上传中",
-    "waitText": "请稍候..."
+    "waitText": "请稍候...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "错误",
@@ -828,7 +833,29 @@
     "txtDownloadTxt": "下载TXT",
     "txtIncorrectPwd": "密码错误",
     "txtOk": "确定",
-    "txtProtected": "输入密码并打开文件后，将重置当前密码"
+    "txtProtected": "输入密码并打开文件后，将重置当前密码",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "立即重启",
@@ -844,6 +871,11 @@
     "textSwitchedMobileView": "切换到“移动设备”视图",
     "textSwitchedStandardView": "切换到标准视图",
     "textSwitchToDesktop": "切换到桌面模式",
-    "warnEmptyRequiredField": "要发送表单，请填写所有必填项。"
+    "warnEmptyRequiredField": "要发送表单，请填写所有必填项。",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

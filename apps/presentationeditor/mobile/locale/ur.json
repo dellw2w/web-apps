@@ -33,7 +33,9 @@
       "textResolve": "حل کریں",
       "textSharingSettings": "اشتراک کی ترتیبات",
       "textTryUndoRedo": "ریڈو / ریڈو فنکشنز فاسٹ کو ایڈیٹنگ موڈ کیلئے غیر فعال ہیں۔",
-      "textUsers": "صارفین"
+      "textUsers": "صارفین",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "کوئی بھرنا"
@@ -244,7 +246,9 @@
     "unknownErrorText": "نامعلوم خرابی",
     "uploadImageExtMessage": "نامعلوم تصویر کا فارمیٹ۔",
     "uploadImageFileCountMessage": "کوئ تصاویر اپلوڈ نہیں کی گیئں",
-    "uploadImageSizeMessage": " تصویر بہت بڑی ہے۔ زیادہ سے زیادہ سائز ہے  پچیس ایم بی "
+    "uploadImageSizeMessage": " تصویر بہت بڑی ہے۔ زیادہ سے زیادہ سائز ہے  پچیس ایم بی ",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "ڈیٹا لوڈ ہو رہا ہے…",
@@ -278,7 +282,8 @@
     "txtEditingMode": "ترمیم کا طریقہ طے کریں۔۔۔",
     "uploadImageTextText": "تصویر اپ لوڈ ہو رہی ہے۔۔۔",
     "uploadImageTitleText": "تصویر اپ لوڈ ہو رہی ہے",
-    "waitText": "برائے مہربانی انتظار کریں..."
+    "waitText": "برائے مہربانی انتظار کریں...",
+    "changesSaved": "All changes saved"
   },
   "Toolbar": {
     "btnRestartNow": "ابھی دوبارہ شروع کریں۔",
@@ -290,7 +295,12 @@
     "textEnterNewFileName": "ایک نیا فائل کا نام درج کریں۔",
     "textOk": "او کے",
     "textRenameFile": "فائل کا نام تبدیل کریں۔",
-    "textSwitchToDesktop": "ڈیسک ٹاپ پر سوئچ کریں۔"
+    "textSwitchToDesktop": "ڈیسک ٹاپ پر سوئچ کریں۔",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -509,7 +519,54 @@
       "textZoomOut": "زوم آوّٹ",
       "textZoomRotate": "زوم اور گھمائیں",
       "txtHeight": "اونچائی",
-      "txtWidth": "چوڑائی"
+      "txtWidth": "چوڑائی",
+      "textBlinds": "Blinds",
+      "textBox": "Box",
+      "textBoxZoom": "Box Zoom",
+      "textCenter": "From Center",
+      "textChecker": "Checker",
+      "textCircle": "Circle",
+      "textClose": "Close",
+      "textComb": "Comb",
+      "textCube": "Cube",
+      "textCut": "Cut",
+      "textDiamond": "Diamond",
+      "textDissolve": "Dissolve",
+      "textDoors": "Doors",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textFlip": "Flip",
+      "textFromBottom": "From Bottom",
+      "textFromBottomLeft": "From Bottom-Left",
+      "textFromBottomRight": "From Bottom-Right",
+      "textFromLeft": "From Left",
+      "textFromRight": "From Right",
+      "textFromTop": "From Top",
+      "textFromTopLeft": "From Top-Left",
+      "textFromTopRight": "From Top-Right",
+      "textGallery": "Gallery",
+      "textHoneycomb": "Honeycomb",
+      "textHorizontal": "Horizontal",
+      "textIn": "In",
+      "textOrbit": "Orbit",
+      "textOut": "Out",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textPlus": "Plus",
+      "textRandom": "Random",
+      "textRandomBars": "Random Bars",
+      "textRipple": "Ripple",
+      "textRotate": "Rotate",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "textSwitch": "Switch",
+      "textVertical": "Vertical",
+      "textVortex": "Vortex",
+      "textWindow": "Window",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "معیاری (۴: ۳)",
@@ -578,7 +635,28 @@
       "textUnitOfMeasurement": "پیما ئش کا یونٹ",
       "textUploaded": "اپ لوڈ کردہ",
       "textVersion": "ورژن",
-      "textVersionHistory": "ورژن کی تاریخ"
+      "textVersionHistory": "ورژن کی تاریخ",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textHelpCenter": "Help Center",
+      "textOpenLocation": "Open location",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

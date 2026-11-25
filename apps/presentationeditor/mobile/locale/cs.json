@@ -33,7 +33,9 @@
       "textResolve": "Vyřešit",
       "textSharingSettings": "Nastavení sdílení",
       "textTryUndoRedo": "Funkce Zpět/Znovu jsou vypnuty pro rychlý režim spolupráce.",
-      "textUsers": "Uživatelé"
+      "textUsers": "Uživatelé",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Bez výplně"
@@ -244,7 +246,9 @@
     "unknownErrorText": "Neznámá chyba.",
     "uploadImageExtMessage": "Neznámý formát obrázku.",
     "uploadImageFileCountMessage": "Žádné obrázky nenahrány.",
-    "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB."
+    "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Načítání dat...",
@@ -278,7 +282,8 @@
     "txtEditingMode": "Nastavit režim úprav…",
     "uploadImageTextText": "Nahrávání obrázku...",
     "uploadImageTitleText": "Nahrávání obrázku",
-    "waitText": "Čekejte prosím..."
+    "waitText": "Čekejte prosím...",
+    "changesSaved": "All changes saved"
   },
   "Toolbar": {
     "btnRestartNow": "Restartovat nyní",
@@ -290,7 +295,12 @@
     "textEnterNewFileName": "Zadejte nový název souboru",
     "textOk": "OK",
     "textRenameFile": "Přejmenovat soubor",
-    "textSwitchToDesktop": "Přepnout na desktopový režim"
+    "textSwitchToDesktop": "Přepnout na desktopový režim",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -509,7 +519,54 @@
       "textZoomOut": "Oddálit",
       "textZoomRotate": "Přiblížit a otočit",
       "txtHeight": "Výška",
-      "txtWidth": "Šířka"
+      "txtWidth": "Šířka",
+      "textBlinds": "Blinds",
+      "textBox": "Box",
+      "textBoxZoom": "Box Zoom",
+      "textCenter": "From Center",
+      "textChecker": "Checker",
+      "textCircle": "Circle",
+      "textClose": "Close",
+      "textComb": "Comb",
+      "textCube": "Cube",
+      "textCut": "Cut",
+      "textDiamond": "Diamond",
+      "textDissolve": "Dissolve",
+      "textDoors": "Doors",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textFlip": "Flip",
+      "textFromBottom": "From Bottom",
+      "textFromBottomLeft": "From Bottom-Left",
+      "textFromBottomRight": "From Bottom-Right",
+      "textFromLeft": "From Left",
+      "textFromRight": "From Right",
+      "textFromTop": "From Top",
+      "textFromTopLeft": "From Top-Left",
+      "textFromTopRight": "From Top-Right",
+      "textGallery": "Gallery",
+      "textHoneycomb": "Honeycomb",
+      "textHorizontal": "Horizontal",
+      "textIn": "In",
+      "textOrbit": "Orbit",
+      "textOut": "Out",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textPlus": "Plus",
+      "textRandom": "Random",
+      "textRandomBars": "Random Bars",
+      "textRipple": "Ripple",
+      "textRotate": "Rotate",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "textSwitch": "Switch",
+      "textVertical": "Vertical",
+      "textVortex": "Vortex",
+      "textWindow": "Window",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "Standardní (4:3)",
@@ -578,7 +635,28 @@
       "textUnitOfMeasurement": "Zobrazovat hodnoty v jednotkách",
       "textUploaded": "Nahráno",
       "textVersion": "Verze",
-      "textVersionHistory": "Historie verzí"
+      "textVersionHistory": "Historie verzí",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textHelpCenter": "Help Center",
+      "textOpenLocation": "Open location",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

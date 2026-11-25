@@ -216,7 +216,8 @@
       "textVersion": "Verzió",
       "textVisioInfo": "Diagramnéző-információ",
       "textVisioSettings": "Diagramnéző-beállítások",
-      "textVisioTitle": "Diagramnéző-cím"
+      "textVisioTitle": "Diagramnéző-cím",
+      "textOpenLocation": "Open location"
     }
   }
 }

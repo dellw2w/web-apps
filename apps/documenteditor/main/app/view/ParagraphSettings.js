@@ -81,6 +81,10 @@ define([
                 LeftIndent: null,
                 RightIndent: null,
                 FirstLine: null,
+                LeftChars: null,
+                RightChars: null,
+                FirstLineChars: null,
+                HangingChars: null,
                 CurSpecial: undefined
             };
             this.spinners = [];
@@ -99,6 +103,22 @@ define([
                 {displayValue: this.textNoneSpecial, value: c_paragraphSpecial.NONE_SPECIAL, defaultValue: 0},
                 {displayValue: this.textFirstLine, value: c_paragraphSpecial.FIRST_LINE, defaultValue: 12.7},
                 {displayValue: this.textHanging, value: c_paragraphSpecial.HANGING, defaultValue: 12.7}
+            ];
+
+            var defIndentUnit = this.getDefaultIndentUnit();
+            this._indentUnits = {
+                left    : defIndentUnit,
+                right   : defIndentUnit,
+                // 特殊格式（首行缩进/悬挂缩进）默认以「字符」为单位
+                special : 'char'
+            };
+
+            this._arrUnitsIndent = [
+                {displayValue: this.textUnitPt,   value: 'pt'},
+                {displayValue: this.textUnitInch, value: 'in'},
+                {displayValue: this.textUnitCm,   value: 'cm'},
+                {displayValue: this.textUnitMm,   value: 'mm'},
+                {displayValue: this.textUnitChar, value: 'char'}
             ];
 
             this.render();
@@ -207,10 +227,10 @@ define([
             this.numIndentsLeft = new Common.UI.MetricSpinner({
                 el: $markup.findById('#paragraph-spin-indent-left'),
                 step: .1,
-                width: 85,
-                defaultUnit : "cm",
+                width: 52,
+                defaultUnit : "",
                 defaultValue : 0,
-                value: '0 cm',
+                value: '0',
                 maxValue: 55.87,
                 minValue: -55.87,
                 disabled: this._locked,
@@ -225,10 +245,10 @@ define([
             this.numIndentsRight = new Common.UI.MetricSpinner({
                 el: $markup.findById('#paragraph-spin-indent-right'),
                 step: .1,
-                width: 85,
-                defaultUnit : "cm",
+                width: 52,
+                defaultUnit : "",
                 defaultValue : 0,
-                value: '0 cm',
+                value: '0',
                 maxValue: 55.87,
                 minValue: -55.87,
                 disabled: this._locked,
@@ -262,10 +282,10 @@ define([
             this.numSpecialBy = new Common.UI.MetricSpinner({
                 el: $markup.findById('#paragraph-spin-special-by'),
                 step: .1,
-                width: 85,
-                defaultUnit : "cm",
+                width: 52,
+                defaultUnit : "",
                 defaultValue : 0,
-                value: '0 cm',
+                value: '0',
                 maxValue: 55.87,
                 minValue: 0,
                 disabled: this._locked,
@@ -276,6 +296,48 @@ define([
             });
             this.spinners.push(this.numSpecialBy);
             this.lockedControls.push(this.numSpecialBy);
+
+            this.cmbUnitIndentLeft = new Common.UI.ComboBox({
+                el: $markup.findById('#paragraph-unit-indent-left'),
+                cls: 'unit-combo',
+                editable: false,
+                data: this._arrUnitsIndent,
+                style: 'width: 42px;',
+                menuStyle   : 'min-width: 46px;',
+                disabled: this._locked,
+                takeFocusOnClose: true
+            });
+            this.cmbUnitIndentLeft.setValue(this._indentUnits.left);
+            this.cmbUnitIndentLeft.on('selected', _.bind(this.onIndentUnitSelect, this, 'left'));
+            this.lockedControls.push(this.cmbUnitIndentLeft);
+
+            this.cmbUnitIndentRight = new Common.UI.ComboBox({
+                el: $markup.findById('#paragraph-unit-indent-right'),
+                cls: 'unit-combo',
+                editable: false,
+                data: this._arrUnitsIndent,
+                style: 'width: 42px;',
+                menuStyle   : 'min-width: 46px;',
+                disabled: this._locked,
+                takeFocusOnClose: true
+            });
+            this.cmbUnitIndentRight.setValue(this._indentUnits.right);
+            this.cmbUnitIndentRight.on('selected', _.bind(this.onIndentUnitSelect, this, 'right'));
+            this.lockedControls.push(this.cmbUnitIndentRight);
+
+            this.cmbUnitSpecialBy = new Common.UI.ComboBox({
+                el: $markup.findById('#paragraph-unit-special-by'),
+                cls: 'unit-combo',
+                editable: false,
+                data: this._arrUnitsIndent,
+                style: 'width: 42px;',
+                menuStyle   : 'min-width: 46px;',
+                disabled: this._locked,
+                takeFocusOnClose: true
+            });
+            this.cmbUnitSpecialBy.setValue(this._indentUnits.special);
+            this.cmbUnitSpecialBy.on('selected', _.bind(this.onIndentUnitSelect, this, 'special'));
+            this.lockedControls.push(this.cmbUnitSpecialBy);
 
             this.numLineHeight.on('change', this.onNumLineHeightChange.bind(this));
             this.numSpacingBefore.on('change', this.onNumSpacingBeforeChange.bind(this));
@@ -397,13 +459,92 @@ define([
             this.fireEvent('editcomplete', this);
         },
 
-        onSpecialSelect: function(combo, record) {
-            var special = record.value,
-                specialBy = (special === c_paragraphSpecial.NONE_SPECIAL) ? 0 : this.numSpecialBy.getNumberValue();
-            specialBy = Common.Utils.Metric.fnRecalcToMM(specialBy);
-            if (specialBy === 0) {
-                specialBy = this._arrSpecial[special].defaultValue;
+        // Единица измерения отступа по умолчанию — та же, что и в настройках документа.
+        // Символы используются только если пользователь явно выбрал их в списке единиц.
+        getDefaultIndentUnit: function() {
+            var metric = Common.Utils.Metric.getCurrentMetric();
+            if (metric === Common.Utils.Metric.c_MetricUnits.pt)
+                return 'pt';
+            if (metric === Common.Utils.Metric.c_MetricUnits.inch)
+                return 'in';
+            return 'cm';
+        },
+
+        // Ширина одного символа (в миллиметрах) для текущего абзаца
+        getCharWidth: function() {
+            var fontSize = 12;
+            if (this.api && this.api.get_TextProps) {
+                try {
+                    var textProps = this.api.get_TextProps();
+                    if (textProps && textProps.get_TextPr && textProps.get_TextPr().get_FontSize())
+                        fontSize = textProps.get_TextPr().get_FontSize();
+                } catch (e) {
+                }
             }
+            return fontSize * 25.4 / 72.0;
+        },
+
+        indentToMM: function(value, unit) {
+            if (value === null || value === undefined)
+                return value;
+            if (unit === 'char')
+                return value * this.getCharWidth();
+            return Common.Utils.Metric.fnRecalcToMMByUnit(value, unit);
+        },
+
+        indentFromMM: function(value, unit) {
+            if (value === null || value === undefined)
+                return value;
+            if (unit === 'char') {
+                var width = this.getCharWidth();
+                return width > 0 ? parseFloat((value / width).toFixed(2)) : 0;
+            }
+            return Common.Utils.Metric.fnRecalcFromMMByUnit(value, unit);
+        },
+
+        // Значение отступа для показа в поле: приоритет у значения, заданного в символах
+        indentDisplayValue: function(valueMM, unit, chars) {
+            if (unit === 'char' && chars !== null && chars !== undefined)
+                return parseFloat((chars / 100).toFixed(2));
+            // Отступ задан только в символах — показываем эквивалент в текущей единице
+            if ((valueMM === null || valueMM === undefined) && chars !== null && chars !== undefined)
+                valueMM = chars / 100 * this.getCharWidth();
+            if (valueMM === null || valueMM === undefined)
+                return '';
+            return this.indentFromMM(valueMM, unit);
+        },
+
+        // Значение первой строки в символах со знаком: отрицательное - выступ
+        getSpecialChars: function() {
+            if (this._state.FirstLineChars !== null && this._state.FirstLineChars !== undefined)
+                return this._state.FirstLineChars;
+            if (this._state.HangingChars !== null && this._state.HangingChars !== undefined)
+                return -this._state.HangingChars;
+            return null;
+        },
+
+        updateIndentValues: function() {
+            var first = this._state.FirstLine;
+            this.numIndentsLeft.setValue(this.indentDisplayValue(this._state.LeftIndent, this._indentUnits.left, this._state.LeftChars), true);
+            this.numIndentsRight.setValue(this.indentDisplayValue(this._state.RightIndent, this._indentUnits.right, this._state.RightChars), true);
+            this.numSpecialBy.setValue(first !== null && first !== undefined ? Math.abs(this.indentDisplayValue(first, this._indentUnits.special, this.getSpecialChars())) : '', true);
+        },
+
+        onIndentUnitSelect: function(name, combo, record) {
+            this._indentUnits[name] = record.value;
+            this.updateIndentValues();
+            this.fireEvent('editcomplete', this);
+        },
+
+        onSpecialSelect: function(combo, record) {
+            var unit = this._indentUnits.special,
+                special = record.value,
+                specialBy = (special === c_paragraphSpecial.NONE_SPECIAL) ? 0 : this.indentToMM(this.numSpecialBy.getNumberValue(), unit);
+            // 选择「首行缩进 / 悬挂缩进」时若还未设置缩进值，默认 2 个字符
+            if (!specialBy && special !== c_paragraphSpecial.NONE_SPECIAL) {
+                specialBy = 2 * this.getCharWidth();
+            }
+            this.numSpecialBy.setValue(this.indentFromMM(specialBy, unit), true);
             if (special === c_paragraphSpecial.HANGING) {
                 specialBy = -specialBy;
             }
@@ -411,10 +552,30 @@ define([
             var props = new Asc.asc_CParagraphProperty();
             props.put_Ind(new Asc.asc_CParagraphInd());
             props.get_Ind().put_FirstLine(specialBy);
+
+            if (unit === 'char') {
+                var specialChars = Math.round(Math.abs(specialBy) / this.getCharWidth() * 100);
+                if (special === c_paragraphSpecial.HANGING) {
+                    props.get_Ind().put_HangingChars(specialChars);
+                    props.get_Ind().put_FirstLineChars(null);
+                } else {
+                    props.get_Ind().put_FirstLineChars(special === c_paragraphSpecial.NONE_SPECIAL ? 0 : specialChars);
+                    props.get_Ind().put_HangingChars(null);
+                }
+            } else {
+                props.get_Ind().put_FirstLineChars(null);
+                props.get_Ind().put_HangingChars(null);
+            }
+
             if (specialBy<0 || this._state.FirstLine<0) {
                 var left = this._state.LeftIndent;
                 if (left !== undefined && left !== null) {
                     props.get_Ind().put_Left(specialBy<0 ? left-specialBy : left);
+                }
+                var leftChars = this._state.LeftChars;
+                if (leftChars !== null && leftChars !== undefined) {
+                    var specialCharsDelta = Math.round(Math.abs(specialBy) / this.getCharWidth() * 100) * (special === c_paragraphSpecial.HANGING ? -1 : 1);
+                    props.get_Ind().put_LeftChars(Math.max(0, Math.round(leftChars - specialCharsDelta)));
                 }
             }
 
@@ -424,7 +585,8 @@ define([
         },
 
         onFirstLineChange: function(field, newValue, oldValue, eOpts){
-            var specialBy = Common.Utils.Metric.fnRecalcToMM(field.getNumberValue());
+            var unit = this._indentUnits.special,
+                specialBy = this.indentToMM(field.getNumberValue(), unit);
             if (this._state.CurSpecial === c_paragraphSpecial.HANGING) {
                 specialBy = -specialBy;
             }
@@ -432,10 +594,30 @@ define([
             var props = new Asc.asc_CParagraphProperty();
             props.put_Ind(new Asc.asc_CParagraphInd());
             props.get_Ind().put_FirstLine(specialBy);
+
+            if (unit === 'char') {
+                var specialChars = Math.round(Math.abs(specialBy) / this.getCharWidth() * 100);
+                if (specialBy < 0) {
+                    props.get_Ind().put_HangingChars(specialChars);
+                    props.get_Ind().put_FirstLineChars(null);
+                } else {
+                    props.get_Ind().put_FirstLineChars(specialChars);
+                    props.get_Ind().put_HangingChars(null);
+                }
+            } else {
+                props.get_Ind().put_FirstLineChars(null);
+                props.get_Ind().put_HangingChars(null);
+            }
+
             if (specialBy<0 || this._state.FirstLine<0) {
                 var left = this._state.LeftIndent;
                 if (left !== undefined && left !== null) {
                     props.get_Ind().put_Left(specialBy<0 ? left-specialBy : left);
+                }
+                var leftChars = this._state.LeftChars;
+                if (leftChars !== null && leftChars !== undefined) {
+                    var specialCharsDelta = Math.round(Math.abs(specialBy) / this.getCharWidth() * 100) * (specialBy < 0 ? -1 : 1);
+                    props.get_Ind().put_LeftChars(Math.max(0, Math.round(leftChars - specialCharsDelta)));
                 }
             }
 
@@ -444,21 +626,40 @@ define([
         },
 
         onNumIndentsLeftChange: function(field, newValue, oldValue, eOpts){
-            var left = Common.Utils.Metric.fnRecalcToMM(field.getNumberValue());
+            var unit = this._indentUnits.left,
+                value = field.getNumberValue(),
+                left = this.indentToMM(value, unit);
             if (this._state.FirstLine<0) {
                 left = left-this._state.FirstLine;
             }
             var props = new Asc.asc_CParagraphProperty();
             props.put_Ind(new Asc.asc_CParagraphInd());
             props.get_Ind().put_Left(left);
+            if (unit === 'char') {
+                var leftChars = value * 100;
+                if (this._state.FirstLine<0) {
+                    var firstChars = this.getSpecialChars();
+                    if (firstChars !== null)
+                        leftChars = leftChars - firstChars;
+                }
+                props.get_Ind().put_LeftChars(Math.max(0, Math.round(leftChars)));
+            } else {
+                props.get_Ind().put_LeftChars(null);
+            }
             if (this.api)
                 this.api.paraApply(props);
         },
 
         onNumIndentsRightChange: function(field, newValue, oldValue, eOpts){
+            var unit = this._indentUnits.right,
+                value = field.getNumberValue();
             var props = new Asc.asc_CParagraphProperty();
             props.put_Ind(new Asc.asc_CParagraphInd());
-            props.get_Ind().put_Right(Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
+            props.get_Ind().put_Right(this.indentToMM(value, unit));
+            if (unit === 'char')
+                props.get_Ind().put_RightChars(Math.max(0, Math.round(value * 100)));
+            else
+                props.get_Ind().put_RightChars(null);
             if (this.api)
                 this.api.paraApply(props);
         },
@@ -528,23 +729,30 @@ define([
                     left = (indents !== null) ? indents.get_Left() : null;
                 if (first<0 && left !== null)
                     left = left + first;
-                if ( Math.abs(this._state.LeftIndent-left)>0.001 ||
-                    (this._state.LeftIndent===null || left===null)&&(this._state.LeftIndent!==left)) {
-                    this.numIndentsLeft.setValue(left!==null ? Common.Utils.Metric.fnRecalcFromMM(left) : '', true);
-                    this._state.LeftIndent=left;
-                }
-
-                if ( Math.abs(this._state.FirstLine-first)>0.001 ||
-                    (this._state.FirstLine===null || first===null)&&(this._state.FirstLine!==first)) {
-                    this.numSpecialBy.setValue(first!==null ? Math.abs(Common.Utils.Metric.fnRecalcFromMM(first)) : '', true);
-                    this._state.FirstLine=first;
-                }
 
                 var value = (indents !== null) ? indents.get_Right() : null;
-                if ( Math.abs(this._state.RightIndent-value)>0.001 ||
-                    (this._state.RightIndent===null || value===null)&&(this._state.RightIndent!==value)) {
-                    this.numIndentsRight.setValue(value!==null ? Common.Utils.Metric.fnRecalcFromMM(value) : '', true);
-                    this._state.RightIndent=value;
+                var leftChars = (indents !== null) ? indents.get_LeftChars() : null,
+                    rightChars = (indents !== null) ? indents.get_RightChars() : null,
+                    firstLineChars = (indents !== null) ? indents.get_FirstLineChars() : null,
+                    hangingChars = (indents !== null) ? indents.get_HangingChars() : null;
+                if ( Math.abs(this._state.LeftIndent-left)>0.001 ||
+                    (this._state.LeftIndent===null || left===null)&&(this._state.LeftIndent!==left) ||
+                    Math.abs(this._state.FirstLine-first)>0.001 ||
+                    (this._state.FirstLine===null || first===null)&&(this._state.FirstLine!==first) ||
+                    Math.abs(this._state.RightIndent-value)>0.001 ||
+                    (this._state.RightIndent===null || value===null)&&(this._state.RightIndent!==value) ||
+                    this._state.LeftChars!==leftChars ||
+                    this._state.RightChars!==rightChars ||
+                    this._state.FirstLineChars!==firstLineChars ||
+                    this._state.HangingChars!==hangingChars) {
+                    this._state.LeftIndent = left;
+                    this._state.FirstLine = first;
+                    this._state.RightIndent = value;
+                    this._state.LeftChars = leftChars;
+                    this._state.RightChars = rightChars;
+                    this._state.FirstLineChars = firstLineChars;
+                    this._state.HangingChars = hangingChars;
+                    this.updateIndentValues();
                 }
 
                 value = prop.asc_getRtlDirection();
@@ -592,13 +800,16 @@ define([
             if (this.spinners) {
                 for (var i=0; i<this.spinners.length; i++) {
                     var spinner = this.spinners[i];
-                    spinner.setDefaultUnit(Common.Utils.Metric.getCurrentMetricName());
+                    var isIndentSpinner = (spinner.el.id == 'paragraph-spin-indent-left' || spinner.el.id == 'paragraph-spin-indent-right' || spinner.el.id == 'paragraph-spin-special-by');
+                    if (!isIndentSpinner)
+                        spinner.setDefaultUnit(Common.Utils.Metric.getCurrentMetricName());
                     if (spinner.el.id == 'paragraphadv-spin-position' || spinner.el.id == 'paragraph-spin-spacing-before' || spinner.el.id == 'paragraph-spin-spacing-after')
                         spinner.setStep(Common.Utils.Metric.getCurrentMetric()==Common.Utils.Metric.c_MetricUnits.pt ? 1 : 0.01);
                     else
                         spinner.setStep(Common.Utils.Metric.getCurrentMetric()==Common.Utils.Metric.c_MetricUnits.pt ? 1 : 0.1);
                 }
             }
+            this.updateIndentValues();
             this._arrLineRule[2].defaultUnit =  this._arrLineRule[0].defaultUnit = Common.Utils.Metric.getCurrentMetricName();
             this._arrLineRule[2].minValue =  this._arrLineRule[0].minValue = parseFloat(Common.Utils.Metric.fnRecalcFromMM(0.3).toFixed(2));
             this._arrLineRule[2].step =  this._arrLineRule[0].step = (Common.Utils.Metric.getCurrentMetric()==Common.Utils.Metric.c_MetricUnits.pt) ? 1 : 0.01;
@@ -724,8 +935,14 @@ define([
         strIndentsLeftText:     'Left',
         strIndentsRightText:    'Right',
         strIndentsSpecial: 'Special',
+        strIndentsBy: 'By',
         textNoneSpecial: '(none)',
         textFirstLine: 'First line',
-        textHanging: 'Hanging'
+        textHanging: 'Hanging',
+        textUnitPt: 'pt',
+        textUnitInch: 'in',
+        textUnitCm: 'cm',
+        textUnitMm: 'mm',
+        textUnitChar: 'char'
     }, DE.Views.ParagraphSettings || {}));
 });

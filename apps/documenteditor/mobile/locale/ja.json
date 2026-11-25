@@ -167,7 +167,9 @@
       "textTryUndoRedo": "高速で共同な編集モードでは、元に戻す/やり直し機能が無効になります。",
       "textUnderline": "下線",
       "textUsers": "ユーザー",
-      "textWidow": "改ページ時 1 行残して段落を区切らない"
+      "textWidow": "改ページ時 1 行残して段落を区切らない",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "塗りつぶしなし"
@@ -426,7 +428,9 @@
     "textWrapText": "テキストの折り返し",
     "textYourOption": "ユーザーのオプション",
     "txtHeight": "高さ",
-    "txtWidth": "幅"
+    "txtWidth": "幅",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "変換のタイムアウトを超過しました。",
@@ -831,7 +835,27 @@
     "txtDownloadTxt": "TXTをダウンロード",
     "txtIncorrectPwd": "パスワードが間違い",
     "txtOk": "OK",
-    "txtProtected": "パスワードを入力しファイルを開く次第カレントパスワードがリセットされます。"
+    "txtProtected": "パスワードを入力しファイルを開く次第カレントパスワードがリセットされます。",
+    "textAboutGroup": "About",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "今すぐ再起動",
@@ -847,6 +871,11 @@
     "textSwitchedMobileView": "モバイルビューに切り替えました",
     "textSwitchedStandardView": "標準ビューに切り替えました",
     "textSwitchToDesktop": "デスクトップ版に切り替える",
-    "warnEmptyRequiredField": "必須事項をすべて入力し、送信してください。"
+    "warnEmptyRequiredField": "必須事項をすべて入力し、送信してください。",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

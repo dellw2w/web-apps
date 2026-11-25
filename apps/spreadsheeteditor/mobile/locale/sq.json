@@ -33,7 +33,9 @@
       "textResolve": "Zgjidh",
       "textSharingSettings": "Shpërndarja e cilësimeve",
       "textTryUndoRedo": "Funksionet Zhbëj/Bëj përsëri janë çaktivizuar për modalitetin e bashkë-redaktimit të shpejtë.",
-      "textUsers": "Përdoruesit"
+      "textUsers": "Përdoruesit",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Ngjyra të personalizuara",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "Mos e shfaq përsëri",
     "textOk": "OK",
     "txtWarnUrl": "Shtypja e kësaj lidhjeje mund të jetë shumë e dëmshme për pajisjen dhe të dhënat e tua.<br>Jeni i sigurt që doni të vazhdoni?",
-    "warnMergeLostData": "Vetëm të dhënat nga qeliza e sipërme majtas do të mbeten në qelizën e bashkuar. <br>Jeni i sigurit që dëshironi të vazhdoni?"
+    "warnMergeLostData": "Vetëm të dhënat nga qeliza e sipërme majtas do të mbeten në qelizën e bashkuar. <br>Jeni i sigurit që dëshironi të vazhdoni?",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -384,7 +391,8 @@
     "uploadDocSizeMessage": "Kufiri maksimal i madhësisë së dokumentit është tejkaluar.",
     "uploadImageExtMessage": "Format i panjohur i fotos.",
     "uploadImageFileCountMessage": "Fotot nuk janë ngarkuar.",
-    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB."
+    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "Fjalëkalimi",
@@ -469,7 +477,12 @@
     "textEnterNewFileName": "Futni një emër të skedarit",
     "textOk": "OK",
     "textRenameFile": "Fshij skedarin",
-    "textSwitchToDesktop": "Kaloni në versionin desktop"
+    "textSwitchToDesktop": "Kaloni në versionin desktop",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -535,7 +548,12 @@
       "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\"",
       "txtSorting": "Rendtitjen",
       "txtSortSelected": "Renditja e zgjedhur",
-      "txtYes": "Po"
+      "txtYes": "Po",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "Paralajmërim",
@@ -743,7 +761,24 @@
       "textYen": "Jen",
       "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\"",
       "txtSortHigh2Low": "Rendit më të lartën në më të ultën",
-      "txtSortLow2High": "Rendit më të ultën në më të lartën"
+      "txtSortLow2High": "Rendit më të ultën në më të lartën",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "Zgjidh opsionin CSV ",
@@ -907,7 +942,24 @@
       "txtZhtw": "Kinezisht (Tradicionale)",
       "warnDownloadAs": "Në qoftë se vazhdoni të ruani në këtë format, të gjitha veçoritë përveç tekstit do të humbasin .<br>Jeni i sigurt që dëshironi të vazhdoni?",
       "warnDownloadCsv": "Formati CSV nuk mbështet ruajtjen e një skedari me shumë fletë dhe të të gjithë elementëve, përveç tekstit.<br>Për të ruajtur vetëm fletën e zgjedhur në CSV, shtypni OK.<br>Për të ruajtur të gjithë fletëllogaritësen dhe të gjitha veçoritë, klikoni Anulo dhe zgjidhni një format tjetër.",
-      "warnDownloadOds": "Ruajtja e këtij skedari mund te rezultojë në humbjen e disa formulave, formatimit të qelizave ose objekteve të integruara për shkak të mbështetjes së kufizuar të formateve.<br>Jeni të sigurt që dëshironi të vazhdoni?"
+      "warnDownloadOds": "Ruajtja e këtij skedari mund te rezultojë në humbjen e disa formulave, formatimit të qelizave ose objekteve të integruara për shkak të mbështetjes së kufizuar të formateve.<br>Jeni të sigurt që dëshironi të vazhdoni?",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

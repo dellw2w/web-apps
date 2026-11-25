@@ -216,7 +216,8 @@
       "textVersion": "バージョン",
       "textVisioInfo": "図表ビューア情報",
       "textVisioSettings": "図表ビューアの設定",
-      "textVisioTitle": "図表ビューアのタイトル"
+      "textVisioTitle": "図表ビューアのタイトル",
+      "textOpenLocation": "Open location"
     }
   }
 }

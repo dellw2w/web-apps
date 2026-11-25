@@ -33,7 +33,9 @@
       "textResolve": "Atrisināt",
       "textSharingSettings": "Koplietošanas iestatījumi",
       "textTryUndoRedo": "Atsaukšanas/atkārtošanas funkcijas ātrās koprediģēšanas režīmā ir atspējotas.",
-      "textUsers": "Lietotāji"
+      "textUsers": "Lietotāji",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Bez aizpildījuma"
@@ -53,7 +55,15 @@
       "textRestore": "Atjaunot",
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
-      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi",
+      "textWarningRestoreVersion": "Current file will be saved in version history.",
+      "titleWarningRestoreVersion": "Restore this version?"
+    },
+    "Themes": {
+      "dark": "Dark",
+      "light": "Light",
+      "system": "Same as system",
+      "textTheme": "Interface Theme"
     }
   },
   "ContextMenu": {
@@ -75,7 +85,8 @@
     "textDoNotShowAgain": "Nerādīt vēlreiz",
     "textOk": "OK",
     "textRows": "Rindas",
-    "txtWarnUrl": "Noklikšķinot uz šīs saites var kaitēt jūsu ierīcei un datiem.<br>Vai tiešām vēlaties turpināt?"
+    "txtWarnUrl": "Noklikšķinot uz šīs saites var kaitēt jūsu ierīcei un datiem.<br>Vai tiešām vēlaties turpināt?",
+    "menuDuplicate": "Duplicate"
   },
   "Controller": {
     "Main": {
@@ -112,7 +123,31 @@
         "Table": "Tabula",
         "X Axis": "X ass XAS",
         "Y Axis": "Y ass",
-        "Your text here": "Ievadiet savu tekstu"
+        "Your text here": "Ievadiet savu tekstu",
+        "Aspect": "Aspect",
+        "Blue": "Blue",
+        "Blue Green": "Blue Green",
+        "Blue II": "Blue II",
+        "Blue Warm": "Blue Warm",
+        "Grayscale": "Grayscale",
+        "Green": "Green",
+        "Green Yellow": "Green Yellow",
+        "Marquee": "Marquee",
+        "Median": "Median",
+        "Office": "Office",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Orange",
+        "Orange Red": "Orange Red",
+        "Paper": "Paper",
+        "Red": "Red",
+        "Red Orange": "Red Orange",
+        "Red Violet": "Red Violet",
+        "Slipstream": "Slipstream",
+        "Violet": "Violet",
+        "Violet II": "Violet II",
+        "Yellow": "Yellow",
+        "Yellow Orange": "Yellow Orange"
       },
       "textAnonymous": "Anonīms",
       "textBuyNow": "Apmeklēt vietni",
@@ -141,7 +176,16 @@
       "warnNoLicense": "Jūs sasniedzāt vienlaicīgu savienojumu ierobežojumu ar %1 redaktoriem. Šis dokuments tiks atvērts tikai skatīšanai. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
       "warnNoResources": "%1 serverim nav pietiekami resursu, lai atvērtu šo dokumentu rediģēšanai. Šis dokuments tiks atvērts tikai skatīšanai.",
       "warnNoLicenseUsers": "Jūs sasniedzāt %1 redaktoru lietotāju ierobežojumu. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
-      "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu."
+      "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu.",
+      "textNoLicenseTitle": "License limit reached",
+      "textNoResourcesTitle": "Not enough resources",
+      "textOk": "Ok",
+      "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "titleLicenseNotActive": "License not active",
+      "titleReadOnly": "Read-Only Mode",
+      "warnLicenseAnonymous": "Access denied for anonymous users.<br>This document will be opened for viewing only.",
+      "warnLicenseBefore": "License not active.<br>Please contact your administrator."
     }
   },
   "Error": {
@@ -188,7 +232,17 @@
     "unknownErrorText": "Nezināma kļūda.",
     "uploadImageExtMessage": "Nezināms attēla formāts.",
     "uploadImageFileCountMessage": "Nav augšupielādēto attēlu.",
-    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB."
+    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB.",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorComboSeries": "To create a combination chart, select at least two series of data.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorEmailClient": "No email client could be found",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing.",
+    "errorForceSave": "An error occurred while saving the file. Please use the 'Download as' option to save the file to your computer hard drive or try again later.",
+    "errorSaveWatermark": "This file contains a watermark image linked to another domain.<br>To make it visible in PDF, update the watermark image so it links from the same domain as your document, or upload it from your computer.",
+    "errorSetPassword": "Password could not be set.",
+    "textOk": "OK"
   },
   "LongActions": {
     "applyChangesTextText": "Ielādē datus...",
@@ -222,14 +276,25 @@
     "txtEditingMode": "Uzstāda rediģēšanas režīmu...",
     "uploadImageTextText": "Augšupielādē attēlu...",
     "uploadImageTitleText": "Augšupielādē attēlu",
-    "waitText": "Uzgaidiet..."
+    "waitText": "Uzgaidiet...",
+    "changesSaved": "All changes saved"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Šajā dokumentā ir nesaglabātas izmaiņas. Noklikšķiniet uz 'Palikt šajā lapā', lai gaidītu automātisko saglabāšanu. Noklikšķiniet uz 'Pamest lapu', lai atmestu visas nesaglabātās izmaiņas.",
     "dlgLeaveTitleText": "Jūs pametat lietotni",
     "leaveButtonText": "Pamest lapu",
     "stayButtonText": "Palikt šajā lapā",
-    "textCloseHistory": "Aizvērt vēsturi"
+    "textCloseHistory": "Aizvērt vēsturi",
+    "btnRestartNow": "Restart now",
+    "textEnterNewFileName": "Enter a new file name",
+    "textOk": "OK",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data",
+    "textRenameFile": "Rename File",
+    "textSwitchToDesktop": "Switch to Desktop"
   },
   "View": {
     "Add": {
@@ -272,7 +337,8 @@
       "textSlideNumber": "Slaida numurs",
       "textTable": "Tabula",
       "textTableSize": "Tabulas izmērs",
-      "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\""
+      "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\"",
+      "textDrawing": "Drawing"
     },
     "Edit": {
       "notcriticalErrorTitle": "Brīdinājums",
@@ -431,7 +497,70 @@
       "textZoom": "Palielināšana",
       "textZoomIn": "Palielināt",
       "textZoomOut": "Samazināt",
-      "textZoomRotate": "Palielināt un rotēt"
+      "textZoomRotate": "Palielināt un rotēt",
+      "textBackground": "Background",
+      "textBaseline": "Baseline",
+      "textBlinds": "Blinds",
+      "textBox": "Box",
+      "textBoxZoom": "Box Zoom",
+      "textCapitalization": "Capitalization",
+      "textCellSize": "Cell size",
+      "textCenter": "From Center",
+      "textChecker": "Checker",
+      "textCircle": "Circle",
+      "textClose": "Close",
+      "textComb": "Comb",
+      "textCube": "Cube",
+      "textCut": "Cut",
+      "textDiamond": "Diamond",
+      "textDissolve": "Dissolve",
+      "textDoors": "Doors",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textFlip": "Flip",
+      "textFromBottom": "From Bottom",
+      "textFromBottomLeft": "From Bottom-Left",
+      "textFromBottomRight": "From Bottom-Right",
+      "textFromLeft": "From Left",
+      "textFromRight": "From Right",
+      "textFromTop": "From Top",
+      "textFromTopLeft": "From Top-Left",
+      "textFromTopRight": "From Top-Right",
+      "textGallery": "Gallery",
+      "textHoneycomb": "Honeycomb",
+      "textHorizontal": "Horizontal",
+      "textHorizontalText": "Horizontal Text",
+      "textIn": "In",
+      "textInvalidName": "The file name cannot contain any of the following characters: ",
+      "textLtrTextDirection": "Left-to-right",
+      "textMorph": "Morph",
+      "textOrbit": "Orbit",
+      "textOut": "Out",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textPlus": "Plus",
+      "textRandom": "Random",
+      "textRandomBars": "Random Bars",
+      "textResetBackground": "Reset background",
+      "textRipple": "Ripple",
+      "textRotate": "Rotate",
+      "textRotateTextDown": "Rotate Text Down",
+      "textRotateTextUp": "Rotate Text Up",
+      "textRtlTextDirection": "Right-to-left",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "textSwitch": "Switch",
+      "textTextDirection": "Text Direction",
+      "textTextOrientation": "Text Orientation",
+      "textVertical": "Vertical",
+      "textVortex": "Vortex",
+      "textWindow": "Window",
+      "txtHeight": "Height",
+      "txtWidth": "Width",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "Standarta (4:3)",
@@ -494,7 +623,40 @@
       "textUnitOfMeasurement": "Mērvienība",
       "textUploaded": "Augšupielādēts",
       "textVersion": "Versija",
-      "textVersionHistory": "Versiju vēsture"
+      "textVersionHistory": "Versiju vēsture",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textClose": "Close",
+      "textDark": "Dark",
+      "textHelpCenter": "Help Center",
+      "textLight": "Light",
+      "textLoopSlideshow": "Loop slideshow",
+      "textOpenLocation": "Open location",
+      "textPresentationSetup": "Presentation Setup",
+      "textSameAsSystem": "Same As System",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTheme": "Theme",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
+  },
+  "Draw": {
+    "textColor": "Color",
+    "textCustomColor": "Custom color",
+    "textLineSize": "Line size",
+    "textOpacity": "Opacity"
   }
 }

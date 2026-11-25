@@ -43,13 +43,15 @@
         </td>
     </tr>
     <tr>
-        <td class="padding-small" width="50%">
-            <label id="paragraph-lbl-indent-left" class="input-label"><%= scope.strIndentsLeftText %></label>
-            <div id="paragraph-spin-indent-left"></div>
+        <td class="padding-small" width="50%" style="white-space: nowrap;">
+            <label id="paragraph-lbl-indent-left" class="input-label" style="display: block;"><%= scope.strIndentsLeftText %></label>
+            <div id="paragraph-spin-indent-left" style="display: inline-block; vertical-align: middle;"></div><!--
+         --><div id="paragraph-unit-indent-left" style="display: inline-block; vertical-align: middle; margin-left: 2px;"></div>
         </td>
-        <td class="padding-small" width="50%">
-            <label id="paragraph-lbl-indent-right" class="input-label"><%= scope.strIndentsRightText %></label>
-            <div id="paragraph-spin-indent-right"></div>
+        <td class="padding-small" width="50%" style="white-space: nowrap;">
+            <label id="paragraph-lbl-indent-right" class="input-label" style="display: block;"><%= scope.strIndentsRightText %></label>
+            <div id="paragraph-spin-indent-right" style="display: inline-block; vertical-align: middle;"></div><!--
+         --><div id="paragraph-unit-indent-right" style="display: inline-block; vertical-align: middle; margin-left: 2px;"></div>
         </td>
     </tr>
     <tr>
@@ -59,10 +61,11 @@
     </tr>
     <tr>
         <td class="padding-small" width="50%">
-            <div id="paragraph-combo-special" style="width: 85px;"></div>
+            <div id="paragraph-combo-special"></div>
         </td>
-        <td class="padding-small" width="50%">
-            <div id="paragraph-spin-special-by"></div>
+        <td class="padding-small" width="50%" style="white-space: nowrap;">
+            <div id="paragraph-spin-special-by" style="display: inline-block; vertical-align: middle;"></div><!--
+         --><div id="paragraph-unit-special-by" style="display: inline-block; vertical-align: middle; margin-left: 2px;"></div>
         </td>
     </tr>
     <tr class="text-only">

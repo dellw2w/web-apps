@@ -33,7 +33,9 @@
       "textResolve": "Razriješi",
       "textSharingSettings": "Postavke dijeljenja",
       "textTryUndoRedo": "Funkcije Vrati/Vrati poništeno su onemogućene za način brzog zajedničkog uređivanja.",
-      "textUsers": "Korisnici"
+      "textUsers": "Korisnici",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Prilagođene boje",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "Ne prikazuj više",
     "textOk": "U redu",
     "txtWarnUrl": "Otvaranje ove poveznice može biti štetno za vaš uređaj i podatke. Ova lokacija možda nije sigurna:<br>{0}<br>Jeste li sigurni da želite nastaviti?",
-    "warnMergeLostData": "Samo će podaci iz gornje lijeve ćelije ostati u spojenoj ćeliji. Jeste li sigurni da želite nastaviti?"
+    "warnMergeLostData": "Samo će podaci iz gornje lijeve ćelije ostati u spojenoj ćeliji. Jeste li sigurni da želite nastaviti?",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -384,7 +391,8 @@
     "uploadDocSizeMessage": "Prekoračena maksimalna veličina dokumenta.",
     "uploadImageExtMessage": "Nepoznati format slike.",
     "uploadImageFileCountMessage": "Nema učitanih slika.",
-    "uploadImageSizeMessage": "Slika je prevelika. Maksimalna veličina je 25 MB."
+    "uploadImageSizeMessage": "Slika je prevelika. Maksimalna veličina je 25 MB.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "Lozinka",
@@ -469,7 +477,12 @@
     "textEnterNewFileName": "Unesite novi naziv datoteke",
     "textOk": "U redu",
     "textRenameFile": "Preimenuj datoteku",
-    "textSwitchToDesktop": "Prebaci na radnu površinu"
+    "textSwitchToDesktop": "Prebaci na radnu površinu",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -535,7 +548,12 @@
       "txtNotUrl": "Ovo polje treba biti URL u formatu \"http://www.example.com\"",
       "txtSorting": "Sortiranje",
       "txtSortSelected": "Sortiraj odabrano",
-      "txtYes": "Da"
+      "txtYes": "Da",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "Upozorenje",
@@ -743,7 +761,24 @@
       "textYen": "Jen",
       "txtNotUrl": "Ovo polje treba biti URL u formatu \"http://www.example.com\"",
       "txtSortHigh2Low": "Sortiraj najviše do najniže",
-      "txtSortLow2High": "Sortiraj najniže do najviše"
+      "txtSortLow2High": "Sortiraj najniže do najviše",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "Odaberi CSV opcije",
@@ -906,7 +941,25 @@
       "txtZhtw": "Kineski (tradicionalni)﻿",
       "warnDownloadAs": "Ako nastavite spremanje u ovom formatu, izgubiti će se sve značajke osim teksta.<br>Jeste li sigurni da želite nastaviti?",
       "warnDownloadCsv": "CSV format ne podržava spremanje datoteke s više listova i svih elemenata, osim teksta.<br>Da biste spremili samo aktivni list u CSV, pritisnite OK.<br>Da biste spremili cijelu proračunsku tablicu i sve značajke, kliknite Odustani i odaberite drugi format.",
-      "warnDownloadOds": "Spremanje ove datoteke može dovesti do gubitka nekih formula, oblikovanja ćelija ili ugrađenih objekata zbog ograničene podrške za format.<br>Jeste li sigurni da želite nastaviti?"
+      "warnDownloadOds": "Spremanje ove datoteke može dovesti do gubitka nekih formula, oblikovanja ćelija ili ugrađenih objekata zbog ograničene podrške za format.<br>Jeste li sigurni da želite nastaviti?",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

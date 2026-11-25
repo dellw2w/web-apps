@@ -33,7 +33,9 @@
       "textResolve": "Selesaikan",
       "textSharingSettings": "Pengaturan Berbagi",
       "textTryUndoRedo": "Fungsi Undo/Redo dinonaktifkan untuk mode Co-editing Cepat.",
-      "textUsers": "Pengguna"
+      "textUsers": "Pengguna",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Tidak ada Isian"
@@ -83,7 +85,8 @@
     "textDoNotShowAgain": "Jangan tampilkan lagi",
     "textOk": "OK",
     "textRows": "Baris",
-    "txtWarnUrl": "Mengklik tautan ini dapat membahayakan perangkat dan data Anda.<br>Apakah Anda yakin untuk melanjutkan?"
+    "txtWarnUrl": "Mengklik tautan ini dapat membahayakan perangkat dan data Anda.<br>Apakah Anda yakin untuk melanjutkan?",
+    "menuDuplicate": "Duplicate"
   },
   "Controller": {
     "Main": {
@@ -179,13 +182,17 @@
       "warnNoLicense": "Anda sudah mencapai batas untuk koneksi bersamaan ke %1 editor. Dokumen ini akan dibuka untuk dilihat saja. Hubungi %1 tim sales untuk syarat personal upgrade.",
       "warnNoResources": "Server %1 tidak memiliki cukup sumber daya untuk membuka dokumen ini untuk diedit. Dokumen ini akan dibuka hanya untuk dilihat.",
       "warnNoLicenseUsers": "Anda sudah mencapai batas user untuk %1 editor. Hubungi %1 tim sales untuk syarat personal upgrade.",
-      "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini."
+      "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini.",
+      "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "titleReadOnly": "Read-Only Mode"
     }
   },
   "Draw": {
     "textColor": "Warna",
     "textCustomColor": "Warna ubahan",
-    "textLineSize": "Ukuran garis"
+    "textLineSize": "Ukuran garis",
+    "textOpacity": "Opacity"
   },
   "Error": {
     "convertationTimeoutText": "Waktu konversi habis.",
@@ -237,7 +244,11 @@
     "unknownErrorText": "Kesalahan tidak diketahui.",
     "uploadImageExtMessage": "Format gambar tidak dikenal.",
     "uploadImageFileCountMessage": "Tidak ada gambar yang diunggah.",
-    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB."
+    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB.",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Memuat data...",
@@ -271,7 +282,8 @@
     "txtEditingMode": "Atur mode editing...",
     "uploadImageTextText": "Mengunggah gambar...",
     "uploadImageTitleText": "Mengunggah Gambar",
-    "waitText": "Silahkan menunggu"
+    "waitText": "Silahkan menunggu",
+    "changesSaved": "All changes saved"
   },
   "Toolbar": {
     "btnRestartNow": "Restart sekarang",
@@ -283,7 +295,12 @@
     "textEnterNewFileName": "Masukkan nama file yang baru",
     "textOk": "OK",
     "textRenameFile": "Ganti Nama File",
-    "textSwitchToDesktop": "Beralih ke Desktop"
+    "textSwitchToDesktop": "Beralih ke Desktop",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -326,7 +343,8 @@
       "textSlideNumber": "Nomor Slide",
       "textTable": "Tabel",
       "textTableSize": "Ukuran Tabel",
-      "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”"
+      "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”",
+      "textDrawing": "Drawing"
     },
     "Edit": {
       "notcriticalErrorTitle": "Peringatan",
@@ -491,7 +509,64 @@
       "textZoom": "Pembesaran",
       "textZoomIn": "Perbesar",
       "textZoomOut": "Perkecil",
-      "textZoomRotate": "Zoom dan Rotasi"
+      "textZoomRotate": "Zoom dan Rotasi",
+      "textBackground": "Background",
+      "textBaseline": "Baseline",
+      "textBlinds": "Blinds",
+      "textBox": "Box",
+      "textBoxZoom": "Box Zoom",
+      "textCapitalization": "Capitalization",
+      "textCellSize": "Cell size",
+      "textCenter": "From Center",
+      "textChecker": "Checker",
+      "textCircle": "Circle",
+      "textClose": "Close",
+      "textComb": "Comb",
+      "textCube": "Cube",
+      "textCut": "Cut",
+      "textDiamond": "Diamond",
+      "textDissolve": "Dissolve",
+      "textDoors": "Doors",
+      "textDynamicContent": "Dynamic Content",
+      "textExciting": "Exciting",
+      "textFerris": "Ferris Wheel",
+      "textFlip": "Flip",
+      "textFromBottom": "From Bottom",
+      "textFromBottomLeft": "From Bottom-Left",
+      "textFromBottomRight": "From Bottom-Right",
+      "textFromLeft": "From Left",
+      "textFromRight": "From Right",
+      "textFromTop": "From Top",
+      "textFromTopLeft": "From Top-Left",
+      "textFromTopRight": "From Top-Right",
+      "textGallery": "Gallery",
+      "textHoneycomb": "Honeycomb",
+      "textHorizontal": "Horizontal",
+      "textIn": "In",
+      "textLtrTextDirection": "Left-to-right",
+      "textOrbit": "Orbit",
+      "textOut": "Out",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textPlus": "Plus",
+      "textRandom": "Random",
+      "textRandomBars": "Random Bars",
+      "textResetBackground": "Reset background",
+      "textRipple": "Ripple",
+      "textRotate": "Rotate",
+      "textRtlTextDirection": "Right-to-left",
+      "textSlideXofY": "Slide {0} of {1}",
+      "textStartOnTap": "Start on Tap",
+      "textSubtle": "Subtle",
+      "textSwitch": "Switch",
+      "textTextDirection": "Text Direction",
+      "textVertical": "Vertical",
+      "textVortex": "Vortex",
+      "textWindow": "Window",
+      "txtHeight": "Height",
+      "txtWidth": "Width",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",
@@ -559,7 +634,29 @@
       "textUnitOfMeasurement": "Satuan Ukuran",
       "textUploaded": "Diunggah",
       "textVersion": "Versi",
-      "textVersionHistory": "Riwayat Versi"
+      "textVersionHistory": "Riwayat Versi",
+      "mniSlideLandscape": "Landscape",
+      "mniSlidePortrait": "Portrait",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textHelpCenter": "Help Center",
+      "textLoopSlideshow": "Loop slideshow",
+      "textOpenLocation": "Open location",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSlideOrientation": "Slide Orientation",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

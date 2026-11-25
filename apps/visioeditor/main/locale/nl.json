@@ -481,5 +481,7 @@
   "VE.Views.ViewTab.textZoom": "Zoomen",
   "VE.Views.ViewTab.tipFitPage": "Aan pagina aanpassen",
   "VE.Views.ViewTab.tipFitWidth": "Aan breedte aanpassen",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Thema van de interface"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Thema van de interface",
+  "VE.Controllers.Main.warnNoLicense": "You've reached the limit for simultaneous connections to %1 editors. This document will be opened for viewing only.<br>Contact %1 sales team for personal upgrade terms.",
+  "VE.Controllers.Main.warnNoResources": "The %1 server does not have enough resources to open this document for editing. This document will be opened for viewing only."
 }

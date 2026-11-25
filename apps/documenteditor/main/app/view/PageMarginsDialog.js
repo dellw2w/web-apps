@@ -403,6 +403,7 @@ define([], function () { 'use strict';
             props.put_MirrorMargins(this.cmbMultiplePages.getValue() ? true : false);
             props.put_H(this.properties.get_H());
             props.put_W(this.properties.get_W());
+
             return props;
         },
 

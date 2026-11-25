@@ -2,6 +2,9 @@
     <symbol id="half-pt" width="60" viewBox="0 0 60 1" preserveAspectRatio="xMidYMid meet">
         <rect opacity="0.5" width="60" height="1"/>
     </symbol>
+    <symbol id="three-quarter-pt" width="60" viewBox="0 0 60 1" preserveAspectRatio="xMidYMid meet">
+        <rect opacity="0.75" width="60" height="1"/>
+    </symbol>
     <symbol id="one-pt" width="60" viewBox="0 0 60 1" preserveAspectRatio="xMidYMid meet">
         <rect width="60" height="1"/>
     </symbol>

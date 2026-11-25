@@ -216,7 +216,8 @@
       "textVersion": "버전",
       "textVisioInfo": "다이어그램 뷰어 정보",
       "textVisioSettings": "다이어그램 뷰어 설정",
-      "textVisioTitle": "다이어그램 뷰어 제목"
+      "textVisioTitle": "다이어그램 뷰어 제목",
+      "textOpenLocation": "Open location"
     }
   }
 }

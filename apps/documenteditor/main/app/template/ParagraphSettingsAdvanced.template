@@ -14,19 +14,29 @@
             <div>
                 <div class="padding-large margin-right-3" style="display: inline-block;">
                  <label id="paragraphadv-lbl-indent-left" class="input-label"><%= scope.strIndentsLeftText %></label>
-                    <div id="paragraphadv-spin-indent-left"></div>
+                    <div id="paragraphadv-spin-indent-left" style="display: inline-block;"></div><!--
+                 --><div id="paragraphadv-unit-indent-left" style="display: inline-block;margin-left: 4px;vertical-align: top;"></div>
                 </div><!--
-             --><div class="padding-large margin-right-3" style="display: inline-block;">
+             --><div class="padding-large" style="display: inline-block;">
                     <label id="paragraphadv-lbl-indent-right" class="input-label"><%= scope.strIndentsRightText %></label>
-                    <div id="paragraphadv-spin-indent-right"></div>
-                </div><!--
-             --><div class="padding-large" style="display: inline-block;vertical-align: top">
+                    <div id="paragraphadv-spin-indent-right" style="display: inline-block;"></div><!--
+                 --><div id="paragraphadv-unit-indent-right" style="display: inline-block;margin-left: 4px;vertical-align: top;"></div>
+                </div>
+            </div>
+            <div>
+                <div class="padding-large margin-right-3" style="display: inline-block;vertical-align: top">
                     <div>
                         <label class="input-label"><%= scope.strIndentsSpecial %></label>
                     </div>
-                <div>
-                        <div id="paragraphadv-spin-special" class="margin-right-3" style="display: inline-block;"></div><!--
-                     --><div id="paragraphadv-spin-special-by" style="display: inline-block;"></div>
+                    <div id="paragraphadv-spin-special"></div>
+                </div><!--
+             --><div class="padding-large" style="display: inline-block;vertical-align: top">
+                    <div>
+                        <label class="input-label"><%= scope.strIndentsBy %></label>
+                    </div>
+                    <div>
+                        <div id="paragraphadv-spin-special-by" style="display: inline-block;"></div><!--
+                     --><div id="paragraphadv-unit-special-by" style="display: inline-block;margin-left: 4px;vertical-align: top;"></div>
                     </div>
                 </div>
             </div>
@@ -52,6 +62,9 @@
             </div>
             <div class="text-only" style="padding-top: 8px;">
                 <div id="paragraphadv-checkbox-add-interval"></div>
+            </div>
+            <div style="padding-top: 8px;">
+                <div id="paragraphadv-checkbox-snap-to-grid"></div>
             </div>
             <div style="padding-top: 16px;"><label class="header padding-very-small"><%= scope.strDirection %></label></div>
             <div>
@@ -163,6 +176,10 @@
             <div class="text-only margin-left-15" style="display: inline-block;">
                 <label class="input-label"><%= scope.textPosition %></label>
                 <div id="paragraphadv-spin-position"></div>
+            </div>
+            <div class="text-only margin-left-15" style="display: inline-block;">
+                <label class="input-label"><%= scope.textCompress %></label>
+                <div id="paragraphadv-spin-compressText"></div>
             </div>
         </div>
         <div class="padding-very-small">

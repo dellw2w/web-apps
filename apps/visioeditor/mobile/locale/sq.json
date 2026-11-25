@@ -216,7 +216,8 @@
       "textVersion": "Version",
       "textVisioInfo": "Info Visio",
       "textVisioSettings": "Cilësimet e Visio",
-      "textVisioTitle": "Titulli i Visio"
+      "textVisioTitle": "Titulli i Visio",
+      "textOpenLocation": "Open location"
     }
   }
 }

@@ -167,7 +167,9 @@
       "textTryUndoRedo": "A visszavonás/visszaállítás funkciók a Gyors társszerkesztési módban le vannak tiltva.",
       "textUnderline": "Aláhúzott",
       "textUsers": "Felhasználók",
-      "textWidow": "Bekezdésbeállítás"
+      "textWidow": "Bekezdésbeállítás",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Nincs kitöltés"
@@ -426,7 +428,9 @@
     "textWrapText": "Szövegtördelés",
     "textYourOption": "Az Ön opciója",
     "txtHeight": "Magasság",
-    "txtWidth": "Szélesség"
+    "txtWidth": "Szélesség",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "A átalakítás időkorlátja lejárt.",
@@ -831,7 +835,27 @@
     "txtDownloadTxt": "TXT letöltése",
     "txtIncorrectPwd": "Érvénytelen jelszó",
     "txtOk": "Rendben",
-    "txtProtected": "A jelszó megadása és a fájl megnyitása után az aktuális fájl jelszava visszaáll"
+    "txtProtected": "A jelszó megadása és a fájl megnyitása után az aktuális fájl jelszava visszaáll",
+    "textAboutGroup": "About",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "Újraindítás most",
@@ -847,6 +871,11 @@
     "textSwitchedMobileView": "Mobil nézetre váltott",
     "textSwitchedStandardView": "Normál nézetre váltott",
     "textSwitchToDesktop": "Váltás asztali gépre",
-    "warnEmptyRequiredField": "Az űrlap elküldéséhez töltse ki az összes szükséges mezőt."
+    "warnEmptyRequiredField": "Az űrlap elküldéséhez töltse ki az összes szükséges mezőt.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

@@ -167,7 +167,9 @@
       "textTryUndoRedo": "As funções Desfazer/Refazer estão desativadas no modo de coedição rápida.",
       "textUnderline": "Sublinhado",
       "textUsers": "Utilizadores",
-      "textWidow": "Controlo de órfãos"
+      "textWidow": "Controlo de órfãos",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Sem preenchimento"
@@ -426,7 +428,9 @@
     "textWrapText": "Moldar texto",
     "textYourOption": "A sua opção",
     "txtHeight": "Altura",
-    "txtWidth": "Largura"
+    "txtWidth": "Largura",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Excedeu o tempo limite de conversão.",
@@ -832,7 +836,26 @@
     "txtDownloadTxt": "Descarregar TXT",
     "txtIncorrectPwd": "A palavra-passe está incorreta",
     "txtOk": "OK",
-    "txtProtected": "Assim que introduzir uma palavra-passe e abrir o ficheiro, a palavra-passe atual será reposta"
+    "txtProtected": "Assim que introduzir uma palavra-passe e abrir o ficheiro, a palavra-passe atual será reposta",
+    "textAboutGroup": "About",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "Reiniciar agora",
@@ -848,6 +871,11 @@
     "textSwitchedMobileView": "Alterado para vista móvel",
     "textSwitchedStandardView": "Alterado para a vista predefinida",
     "textSwitchToDesktop": "Mudar para Ambiente de Trabalho",
-    "warnEmptyRequiredField": "Preencha todos os campos obrigatórios para enviar o formulário."
+    "warnEmptyRequiredField": "Preencha todos os campos obrigatórios para enviar o formulário.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

@@ -216,7 +216,8 @@
       "textVersion": "Versione",
       "textVisioInfo": "Informazioni di Visio",
       "textVisioSettings": "Impostazioni di Visio",
-      "textVisioTitle": "Titolo del visualizzatore diagrammi"
+      "textVisioTitle": "Titolo del visualizzatore diagrammi",
+      "textOpenLocation": "Open location"
     }
   }
 }

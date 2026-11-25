@@ -126,6 +126,13 @@ define([
                 if ( !this.leftMenu.panelHistory.isVisible() )
                     this.clickMenuFileItem(null, 'history');
             }, this));
+            // 左侧“版本历史”快捷按钮跟随“协作”标签页的可见性
+            this._reviewTabVisible = undefined;
+            Common.NotificationCenter.on('tab:visible', _.bind(function (action, visible) {
+                if (action !== 'review') return;
+                this._reviewTabVisible = !!visible;
+                this._updateHistoryButton();
+            }, this));
             Common.NotificationCenter.on('protect:doclock', _.bind(this.onChangeProtectDocument, this));
             Common.NotificationCenter.on('file:print', _.bind(this.clickToolbarPrint, this));
             Common.NotificationCenter.on('file:help', _.bind(this.showHelp, this));
@@ -222,8 +229,11 @@ define([
             }
             /** coauthoring end **/
 
-            if (this.mode.canUseHistory)
+            if (this.mode.canUseHistory) {
                 this.leftMenu.setOptionsPanel('history', this.getApplication().getController('Common.Controllers.History').getView('Common.Views.History'));
+                this.leftMenu.btnHistory.setDisabled(false);
+            }
+            this._updateHistoryButton();
 
             this.leftMenu.setOptionsPanel('navigation', this.getApplication().getController('Navigation').getView('Navigation'));
 
@@ -239,6 +249,23 @@ define([
             this.leftMenu.setButtons();
             this.leftMenu.setMoreButton();
             return this;
+        },
+
+        /**
+         * 左侧“版本历史”快捷按钮与工具栏“协作 -> 版本历史”保持一致的显示条件：
+         * 仅在“协作”标签页可见时显示。
+         */
+        _updateHistoryButton: function() {
+            if (!this.leftMenu || !this.leftMenu.btnHistory) return;
+
+            var show = !!this.mode && this.mode.canUseHistory &&
+                !!this.leftMenu.panelHistory &&
+                this._reviewTabVisible !== false &&
+                Common.UI.LayoutManager.isElementVisible('toolbar-collaboration');
+
+            this.leftMenu.btnHistory[show ? 'show' : 'hide']();
+            this.leftMenu.setButtons();
+            this.leftMenu.setMoreButton();
         },
 
         enablePlugins: function() {
@@ -687,6 +714,7 @@ define([
             this.leftMenu.btnChat.setDisabled(true);
             /** coauthoring end **/
             this.leftMenu.btnNavigation.setDisabled(true);
+            this.leftMenu.btnHistory.setDisabled(true);
             this.leftMenu.setDisabledPluginButtons(true);
 
             this.leftMenu.getMenu('file').setMode({isDisconnected: true, enableDownload: !!enableDownload});

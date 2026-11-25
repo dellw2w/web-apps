@@ -60,3 +60,17 @@
     background-color: @background-normal-ie;
     background-color: @background-normal;
 }
+
+// 精简界面：去掉左侧栏的「反馈和支持」「关于」按钮、编辑器头部 logo
+// 以及文件菜单里的「信息」「帮助」「提出功能建议」
+// 用 !important 是为了覆盖脚本里对这些元素调用的 show()/hide()
+#left-btn-support,
+#left-btn-about,
+#header-logo {
+    display: none !important;
+}
+#fm-btn-info,
+#fm-btn-help,
+#fm-btn-suggest {
+    display: none !important;
+}

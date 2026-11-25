@@ -652,7 +652,7 @@ define([
             }).on('selected', _.bind(this.onBorderSizeSelect, this))
             .on('changed:before', _.bind(this.onBorderSizeChanged, this, true))
             .on('changed:after',  _.bind(this.onBorderSizeChanged, this, false));
-            this.BorderSize = this.cmbBorderSize.store.at(1).get('value');
+            this.BorderSize = this.cmbBorderSize.store.at(2).get('value');
             this.cmbBorderSize.setValue(this.BorderSize);
             this.lockedControls.push(this.cmbBorderSize);
 

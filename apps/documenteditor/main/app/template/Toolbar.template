@@ -79,13 +79,15 @@
                     </div>
                 </div>
                 <div class="separator long invisible"></div>
-                <div class="group small flex field-styles" id="slot-field-styles" style="min-width: 151px;width: 100%; " data-group-width="100%"></div>
+                <div class="group small field-styles" id="slot-field-styles" style="min-width: 151px;width: 262px;" data-group-width="262px"></div>
                 <div class="group small">
                     <div class="elset">
                         <span class="btn-slot" id="slot-btn-replace"></span>
+                        <span class="btn-slot" id="slot-btn-tnr"></span>
                     </div>
                     <div class="elset">
                         <span class="btn-slot" id="slot-btn-select-all"></span>
+                        <span class="btn-slot" id="slot-btn-chinese-layout"></span>
                     </div>
                 </div>
             </section>

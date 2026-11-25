@@ -167,7 +167,9 @@
       "textTryUndoRedo": "De functies Ongedaan maken/Annuleren zijn uitgeschakeld in de Modus Gezamenlijk bewerken.",
       "textUnderline": "Onderstrepen",
       "textUsers": "Gebruikers",
-      "textWidow": "Zwevende regels voorkomen"
+      "textWidow": "Zwevende regels voorkomen",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Geen vulling"
@@ -426,7 +428,9 @@
     "textWrapText": "Tekstterugloop",
     "textYourOption": "Jouw keuze",
     "txtHeight": "Hoogte",
-    "txtWidth": "Breedte"
+    "txtWidth": "Breedte",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "Time-out voor conversie overschreden.",
@@ -492,7 +496,9 @@
     "uploadDocSizeMessage": "Maximale documentgrootte overschreden.",
     "uploadImageExtMessage": "Onbekende afbeeldingsindeling.",
     "uploadImageFileCountMessage": "Geen afbeeldingen geüpload.",
-    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB."
+    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "Gegevens worden geladen...",
@@ -531,7 +537,8 @@
     "txtEditingMode": "Bewerkmodus instellen...",
     "uploadImageTextText": "Afbeelding wordt geüpload...",
     "uploadImageTitleText": "Afbeelding wordt geüpload",
-    "waitText": "Een moment geduld..."
+    "waitText": "Een moment geduld...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "Fout",
@@ -825,7 +832,30 @@
     "txtDownloadTxt": "TXT downloaden",
     "txtIncorrectPwd": "Wachtwoord is onjuist",
     "txtOk": "OK",
-    "txtProtected": "Zodra u het wachtwoord invoert en het bestand opent, zal het huidige wachtwoord worden gereset"
+    "txtProtected": "Zodra u het wachtwoord invoert en het bestand opent, zal het huidige wachtwoord worden gereset",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "Nu opnieuw starten",
@@ -841,6 +871,11 @@
     "textSwitchedMobileView": "Overgeschakeld naar mobiele weergave ",
     "textSwitchedStandardView": "Overgeschakeld naar standaard weergave ",
     "textSwitchToDesktop": "Naar bureaublad",
-    "warnEmptyRequiredField": "Vul alle verplichte velden in om het formulier te verzenden."
+    "warnEmptyRequiredField": "Vul alle verplichte velden in om het formulier te verzenden.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

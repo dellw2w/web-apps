@@ -33,7 +33,9 @@
       "textResolve": "Resolver",
       "textSharingSettings": "Definições de partilha",
       "textTryUndoRedo": "As funções Desfazer/Refazer estão desativadas no modo de coedição rápida.",
-      "textUsers": "Utilizadores"
+      "textUsers": "Utilizadores",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "Sem preenchimento"
@@ -293,7 +295,12 @@
     "textEnterNewFileName": "Introduza um novo nome para o ficheiro",
     "textOk": "Ok",
     "textRenameFile": "Renomear ficheiro",
-    "textSwitchToDesktop": "Alternar para Ambiente de Trabalho"
+    "textSwitchToDesktop": "Alternar para Ambiente de Trabalho",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -553,7 +560,13 @@
       "textZoomOut": "Reduzir",
       "textZoomRotate": "Ampliação e rotação",
       "txtHeight": "Altura",
-      "txtWidth": "Largura"
+      "txtWidth": "Largura",
+      "textClose": "Close",
+      "textPause": "Pause",
+      "textPlay": "Play",
+      "textSlideXofY": "Slide {0} of {1}",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text"
     },
     "Settings": {
       "mniSlideLandscape": "Horizontal",
@@ -628,7 +641,22 @@
       "textUnitOfMeasurement": "Unidade de medida",
       "textUploaded": "Carregado",
       "textVersion": "Versão",
-      "textVersionHistory": "Histórico de versões"
+      "textVersionHistory": "Histórico de versões",
+      "textPreferences": "Preferences",
+      "textHelpCenter": "Help Center",
+      "textPresentationSetup": "Presentation Setup",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textTools": "Tools",
+      "textSettingsGroup": "Settings",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textShare": "Share",
+      "textStyleGroup": "Style",
+      "textShowSettingsGroup": "Show Settings",
+      "textSpellingGroup": "Spelling",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

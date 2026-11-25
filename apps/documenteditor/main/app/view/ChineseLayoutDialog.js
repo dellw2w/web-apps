@@ -1,0 +1,511 @@
+/*
+ * (c) Copyright Ascensio System Limited 2010-2026
+ * 中文版式 / 公文版式 设置对话框
+ */
+
+define([], function () { 'use strict';
+
+    DE.Views.ChineseLayoutDialog = Common.UI.Window.extend(_.extend({
+        options: {
+            width: 440,
+            header: true,
+            style: 'min-width: 440px;',
+            cls: 'modal-dlg',
+            id: 'window-chinese-layout',
+            buttons: ['ok', 'cancel']
+        },
+
+        initialize : function(options) {
+            _.extend(this.options, {
+                title: this.textTitle
+            }, options || {});
+
+            this.template = [
+                '<div class="box">',
+                    '<label class="font-weight-bold">' + this.textLineBreak + '</label>',
+                    '<div style="margin-top: 4px;"><div id="chl-cb-kinsoku"></div></div>',
+                    '<div style="margin-top: 4px;"><div id="chl-cb-overflow"></div></div>',
+                    '<label class="font-weight-bold" style="display: block; margin-top: 14px;">' + this.textCharSpacing + '</label>',
+                    '<div style="margin-top: 4px;"><div id="chl-cb-spacede"></div></div>',
+                    '<div style="margin-top: 4px;"><div id="chl-cb-spacedn"></div></div>',
+                    '<label class="font-weight-bold" style="display: block; margin-top: 14px;">' + this.textDocGrid + '</label>',
+                    '<div id="chl-btn-preset" style="margin: 4px 0 6px;"></div>',
+                    '<div id="chl-cmb-grid-type" style="margin-top: 4px;"></div>',
+                    '<div style="margin-top: 4px;">',
+                        '<div style="display: inline-block;">',
+                            '<label class="input-label">' + this.textGridBodyFont + '</label>',
+                            '<div id="chl-cmb-grid-font"></div>',
+                        '</div>',
+                        '<div style="display: inline-block;" class="margin-left-8">',
+                            '<label class="input-label">' + this.textGridBodySize + '</label>',
+                            '<div id="chl-cmb-grid-size"></div>',
+                        '</div>',
+                    '</div>',
+                    '<div style="margin-top: 4px;">',
+                        '<div style="display: inline-block;">',
+                            '<label class="input-label">' + this.textLinesPerPage + '</label>',
+                            '<div id="chl-spin-grid-lines"></div>',
+                        '</div>',
+                        '<div style="display: inline-block;" class="margin-left-8">',
+                            '<label class="input-label">' + this.textCharsPerLine + '</label>',
+                            '<div id="chl-spin-grid-chars"></div>',
+                        '</div>',
+                    '</div>',
+                    '<label class="font-weight-bold" style="display: block; margin-top: 14px;">' + this.textPageNum + '</label>',
+                    '<div id="chl-btn-pagenum" style="margin-top: 4px;"></div>',
+                '</div>'
+            ].join('');
+
+            this.options.tpl = _.template(this.template)(this.options);
+
+            this.api = this.options.api;
+            this.fontStore = this.options.fontStore;
+            this.properties = null;
+            this.gridLinePitch = undefined;
+            this.gridCharSpace = undefined;
+            this._applyGridTextPr = false;
+
+            Common.UI.Window.prototype.initialize.call(this, this.options);
+        },
+
+        render: function() {
+            Common.UI.Window.prototype.render.call(this);
+
+            this.cbKinsoku = new Common.UI.CheckBox({
+                el: $('#chl-cb-kinsoku'),
+                labelText: this.textKinsoku
+            });
+
+            this.cbOverflow = new Common.UI.CheckBox({
+                el: $('#chl-cb-overflow'),
+                labelText: this.textOverflowPunct
+            });
+
+            this.cbSpaceDE = new Common.UI.CheckBox({
+                el: $('#chl-cb-spacede'),
+                labelText: this.textSpaceDE
+            });
+
+            this.cbSpaceDN = new Common.UI.CheckBox({
+                el: $('#chl-cb-spacedn'),
+                labelText: this.textSpaceDN
+            });
+
+            this.cmbGridType = new Common.UI.ComboBox({
+                el          : $('#chl-cmb-grid-type'),
+                menuStyle   : 'min-width: 220px;',
+                style       : 'width: 308px;',
+                editable    : false,
+                takeFocusOnClose: true,
+                cls         : 'input-group-nr',
+                data        : [
+                    { value: 0, displayValue: this.textGridNone },
+                    { value: 1, displayValue: this.textGridLines },
+                    { value: 2, displayValue: this.textGridLinesAndChars }
+                ]
+            });
+            this.cmbGridType.on('selected', _.bind(this.onGridTypeSelect, this));
+
+            this.cmbGridFont = new Common.UI.ComboBox({
+                el          : $('#chl-cmb-grid-font'),
+                menuStyle   : 'min-width: 170px; max-height: 300px;',
+                menuCls     : 'scrollable-menu',
+                style       : 'width: 150px;',
+                editable    : true,
+                takeFocusOnClose: true,
+                cls         : 'input-group-nr',
+                data        : this.getGridFontList()
+            });
+
+            this.cmbGridSize = new Common.UI.ComboBox({
+                el          : $('#chl-cmb-grid-size'),
+                menuStyle   : 'min-width: 150px;',
+                style       : 'width: 150px;',
+                editable    : false,
+                takeFocusOnClose: true,
+                cls         : 'input-group-nr',
+                data        : [
+                    { value: 26, displayValue: '一号' },
+                    { value: 24, displayValue: '小一' },
+                    { value: 22, displayValue: '二号' },
+                    { value: 18, displayValue: '小二' },
+                    { value: 16, displayValue: '三号' },
+                    { value: 15, displayValue: '小三' },
+                    { value: 14, displayValue: '四号' },
+                    { value: 12, displayValue: '小四' },
+                    { value: 10.5, displayValue: '五号' },
+                    { value: 9, displayValue: '小五' },
+                    { value: 7.5, displayValue: '六号' },
+                    { value: 6.5, displayValue: '小六' },
+                    { value: 5.5, displayValue: '七号' },
+                    { value: 5, displayValue: '八号' }
+                ]
+            });
+
+            this.spnGridLines = new Common.UI.MetricSpinner({
+                el: $('#chl-spin-grid-lines'),
+                step: 1,
+                width: 150,
+                defaultUnit : "",
+                value: '44',
+                maxValue: 100,
+                minValue: 1
+            });
+            this.spnGridLines.on('change', _.bind(this.onGridLinesChange, this));
+
+            this.spnGridChars = new Common.UI.MetricSpinner({
+                el: $('#chl-spin-grid-chars'),
+                step: 1,
+                width: 150,
+                defaultUnit : "",
+                value: '28',
+                maxValue: 100,
+                minValue: 1
+            });
+            this.spnGridChars.on('change', _.bind(this.onGridCharsChange, this));
+
+            this.btnOfficialPageNum = new Common.UI.Button({
+                parentEl: $('#chl-btn-pagenum'),
+                cls: 'btn-text-default',
+                caption: this.textOfficialPageNum,
+                style: 'width: 308px;'
+            });
+            this.btnOfficialPageNum.on('click', _.bind(function() {
+                if (this.api)
+                    this.api.asc_AddOfficialPageNum();
+            }, this));
+
+            this.btnOfficialDocument = new Common.UI.Button({
+                parentEl: $('#chl-btn-preset'),
+                cls: 'btn-text-default',
+                caption: this.textOfficialDocumentPreset,
+                style: 'width: 308px;'
+            });
+            this.btnOfficialDocument.on('click', _.bind(function() {
+                var api = this.api;
+
+                this.applyOfficialDocumentPreset();
+                this._handleInput('ok');
+
+                // 公文版心预设：正文默认两端对齐
+                if (api && api.put_PrAlign)
+                    api.put_PrAlign(3);
+
+                // 公文版心预设：自动插入公文页码（— 1 —，单页居右、双页居左）
+                if (api && api.asc_AddOfficialPageNum)
+                    api.asc_AddOfficialPageNum();
+            }, this));
+
+            this.window = this.getChild();
+            this.window.find('.dlg-btn').on('click', _.bind(this.onBtnClick, this));
+        },
+
+        getFocusedComponents: function() {
+            return [this.cbKinsoku, this.cbOverflow, this.cbSpaceDE, this.cbSpaceDN, this.cmbGridType, this.cmbGridFont, this.cmbGridSize, this.spnGridLines, this.spnGridChars].concat(this.getFooterButtons());
+        },
+
+        getDefaultFocusableComponent: function () {
+            return this.cbKinsoku;
+        },
+
+        onBtnClick: function(event) {
+            this._handleInput(event.currentTarget.attributes['result'].value);
+        },
+
+        onPrimary: function() {
+            this._handleInput('ok');
+            return false;
+        },
+
+        _handleInput: function(state) {
+            if (state === 'ok')
+                this.applySettings();
+
+            this.close();
+        },
+
+        setSettings: function(props) {
+            this.properties = props;
+            if (!this.properties)
+                return;
+
+            if (this.api) {
+                this.cbKinsoku.setValue(this.api.asc_isKinsoku());
+                this.cbOverflow.setValue(this.api.asc_isOverflowPunct());
+                this.cbSpaceDE.setValue(this.api.asc_isAutoSpaceDE());
+                this.cbSpaceDN.setValue(this.api.asc_isAutoSpaceDN());
+            }
+
+            var gridType = props.get_DocGridType();
+            if (undefined === gridType || null === gridType)
+                gridType = 0;
+
+            this.gridLinePitch = props.get_DocGridLinePitch();
+            if (undefined === this.gridLinePitch || null === this.gridLinePitch || this.gridLinePitch <= 0)
+                this.gridLinePitch = 312;
+
+            this.gridCharSpace = props.get_DocGridCharSpace();
+            if (undefined === this.gridCharSpace || null === this.gridCharSpace)
+                this.gridCharSpace = 0;
+
+            this.gridFontSize = props.get_DocGridFontSize ? props.get_DocGridFontSize() : undefined;
+            this.gridFontName = props.get_DocGridFontName ? props.get_DocGridFontName() : undefined;
+
+            // 记录初始显示值，用于判断用户是否真的修改过字体/字号
+            this._initialGridFontName = this.gridFontName || '仿宋_GB2312';
+            this._initialGridFontSize = this.gridFontSize || 16;
+
+            this.cmbGridType.setValue(gridType);
+            this.cmbGridFont.setValue(this.gridFontName || '仿宋_GB2312');
+            this.cmbGridSize.setValue(this.gridFontSize || 16);
+            this.spnGridLines.setDisabled(0 === gridType);
+            this.spnGridChars.setDisabled(2 !== gridType);
+
+            this.updateGridLines();
+            this.updateGridChars();
+        },
+
+        applySettings: function() {
+            if (!this.api)
+                return;
+
+            this.api.asc_setKinsoku(this.cbKinsoku.isChecked());
+            this.api.asc_setOverflowPunct(this.cbOverflow.isChecked());
+            this.api.asc_setAutoSpaceDE(this.cbSpaceDE.isChecked());
+            this.api.asc_setAutoSpaceDN(this.cbSpaceDN.isChecked());
+
+            if (!this.properties)
+                return;
+
+            var gridType = this.cmbGridType.getValue();
+            if (undefined === gridType || null === gridType)
+                gridType = 0;
+
+            this.properties.put_DocGridType(gridType);
+            this.properties.put_DocGridLinePitch(0 === gridType ? this.gridLinePitch : this.getLinePitchFromLines());
+            if (2 === gridType)
+                this.properties.put_DocGridCharSpace(this.getCharSpaceFromChars());
+            else
+                this.properties.put_DocGridCharSpace(this.gridCharSpace);
+            // 只有用户实际改过字体/字号（或点了“公文版心”预设）才写回；
+            // 未改动时写 undefined，避免把正文样式的值覆盖到文档默认文本属性上，导致正文变化。
+            var bApplyTextPr = !!this._applyGridTextPr,
+                sGridFontName = this.cmbGridFont ? this.cmbGridFont.getValue() : undefined,
+                nGridFontSize = this.cmbGridSize ? parseFloat(this.cmbGridSize.getValue()) : undefined,
+                bFontChanged = bApplyTextPr || (sGridFontName !== this._initialGridFontName),
+                bSizeChanged = bApplyTextPr || !(undefined !== this._initialGridFontSize && Math.abs(nGridFontSize - this._initialGridFontSize) < 0.001);
+
+            this.properties.put_DocGridFontName(bFontChanged ? sGridFontName : undefined);
+            this.properties.put_DocGridFontSize((bSizeChanged && nGridFontSize > 0) ? nGridFontSize : undefined);
+
+            if (window.console)
+                console.log('[GridDebug] dialog apply',
+                    {gridType: gridType, linePitch: this.properties.get_DocGridLinePitch(),
+                     charSpace: this.properties.get_DocGridCharSpace(), hasProps: !!this.properties,
+                     hasApi: typeof this.api.asc_SetSectionProps});
+            if (window.localStorage)
+            {
+                try
+                {
+                    var arr = JSON.parse(localStorage.getItem('GridDebug') || '[]');
+                    arr.push({step: 'dialogApply', t: Date.now(), gridType: gridType,
+                        linePitch: this.properties.get_DocGridLinePitch(),
+                        charSpace: this.properties.get_DocGridCharSpace()});
+                    if (arr.length > 60) arr.splice(0, arr.length - 60);
+                    localStorage.setItem('GridDebug', JSON.stringify(arr));
+                }
+                catch (e) {}
+            }
+
+            this.api.asc_SetSectionProps(this.properties);
+        },
+
+        applyOfficialDocumentPreset: function() {
+            if (!this.properties)
+                return;
+
+            // 公文版心预设：显式允许把正文字体/字号写入文档默认文本属性
+            this._applyGridTextPr = true;
+
+            // 公文版心：A4，上 37 / 下 35 / 左 28 / 右 26 mm，22 行 × 28 字，三号仿宋
+            var props = this.properties;
+            props.put_W(210);
+            props.put_H(297);
+            props.put_Orientation(0);
+            props.put_TopMargin(37);
+            props.put_BottomMargin(35);
+            props.put_LeftMargin(28);
+            props.put_RightMargin(26);
+            props.put_Gutter(0);
+            props.put_GutterAtTop(false);
+            props.put_MirrorMargins(false);
+
+            this.cmbGridType.setValue(2);
+            this.cmbGridFont.setValue('仿宋_GB2312');
+            this.cmbGridSize.setValue(16);
+            this.spnGridLines.setDisabled(false);
+            this.spnGridChars.setDisabled(false);
+            this.spnGridLines.setValue(22, true);
+            this.spnGridChars.setValue(28, true);
+
+            this.gridLinePitch = this.getLinePitchFromLines();
+            this.gridCharSpace = this.getCharSpaceFromChars();
+        },
+
+        getTextHeightMM: function() {
+            if (!this.properties)
+                return 0;
+
+            var H = this.properties.get_H();
+            if (H <= 0)
+                return 0;
+
+            return H - this.properties.get_TopMargin() - this.properties.get_BottomMargin();
+        },
+
+        getTextWidthMM: function() {
+            if (!this.properties)
+                return 0;
+
+            var W = this.properties.get_W();
+            if (W <= 0)
+                return 0;
+
+            return W - this.properties.get_LeftMargin() - this.properties.get_RightMargin();
+        },
+
+        getLinePitchFromLines: function() {
+            var nLines = Math.max(1, Math.round(this.spnGridLines.getNumberValue()));
+            var textH = this.getTextHeightMM();
+            if (textH <= 0)
+                return this.gridLinePitch || 312;
+
+            var pitchMM = textH / nLines;
+            return Math.max(1, Math.round(pitchMM * 20 * 72 / 25.4));
+        },
+
+        getLinesFromLinePitch: function() {
+            var textH = this.getTextHeightMM();
+            var pitch = this.gridLinePitch;
+            if (textH <= 0 || !pitch || pitch <= 0)
+                return 44;
+
+            var pitchMM = pitch * 25.4 / 72 / 20;
+            return Math.max(1, Math.min(100, Math.round(textH / pitchMM)));
+        },
+
+        updateGridLines: function() {
+            if (this.spnGridLines)
+                this.spnGridLines.setValue(this.getLinesFromLinePitch(), true);
+        },
+
+        // 正文字体候选：与编辑器当前可选字体列表同步（顺序沿用字体列表，汉字字体在前）
+        getGridFontList: function() {
+            var arr = [],
+                seen = {};
+
+            try {
+                if (this.fontStore && this.fontStore.each) {
+                    this.fontStore.each(function(model) {
+                        var name = model.get ? model.get('name') : null;
+                        if (name && !seen[name]) {
+                            seen[name] = true;
+                            arr.push({ value: name, displayValue: name });
+                        }
+                    });
+                }
+            }
+            catch (e) {}
+
+            // 字体列表尚未就绪时，退回到常用中文字体
+            if (!arr.length) {
+                ['仿宋_GB2312', '仿宋', '宋体', '黑体', '楷体_GB2312', '楷体'].forEach(function(name) {
+                    arr.push({ value: name, displayValue: name });
+                });
+            }
+
+            return arr;
+        },
+
+        getGridFontSize: function() {
+            if (this.cmbGridSize) {
+                var v = this.cmbGridSize.getValue();
+                if (undefined !== v && null !== v && v > 0)
+                    return v;
+            }
+
+            if (undefined !== this.gridFontSize && null !== this.gridFontSize && this.gridFontSize > 0)
+                return this.gridFontSize;
+
+            return 16;
+        },
+
+        getCharsFromCharSpace: function() {
+            var textWpt = this.getTextWidthMM() * 72 / 25.4;
+            var charSpace = this.gridCharSpace || 0;
+            var pitch = this.getGridFontSize() + charSpace / 4096;
+            if (textWpt <= 0 || !(pitch > 0.001))
+                return 28;
+
+            return Math.max(1, Math.min(100, Math.round(textWpt / pitch)));
+        },
+
+        getCharSpaceFromChars: function() {
+            var nChars = Math.max(1, Math.round(this.spnGridChars.getNumberValue()));
+            var textWpt = this.getTextWidthMM() * 72 / 25.4;
+            if (textWpt <= 0)
+                return this.gridCharSpace || 0;
+
+            // w:charSpace 以 1/4096 磅为单位
+            return Math.round((textWpt / nChars - this.getGridFontSize()) * 4096);
+        },
+
+        updateGridChars: function() {
+            if (this.spnGridChars)
+                this.spnGridChars.setValue(this.getCharsFromCharSpace(), true);
+        },
+
+        onGridCharsChange: function(field) {
+            this.gridCharSpace = this.getCharSpaceFromChars();
+            field.setValue(this.getCharsFromCharSpace(), true);
+        },
+
+        onGridTypeSelect: function(combo, record) {
+            var nType = record.value;
+
+            if (this.spnGridLines)
+                this.spnGridLines.setDisabled(0 === nType);
+            if (this.spnGridChars)
+                this.spnGridChars.setDisabled(2 !== nType);
+            if (0 !== nType && (!this.gridLinePitch || this.gridLinePitch <= 0))
+                this.gridLinePitch = 312;
+
+            this.updateGridLines();
+            this.updateGridChars();
+        },
+
+        onGridLinesChange: function(field) {
+            this.gridLinePitch = this.getLinePitchFromLines();
+            field.setValue(this.getLinesFromLinePitch(), true);
+        },
+
+        textTitle: 'Chinese Layout',
+        textLineBreak: 'Line breaking',
+        textKinsoku: 'Control first and last characters by Chinese rules',
+        textOverflowPunct: 'Allow punctuation to hang outside the text area',
+        textCharSpacing: 'Character spacing',
+        textSpaceDE: 'Adjust the spacing between Chinese and Latin text',
+        textSpaceDN: 'Adjust the spacing between Chinese text and numbers',
+        textDocGrid: 'Document grid',
+        textGridNone: 'No grid',
+        textGridLines: 'Lines only',
+        textGridLinesAndChars: 'Lines and characters',
+        textLinesPerPage: 'Lines per page',
+        textCharsPerLine: 'Characters per line',
+        textGridBodyFont: 'Body font',
+        textGridBodySize: 'Body size',
+        textPageNum: 'Page number',
+        textOfficialPageNum: 'Insert official page number (\u2014 1 \u2014)',
+        textOfficialDocumentPreset: 'Official layout (22 \u00d7 28)'
+    }, DE.Views.ChineseLayoutDialog || {}))
+});

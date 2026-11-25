@@ -216,7 +216,8 @@
       "textVersion": "Verzija",
       "textVisioInfo": "Informacije preglednika dijagrama",
       "textVisioSettings": "Postavke preglednika dijagrama",
-      "textVisioTitle": "Naslov preglednika dijagrama"
+      "textVisioTitle": "Naslov preglednika dijagrama",
+      "textOpenLocation": "Open location"
     }
   }
 }

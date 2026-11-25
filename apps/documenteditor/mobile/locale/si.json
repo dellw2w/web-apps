@@ -66,7 +66,8 @@
     "textTableSize": "වගුවේ ප්‍රමාණය",
     "textWithBlueLinks": "නිල් සබැඳි සමඟ",
     "textWithPageNumbers": "පිටු අංක සමඟ",
-    "txtNotUrl": "මෙම ක්‍ෂේත්‍රය \"http://උපවසම.උදාහරණය.ලංකා\" ආකෘතියේ ඒ.ස.නි. ක් විය යුතුය."
+    "txtNotUrl": "මෙම ක්‍ෂේත්‍රය \"http://උපවසම.උදාහරණය.ලංකා\" ආකෘතියේ ඒ.ස.නි. ක් විය යුතුය.",
+    "textRemovePicture": "Remove picture"
   },
   "Common": {
     "Collaboration": {
@@ -166,7 +167,9 @@
       "textTryUndoRedo": "වේගවත් සම-සංස්කරණ ප්‍රකාරය සඳහා පෙරසේ/පසුසේ ක්‍රියා අබල කර ඇත.",
       "textUnderline": "යටිඉර",
       "textUsers": "පරිශ්‍රීලකයින්",
-      "textWidow": "කවුළුව පාලනය"
+      "textWidow": "කවුළුව පාලනය",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "HighlightColorPalette": {
       "textNoFill": "පිරවීමක් නැත"
@@ -415,7 +418,19 @@
     "textWe": "අපි",
     "textWrap": "වෙළීම",
     "textWrappingStyle": "දවටන ශෛලිය",
-    "textYourOption": "ඔබගේ විකල්පය"
+    "textYourOption": "ඔබගේ විකල්පය",
+    "textBaseline": "Baseline",
+    "textCapitalization": "Capitalization",
+    "textCellOptions": "Cell options",
+    "textCellSize": "Rows & columns size",
+    "textLtrTextDirection": "Left-to-right",
+    "textRtlTextDirection": "Right-to-left",
+    "textTextDirection": "Text Direction",
+    "textWrapText": "Wrap Text",
+    "txtHeight": "Height",
+    "txtWidth": "Width",
+    "txtCustom": "Custom",
+    "textCurrentFont": "Main Text"
   },
   "Error": {
     "convertationTimeoutText": "අනුවර්තන කාලය ඉක්මවා ඇත.",
@@ -480,7 +495,10 @@
     "uploadDocSizeMessage": "ලේඛනයක උපරිම ප්‍රමාණයේ සීමාව ඉක්මවිය.",
     "uploadImageExtMessage": "නොදන්නා රූප ආකෘතියකි.",
     "uploadImageFileCountMessage": "රූප කිසිවක් උඩුගත කර නැත.",
-    "uploadImageSizeMessage": "රූපය ඉතා විශාලයි. උපරිම ප්‍රමාණය මෙ.බ. 25 කි."
+    "uploadImageSizeMessage": "රූපය ඉතා විශාලයි. උපරිම ප්‍රමාණය මෙ.බ. 25 කි.",
+    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied.",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing."
   },
   "LongActions": {
     "applyChangesTextText": "දත්ත පූරණය වෙමින්...",
@@ -519,7 +537,8 @@
     "txtEditingMode": "සංස්කරණ ප්‍රකාරය සකසන්න...",
     "uploadImageTextText": "රූපය උඩුගත වෙමින්...",
     "uploadImageTitleText": "රූපය උඩුගත වෙමින්",
-    "waitText": "කරුණාකර, රැඳෙන්න..."
+    "waitText": "කරුණාකර, රැඳෙන්න...",
+    "changesSaved": "All changes saved"
   },
   "Main": {
     "criticalErrorTitle": "දෝෂයකි",
@@ -622,7 +641,9 @@
       "Yellow": "කහ",
       "Yellow Orange": "කහ තැඹිලි",
       "Your text here": "ඔබගේ පෙළ මෙතැන",
-      "Zero Divide": "ශූන්‍ය බෙදුම"
+      "Zero Divide": "ශූන්‍ය බෙදුම",
+      "Marquee": "Marquee",
+      "Slipstream": "Slipstream"
     },
     "textAnonymous": "නිර්නාමික",
     "textBuyNow": "අඩවියට ගොඩවදින්න",
@@ -665,7 +686,11 @@
     "warnNoLicense": "%1 සංස්කරක සමකාල සම්බන්ධතා සීමාවට ළඟා වී ඇත. මෙම ලේඛනය දැකීමට පමණක් විවෘත වේ. පුද්ගලික උත්ශ්‍රේණි නියම සඳහා %1 අලෙවි කණ්ඩායම අමතන්න.",
     "warnNoResources": "%1 සේවාදායකයට මෙම ලේඛනය සංස්කරණය සඳහා විවෘත කිරීමට ප්‍රමාණවත් සම්පත් නොමැත. මෙම ලේඛනය නැරඹීම සඳහා පමණක් විවෘත කෙරේ.",
     "warnNoLicenseUsers": "ඔබ %1 සංස්කරක වල පරිශ්‍රීලක සීමාවට ළඟා වී ඇත. පුද්ගලික උත්ශ්‍රේණි නියම සඳහා %1 අලෙවි කණ්ඩායම අමතන්න.",
-    "warnProcessRightsChange": "ඔබට මෙම ගොනුව සංස්කරණයට අවසර නැත."
+    "warnProcessRightsChange": "ඔබට මෙම ගොනුව සංස්කරණයට අවසර නැත.",
+    "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+    "titleReadOnly": "Read-Only Mode",
+    "txtSignedForm": "This document has been signed and cannot be edited."
   },
   "Settings": {
     "advDRMOptions": "රක්‍ෂිත ගොනුවකි",
@@ -806,7 +831,31 @@
     "txtDownloadTxt": "TXT බාගන්න",
     "txtIncorrectPwd": "මුරපදය සාවද්‍යයි",
     "txtOk": "හරි",
-    "txtProtected": "ඔබ මුරපදය ඇතුල් කර ගොනුව විවෘත කළ පසු, වත්මන් මුරපදය යළි සැකසෙනු ඇත"
+    "txtProtected": "ඔබ මුරපදය ඇතුල් කර ගොනුව විවෘත කළ පසු, වත්මන් මුරපදය යළි සැකසෙනු ඇත",
+    "textAboutGroup": "About",
+    "textAutoSaveDocument": "Autosave",
+    "textDarkDocument": "Dark Document",
+    "textDocumentSetup": "Document Setup",
+    "textHelpCenter": "Help Center",
+    "textHyphenation": "Hyphenation",
+    "textHeadings": "Headings",
+    "textOpenLocation": "Open location",
+    "textSaveDocument": "Save",
+    "textSaveCopy": "Save a Copy",
+    "textSaveACopy": "Save a Copy",
+    "textSaveACopyAs": "Save a Copy as",
+    "textTools": "Tools",
+    "textView": "View",
+    "textSettingsGroup": "Settings",
+    "textPreferences": "Preferences",
+    "textHelpAndFeedback": "Help & Feedback",
+    "textShare": "Share",
+    "textMobileViewWarning": "Part of the content of this document will be hidden in Mobile View.",
+    "textStyleGroup": "Style",
+    "textSpellingGroup": "Spelling",
+    "textDisplayGroup": "Display",
+    "textSaveACopyHeader": "Save a copy",
+    "textSaveConnectedStorage": "The file will be saved to the connected storage"
   },
   "Toolbar": {
     "btnRestartNow": "යළි අරඹන්න",
@@ -822,6 +871,11 @@
     "textSwitchedMobileView": "ජංගම දැක්මට මාරු විය",
     "textSwitchedStandardView": "සම්මත දැක්මට මාරු විය",
     "textSwitchToDesktop": "වැඩතලයට මාරුවන්න",
-    "warnEmptyRequiredField": "ආකෘතිපත්‍රය යැවීමට වුවමනා සියළුම ක්‍ෂේත්‍ර පුරවන්න."
+    "warnEmptyRequiredField": "ආකෘතිපත්‍රය යැවීමට වුවමනා සියළුම ක්‍ෂේත්‍ර පුරවන්න.",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   }
 }

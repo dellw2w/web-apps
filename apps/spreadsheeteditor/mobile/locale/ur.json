@@ -33,7 +33,9 @@
       "textResolve": "حل کریں",
       "textSharingSettings": "اشتراک کی ترتیبات",
       "textTryUndoRedo": "ریڈو / ریڈو فنکشنز فاسٹ کو ایڈیٹنگ موڈ کیلئے غیر فعال ہیں۔",
-      "textUsers": "صارفین"
+      "textUsers": "صارفین",
+      "textEnterComment": "Enter comment",
+      "textMention": "Comment or mention with + or @"
     },
     "ThemeColorPalette": {
       "textCustomColors": "حسب ضرورت رنگ",
@@ -88,7 +90,12 @@
     "textDoNotShowAgain": "دوبارہ مت دکھانا",
     "textOk": "او کے",
     "txtWarnUrl": "اس لنک پر کلک کرنا آپ کے آلے اور ڈیٹا کے لیے نقصان دہ ہو سکتا ہے۔<br>کیا آپ واقعی جاری رکھنا چاہتے ہیں؟",
-    "warnMergeLostData": "صرف اوپری-بائیں سیل کا ڈیٹا انضمام شدہ سیل میں باقی رہے گا۔ کیا آپ واقعی جاری رکھنا چاہتے ہیں؟"
+    "warnMergeLostData": "صرف اوپری-بائیں سیل کا ڈیٹا انضمام شدہ سیل میں باقی رہے گا۔ کیا آپ واقعی جاری رکھنا چاہتے ہیں؟",
+    "menuAddColumn": "Add Column",
+    "menuAddRow": "Add Row",
+    "menuDeleteColumn": "Delete Column",
+    "menuDeleteRow": "Delete Row",
+    "menuSelectAll": "Select All"
   },
   "Controller": {
     "Main": {
@@ -382,7 +389,10 @@
     "uploadDocSizeMessage": "دستاویز کے سائز کی زیادہ سے زیادہ حد سے تجاوز کر گیا۔",
     "uploadImageExtMessage": "نامعلوم تصویر کا فارمیٹ۔",
     "uploadImageFileCountMessage": "کوئ تصاویر اپلوڈ نہیں کی گیئں",
-    "uploadImageSizeMessage": " تصویر بہت بڑی ہے۔ زیادہ سے زیادہ سائز ہے  پچیس ایم بی "
+    "uploadImageSizeMessage": " تصویر بہت بڑی ہے۔ زیادہ سے زیادہ سائز ہے  پچیس ایم بی ",
+    "errorFileNotAssembled": "This file is opened from a server backup copy and is not saved to storage.<br>Use the 'Save as...' option to save it to a drive.",
+    "errorForcedViewMode": "This file is opened in view mode.<br>The file is locked for editing or your access rights do not allow editing.",
+    "errorCopyRangeTooLarge": "This selected range is too large to be copied in full. Only a part of it has been placed on the clipboard. Select a smaller range and try again."
   },
   "LongActions": {
     "advDRMPassword": "پاس ورڈ",
@@ -426,7 +436,8 @@
     "txtEditingMode": "ترمیم کا طریقہ طے کریں۔۔۔",
     "uploadImageTextText": "تصویر اپ لوڈ ہو رہی ہے۔۔۔",
     "uploadImageTitleText": "تصویر اپ لوڈ ہو رہی ہے",
-    "waitText": "برائے مہربانی انتظار کریں..."
+    "waitText": "برائے مہربانی انتظار کریں...",
+    "changesSaved": "All changes saved"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "انتباہ",
@@ -453,7 +464,8 @@
     "textTabColor": "ٹیب کا رنگ",
     "textUnhide": "ان ہائڈ",
     "textWarnDeleteSheet": "شیٹ میں ڈیٹا ہو سکتا ہے۔ آپریشن کو آگے بڑھائیں؟",
-    "warnAddSheetCsv": "CSV فارمیٹ ملٹی شیٹ فائل کو محفوظ کرنے کی حمایت نہیں کرتا ہے۔ صرف ایکٹو شیٹ کو محفوظ کیا جائے گا۔ تمام شیٹس رکھنے کے لیے، براہ کرم فائل کو ایک مختلف فارمیٹ میں محفوظ کریں۔"
+    "warnAddSheetCsv": "CSV فارمیٹ ملٹی شیٹ فائل کو محفوظ کرنے کی حمایت نہیں کرتا ہے۔ صرف ایکٹو شیٹ کو محفوظ کیا جائے گا۔ تمام شیٹس رکھنے کے لیے، براہ کرم فائل کو ایک مختلف فارمیٹ میں محفوظ کریں۔",
+    "textUnhideSheets": "Unhide sheets"
   },
   "Toolbar": {
     "btnRestartNow": "ابھی دوبارہ شروع کریں۔",
@@ -465,7 +477,12 @@
     "textEnterNewFileName": "ایک نیا فائل کا نام درج کریں۔",
     "textOk": "او کے",
     "textRenameFile": "فائل کا نام تبدیل کریں۔",
-    "textSwitchToDesktop": "ڈیسک ٹاپ پر سوئچ کریں۔"
+    "textSwitchToDesktop": "ڈیسک ٹاپ پر سوئچ کریں۔",
+    "textSave": "Save",
+    "textDontSave": "Don't save",
+    "textCancel": "Cancel",
+    "textSaveData": "Save your changes before leave",
+    "textUnsavedData": "Unsaved data"
   },
   "View": {
     "Add": {
@@ -531,7 +548,12 @@
       "txtNotUrl": "یہ فیلڈ \"http://www.example.com\" شکل میں ایک URL ہونا چاہئے۔",
       "txtSorting": "چھانٹنا",
       "txtSortSelected": "چھانٹیں منتخب کی گئیں۔",
-      "txtYes": "جی ہاں"
+      "txtYes": "جی ہاں",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textStyle": "Style",
+      "textTable": "Table"
     },
     "Edit": {
       "notcriticalErrorTitle": "انتباہ",
@@ -739,7 +761,24 @@
       "textYen": "یین",
       "txtNotUrl": "یہ فیلڈ \"http://www.example.com\" شکل میں ایک URL ہونا چاہئے۔",
       "txtSortHigh2Low": "سب سے اونچی سے نچلی ترتیب دیں۔",
-      "txtSortLow2High": "سب سے کم سے بلند ترین ترتیب دیں۔"
+      "txtSortLow2High": "سب سے کم سے بلند ترین ترتیب دیں۔",
+      "txtCustom": "Custom",
+      "textCurrentFont": "Main Text",
+      "textSheets": "Sheets",
+      "textLinkTo": "Link to",
+      "textDefinedName": "Defined name",
+      "textTotalRow": "Total Row",
+      "textTable": "Table",
+      "textStyleOptions": "Style Options",
+      "textRow": "Row",
+      "textLastColumn": "Last Column",
+      "textHeaderRow": "Header Row",
+      "textFilterButton": "Filter Button",
+      "textDeleteTable": "Delete Table",
+      "textColumn": "Column",
+      "textBandedColumns": "Banded Columns",
+      "textBandedRows": "Banded Rows",
+      "textFirstColumn": "First Column"
     },
     "Settings": {
       "advCSVOptions": "CSV اختیارات کا انتخاب کریں",
@@ -899,7 +938,28 @@
       "txtZhtw": "چینی (روایتی)",
       "warnDownloadAs": "اگر آپ اس شکل میں محفوظ کرنا جاری رکھیں گے تو اس کے علاوہ تمام خصوصیات ختم ہوجائیں گی۔ کیا آپ واقعی میں جاری رکھنا چاہتے ہیں؟",
       "warnDownloadCsv": "CSV فارمیٹ ایک ملٹی شیٹ فائل اور تمام عناصر کو محفوظ کرنے کی حمایت نہیں کرتا، سوائے متن کے۔ صرف منتخب کردہ شیٹ کو CSV میں محفوظ کرنے کے لیے، ٹھیک ہے دبائیں۔ پوری اسپریڈشیٹ اور تمام خصوصیات کو محفوظ کرنے کے لیے، منسوخ کریں پر کلک کریں اور دوسرا فارمیٹ منتخب کریں۔",
-      "warnDownloadOds": "اس فائل کو محفوظ کرنے کے نتیجے میں محدود فارمیٹ سپورٹ کی وجہ سے کچھ فارمولے، سیل فارمیٹنگ، یا ایمبیڈڈ اشیاء ضائع ہو سکتی ہیں۔ کیا آپ واقعی جاری رکھنا چاہتے ہیں؟"
+      "warnDownloadOds": "اس فائل کو محفوظ کرنے کے نتیجے میں محدود فارمیٹ سپورٹ کی وجہ سے کچھ فارمولے، سیل فارمیٹنگ، یا ایمبیڈڈ اشیاء ضائع ہو سکتی ہیں۔ کیا آپ واقعی جاری رکھنا چاہتے ہیں؟",
+      "textAboutGroup": "About",
+      "textHelpAndFeedback": "Help & Feedback",
+      "textPreferences": "Preferences",
+      "textAutoSaveDocument": "Autosave",
+      "textDarkDocument": "Dark Document",
+      "textHelpCenter": "Help Center",
+      "textGridlines": "Gridlines",
+      "textHeadings": "Headings",
+      "textOpenLocation": "Open location",
+      "textSaveDocument": "Save",
+      "textSaveACopy": "Save a Copy",
+      "textSaveACopyAs": "Save a Copy as",
+      "textSettingsGroup": "Settings",
+      "textSpreadsheetSetup": "Spreadsheet Setup",
+      "textShare": "Share",
+      "textTools": "Tools",
+      "textViewGroup": "View",
+      "textLanguageAndRegion": "Language & Region",
+      "textStyleGroup": "Style",
+      "textSaveACopyHeader": "Save a copy",
+      "textSaveConnectedStorage": "The file will be saved to the connected storage"
     }
   }
 }

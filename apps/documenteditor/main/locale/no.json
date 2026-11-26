@@ -4533,5 +4533,6 @@
   "DE.Views.Toolbar.tipChineseLayout": "Chinese official document layout (typography and document grid)",
   "DE.Views.ChineseLayoutDialog.textPageNum": "Page number",
   "DE.Views.ChineseLayoutDialog.textOfficialPageNum": "Insert official page number (— 1 —)",
-  "DE.Views.ChineseLayoutDialog.textOfficialDocumentPreset": "Official layout (22 × 28)"
+  "DE.Views.ChineseLayoutDialog.textOfficialDocumentPreset": "Official layout (22 × 28)",
+  "DE.Views.LeftMenu.tipHistory": "Version History"
 }

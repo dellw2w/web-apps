@@ -117,11 +117,14 @@ label {
 }
 
 // 单行功能区：左侧为文档标题与保存等快捷操作，中间为标签页，右侧为搜索/编辑模式/协作用户。
-// 标题限制最大宽度，避免文件名过长挤占中间功能区。
+// 左右区域等宽（30%，上限 520px），中间区域取剩余空间，这样标签页整体位于屏幕水平中央。
 #toolbar.merged-title {
     .box-tabs {
         > .extra.left {
-            flex: 0 0 auto;
+            flex: 0 1 30%;
+            max-width: 520px;
+            min-width: 0;
+            overflow: hidden;
 
             #box-document-title {
                 min-width: 0;
@@ -133,9 +136,11 @@ label {
                 align-items: center;
             }
 
+            // 标题区可随左侧区域收窄而收缩，但不超过 240px
             #id-box-doc-name {
                 flex-grow: 0;
-                flex-shrink: 0;
+                flex-shrink: 1;
+                min-width: 50px;
                 max-width: 240px;
             }
 
@@ -151,7 +156,7 @@ label {
 
         // 标签页在中间区域居中，并与左右两侧图标垂直居中对齐
         > .tabs {
-            flex-grow: 1;
+            flex: 1 1 auto;
             justify-content: center;
 
             > ul {
@@ -168,8 +173,10 @@ label {
         }
 
         > .extra.right {
-            flex-grow: 0;
-            flex-shrink: 0;
+            flex: 0 1 30%;
+            max-width: 520px;
+            min-width: 0;
+            overflow: hidden;
 
             > section {
                 justify-content: flex-end;

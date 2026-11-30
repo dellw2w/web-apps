@@ -176,6 +176,8 @@ label {
             .file-tab-item {
                 display: flex;
                 align-items: center;
+                // 40px 行内垂直居中，与保存/打印等快捷图标对齐
+                align-self: center;
                 flex-shrink: 0;
                 height: 28px;
                 padding: 0 10px 0 8px;
@@ -202,13 +204,14 @@ label {
 
                 .file-tab-icon {
                     flex-shrink: 0;
-                    width: 14px;
-                    height: 10px;
+                    width: 16px;
+                    height: 16px;
                     margin-right: 6px;
-                    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
-                    background-size: 100% 1px;
-                    background-position: 0 0, 0 50%, 0 100%;
-                    background-repeat: no-repeat;
+                    fill: none;
+                    stroke: currentColor;
+                    stroke-width: 1px;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
 
                     .rtl & {
                         margin-right: 0;

@@ -261,7 +261,14 @@ define([
             $fileLi.addClass('moved-to-left');
 
             var me = this,
-                $item = $('<div class="file-tab-item"><span class="file-tab-icon"></span><span class="file-tab-caption"></span></div>');
+                $item = $('<div class="file-tab-item">' +
+                    '<svg class="file-tab-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+                        '<path d="M3 2.5H13"></path>' +
+                        '<path d="M3 7.5H13"></path>' +
+                        '<path d="M3 12.5H13"></path>' +
+                    '</svg>' +
+                    '<span class="file-tab-caption"></span>' +
+                '</div>');
 
             $item.find('.file-tab-caption').text($fileLi.find('> a').text());
             $item.toggleClass('active', $fileLi.hasClass('active'));

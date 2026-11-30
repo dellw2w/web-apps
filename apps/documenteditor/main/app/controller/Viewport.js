@@ -79,8 +79,15 @@ define([
                     'render:before' : function (toolbar) {
                         var config = DE.getController('Main').appOptions;
                         toolbar.setExtra('right', me.header.getPanel('right', config));
-                        if (!config.twoLevelHeader || config.compactHeader)
+                        if (!config.twoLevelHeader || config.compactHeader) {
                             toolbar.setExtra('left', me.header.getPanel('left', config));
+                        } else {
+                            // 单行功能区：文档标题与快捷操作并入标签页左侧区域
+                            var $title = me.header.getPanel('title', config);
+                            var $logo = me.header.getPanel('left', config);
+                            $logo && $title.find('.extra').html($logo);
+                            toolbar.setExtra('left', $title);
+                        }
                         me.toolbar = toolbar;
                         /*var value = Common.localStorage.getBool("de-settings-quick-print-button", true);
                         Common.Utils.InternalSettings.set("de-settings-quick-print-button", value);
@@ -88,8 +95,9 @@ define([
                             me.header.btnPrintQuick[value ? 'show' : 'hide']();*/
                     },
                     'render:after' : function (toolbar) {
-                        // 工具栏每次重绘后都要把右侧功能区移回标题行（重绘会重建 DOM）
-                        me.moveHeaderRightPanel();
+                        // 工具栏重绘后标记单行功能区，供样式区分左右两侧区域
+                        var config = DE.getController('Main').appOptions;
+                        me.viewport.vlayout.getItem('toolbar').el.toggleClass('merged-title', !!(config.twoLevelHeader && !config.compactHeader));
                     },
                     'view:compact'  : function (toolbar, state) {
                         me.viewport.vlayout.getItem('toolbar').height = state ?
@@ -173,7 +181,6 @@ define([
             this.boxSdk.css('border-left', 'none');
 
             Common.NotificationCenter.on('app:face', this.onAppShowed.bind(this));
-            Common.NotificationCenter.on('app:ready', this.onAppReady.bind(this));
             Common.NotificationCenter.on('search:show', _.bind(this.onSearchShow, this));
             Common.NotificationCenter.on('uitheme:changed', this.onThemeChanged.bind(this));
         },
@@ -200,30 +207,13 @@ define([
                 me.viewport.vlayout.getItem('toolbar').el.addClass('style-skip-docname');
 
             if ( config.twoLevelHeader && !config.compactHeader) {
-                var $title = me.viewport.vlayout.getItem('title').el;
-                $title.html(me.header.getPanel('title', config)).show();
-                $title.find('.extra').html(me.header.getPanel('left', config));
-
                 var toolbar = me.viewport.vlayout.getItem('toolbar');
-                toolbar.el.addClass('top-title');
-                toolbar.height -= _intvars.get('toolbar-height-tabs') - _intvars.get('toolbar-height-tabs-top-title');
-
-                var _tabs_new_height = _intvars.get('toolbar-height-tabs-top-title');
-                _intvars.set('toolbar-height-tabs', _tabs_new_height);
-                _intvars.set('toolbar-height-compact', _tabs_new_height);
-                _intvars.set('toolbar-height-normal', _tabs_new_height + _intvars.get('toolbar-height-controls'));
-
-                $filemenu.css('top', (Common.UI.LayoutManager.isElementVisible('toolbar') ? _tabs_new_height : 0) + _intvars.get('document-title-height'));
+                toolbar.el.addClass('merged-title');
 
                 if (config.isEdit) {
-                    toolbar = me.getApplication().getController('Toolbar').getView();
-                    toolbar.btnCollabChanges = me.header.btnSave;
+                    var toolbarView = me.getApplication().getController('Toolbar').getView();
+                    toolbarView.btnCollabChanges = me.header.btnSave;
                 }
-
-                // 把工具栏右侧功能区（编辑/搜索/查看用户等）整体移到标题行右侧
-                me.moveHeaderRightPanel();
-                setTimeout(_.bind(me.moveHeaderRightPanel, me), 0);
-                setTimeout(_.bind(me.moveHeaderRightPanel, me), 300);
             }
 
             me.header.btnSearch.on('toggle', me.onSearchToggle.bind(this));
@@ -237,31 +227,6 @@ define([
         onTabBackgroundChange: function (background) {
             background = background || Common.Utils.InternalSettings.get("settings-tab-background");
             this.viewport.vlayout.getItem('toolbar').el.toggleClass('style-off-tabs', background==='toolbar');
-        },
-
-        onAppReady: function (config) {
-            this.moveHeaderRightPanel();
-        },
-
-        /**
-         * 二级标题模式下，把工具栏右侧功能区（编辑/搜索/查看用户等）
-         * 移动到标题行（原头像所在的那一行）的右侧。
-         * 可重复调用：只有当工具栏里出现了新的功能区节点时才移动，
-         * 并清掉标题行里上一次遗留下来的旧节点（工具栏重绘会重建它们）。
-         */
-        moveHeaderRightPanel: function() {
-            var $docTitle = $('#app-title #box-document-title');
-            if (!$docTitle.length)
-                return;
-
-            var $panel = $('.box-tabs > .extra.right > section').first();
-            if (!$panel.length)
-                return;
-
-            // 工具栏重绘后旧面板已经失效，先移除，避免出现两份按钮
-            $docTitle.children('.moved-to-title').remove();
-
-            $panel.addClass('moved-to-title').appendTo($docTitle);
         },
 
         onLayoutChanged: function(area) {
@@ -388,8 +353,7 @@ define([
                 const computed_style = window.getComputedStyle(document.body);
                 _intvars.set('toolbar-height-controls', parseInt(computed_style.getPropertyValue("--toolbar-height-controls") || 84));
                 _intvars.set('toolbar-height-normal', _intvars.get('toolbar-height-tabs') + _intvars.get('toolbar-height-controls'));
-                $filemenu.css('top', (Common.UI.LayoutManager.isElementVisible('toolbar') ? _intvars.get('toolbar-height-tabs') : 0) +
-                                     (this.appConfig.twoLevelHeader && !this.appConfig.compactHeader ? _intvars.get('document-title-height') : 0));
+                $filemenu.css('top', Common.UI.LayoutManager.isElementVisible('toolbar') ? _intvars.get('toolbar-height-tabs') : 0);
 
                 this.viewport.vlayout.getItem('toolbar').height = this.toolbar && this.toolbar.isCompact() ?
                     _intvars.get('toolbar-height-compact') : _intvars.get('toolbar-height-normal');

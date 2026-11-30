@@ -102,15 +102,48 @@ label {
     display: none !important;
 }
 
-// 二级标题模式：右侧功能区（编辑/搜索/查看用户等）被脚本移动到标题行右侧
-// 这里补齐原来由 .extra > section 提供的高度/对齐，并去掉标题行里多余的文档名占位
-#box-document-title > .moved-to-title {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+// 单行功能区：左侧为文档标题与保存等快捷操作，中间为标签页，右侧为搜索/编辑模式/协作用户。
+// 标题限制最大宽度，避免文件名过长挤占中间功能区。
+#toolbar.merged-title {
+    .box-tabs {
+        > .extra.left {
+            flex: 0 0 auto;
 
-    #box-doc-name {
-        display: none !important;
+            #box-document-title {
+                min-width: 0;
+            }
+
+            #id-box-doc-name {
+                flex-grow: 0;
+                flex-shrink: 0;
+                max-width: 240px;
+            }
+
+            #title-doc-name {
+                min-width: 50px;
+                max-width: 224px;
+            }
+
+            .hedset {
+                flex-shrink: 0;
+            }
+        }
+
+        > .tabs {
+            flex-grow: 1;
+        }
+
+        > .extra.right {
+            flex-grow: 0;
+            flex-shrink: 0;
+
+            > section {
+                justify-content: flex-end;
+            }
+
+            #box-doc-name {
+                display: none !important;
+            }
+        }
     }
 }

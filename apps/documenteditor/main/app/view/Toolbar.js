@@ -1586,7 +1586,7 @@ define([
                     this.btnCopyStyle = new Common.UI.Button({
                         id: 'id-toolbar-btn-copystyle',
                         cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-copystyle',
+                        iconCls: 'svgicon svg-icon-format-painter',
                         lock: [ _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockForms, _set.viewMode],
                         enableToggle: true,
                         dataHint: '1',

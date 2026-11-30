@@ -280,3 +280,18 @@ label {
         background-color: @highlight-button-pressed;
     }
 }
+
+// 功能区（第二行按钮）水平居中，与上方居中的标签页对齐
+#toolbar.merged-title .box-controls {
+    .box-panels {
+        // 保持原有的弹性占位（宽度测量仍按整行可用空间），只把内容居中；
+        // 用 safe center：内容超宽时退回左对齐，避免左侧按钮被裁掉
+        display: flex;
+        justify-content: safe center;
+
+        // 面板不允许被压扁，保证按钮尺寸与折叠逻辑不变
+        > .panel {
+            flex-shrink: 0;
+        }
+    }
+}

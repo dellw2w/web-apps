@@ -8,8 +8,11 @@
 }
 
 // 格式刷：使用内联 SVG 图标，主色跟随主题（currentColor），横线为强调色
+// 图形本身占满 viewBox，渲染尺寸略小于 20px 的图标框，与相邻图标视觉大小一致
 #id-toolbar-btn-copystyle .icon {
     display: inline-block;
+    width: 16px;
+    height: 16px;
     vertical-align: middle;
 }
 

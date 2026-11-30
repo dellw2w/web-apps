@@ -3933,9 +3933,15 @@ define([
                 drawtab.setApi(me.api).setMode(config);
                 $panel = drawtab.createToolbarPanel();
                 if ($panel) {
-                    tab = {action: 'draw', caption: me.toolbar.textTabDraw, extcls: 'canedit', layoutname: 'toolbar-draw', dataHintTitle: 'C'};
-                    me.toolbar.addTab(tab, $panel, 2);
-                    me.toolbar.setVisible('draw', Common.UI.LayoutManager.isElementVisible('toolbar-draw'));
+                    // 定制：不再单独提供“绘图”标签页，把绘图工具并入“引用”标签页末尾
+                    var $linksPanel = me.toolbar.getTab('links');
+                    if ($linksPanel && $linksPanel.length) {
+                        var $drawGroup = $panel.children().first();
+                        // 保留原有按布局配置隐藏整组绘图工具的能力
+                        $drawGroup.attr('data-layout-name', 'toolbar-draw');
+                        $linksPanel.append($('<div class="separator long" data-layout-name="toolbar-draw"></div>'));
+                        $linksPanel.append($drawGroup);
+                    }
                     Array.prototype.push.apply(me.toolbar.lockControls, drawtab.getView().getButtons());
                     Array.prototype.push.apply(me.toolbar.paragraphControls, drawtab.getView().getButtons());
                 }

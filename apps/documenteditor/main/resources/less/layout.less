@@ -281,11 +281,15 @@ label {
     }
 }
 
-// 功能区（第二行按钮）水平居中，与上方居中的标签页对齐
+// 功能区（第二行按钮）水平居中，与上方居中的标签页对齐。
+// 左侧的粘贴/格式刷等快捷面板也属于功能区，与标签页按钮组一起整体居中。
 #toolbar.merged-title .box-controls {
+    justify-content: safe center;
+
     .box-panels {
-        // 保持原有的弹性占位（宽度测量仍按整行可用空间），只把内容居中；
-        // 用 safe center：内容超宽时退回左对齐，避免左侧按钮被裁掉
+        // 不再撑满整行，按内容宽度参与整行居中；
+        // safe center 保证内容超宽时退回左对齐，避免左侧按钮被裁掉
+        flex: 0 1 auto;
         display: flex;
         justify-content: safe center;
 

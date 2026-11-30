@@ -98,6 +98,11 @@ define([
                         // 工具栏重绘后标记单行功能区，供样式区分左右两侧区域
                         var config = DE.getController('Main').appOptions;
                         me.viewport.vlayout.getItem('toolbar').el.toggleClass('merged-title', !!(config.twoLevelHeader && !config.compactHeader));
+                        // 把“文件”入口挪到左侧区域（与保存等快捷操作放在一起）
+                        me.setupFileTabLeft(config);
+                        // 标题栏按钮在 render:before 中才创建，重绘完成后再绑定协作保存按钮
+                        if (config.isEdit && config.twoLevelHeader && !config.compactHeader && me.header.btnSave)
+                            toolbar.btnCollabChanges = me.header.btnSave;
                     },
                     'view:compact'  : function (toolbar, state) {
                         me.viewport.vlayout.getItem('toolbar').height = state ?
@@ -126,6 +131,10 @@ define([
             });
             Common.NotificationCenter.on('tabstyle:changed', this.onTabStyleChange.bind(this));
             Common.NotificationCenter.on('tabbackground:changed', this.onTabBackgroundChange.bind(this));
+            // 左侧“文件”入口需要跟随标签激活状态高亮
+            Common.NotificationCenter.on('tab:active', function (tab) {
+                me.$fileTabItem && me.$fileTabItem.toggleClass('active', tab === 'file');
+            });
         },
 
         setApi: function(api) {
@@ -212,7 +221,8 @@ define([
 
                 if (config.isEdit) {
                     var toolbarView = me.getApplication().getController('Toolbar').getView();
-                    toolbarView.btnCollabChanges = me.header.btnSave;
+                    // app:face 早于工具栏首次渲染，此时 header.btnSave 可能还未创建，回退到工具栏自身的保存按钮
+                    toolbarView.btnCollabChanges = me.header.btnSave || toolbarView.btnSave;
                 }
             }
 
@@ -227,6 +237,40 @@ define([
         onTabBackgroundChange: function (background) {
             background = background || Common.Utils.InternalSettings.get("settings-tab-background");
             this.viewport.vlayout.getItem('toolbar').el.toggleClass('style-off-tabs', background==='toolbar');
+        },
+
+        /**
+         * 单行功能区中，把“文件”从标签组移到左侧区域（与保存等快捷操作相邻，对齐 WPS 布局）。
+         * 原标签节点仍保留在标签组里（由样式隐藏），继续承担点击与激活状态逻辑，
+         * 左侧入口只是它的代理，避免破坏标签栏的滚动、重排与可见性计算。
+         */
+        setupFileTabLeft: function (config) {
+            this.$fileTabItem = null;
+            config = config || this.appConfig;
+            if (!config || !config.twoLevelHeader || config.compactHeader)
+                return;
+
+            var $boxTabs = $('#toolbar .box-tabs');
+            var $fileLi = $boxTabs.find('> .tabs > ul > li').filter(function () {
+                return $(this).find('> a[data-tab=file]').length > 0;
+            }).first();
+            var $left = $boxTabs.find('> .extra.left > section').first();
+            if (!$fileLi.length || !$left.length)
+                return;
+
+            $fileLi.addClass('moved-to-left');
+
+            var me = this,
+                $item = $('<div class="file-tab-item"><span class="file-tab-icon"></span><span class="file-tab-caption"></span></div>');
+
+            $item.find('.file-tab-caption').text($fileLi.find('> a').text());
+            $item.toggleClass('active', $fileLi.hasClass('active'));
+            $item.on('click', function () {
+                me.toolbar && me.toolbar.onTabClick({currentTarget: $fileLi.get(0)});
+            });
+
+            $left.prepend($item);
+            this.$fileTabItem = $item;
         },
 
         onLayoutChanged: function(area) {

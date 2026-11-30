@@ -137,13 +137,16 @@ label {
 #toolbar.merged-title {
     .box-tabs {
         > .extra.left {
-            flex: 0 1 30%;
+            // 不参与收缩：否则窗口变窄时左侧被压扁，标题/图标会挤到中间标签区下面
+            flex: 0 0 30%;
             max-width: 520px;
             min-width: 0;
             overflow: hidden;
 
+            // 内容超出左侧区域时在本区域内裁掉，避免压到中间的标签栏上
             #box-document-title {
                 min-width: 0;
+                overflow: hidden;
             }
 
             // logo 与两侧按钮保持同一垂直中心
@@ -152,21 +155,70 @@ label {
                 align-items: center;
             }
 
-            // 标题区可随左侧区域收窄而收缩，但不超过 240px
+            // 空间不足时优先压缩标题，保证保存等快捷图标完整
             #id-box-doc-name {
                 flex-grow: 0;
                 flex-shrink: 1;
-                min-width: 50px;
+                min-width: 40px;
                 max-width: 240px;
             }
 
             #title-doc-name {
-                min-width: 50px;
-                max-width: 224px;
+                min-width: 0;
+                max-width: 100%;
             }
 
             .hedset {
                 flex-shrink: 0;
+            }
+
+            // 左侧“文件”入口（原标签组中的文件标签由样式隐藏）
+            .file-tab-item {
+                display: flex;
+                align-items: center;
+                flex-shrink: 0;
+                height: 28px;
+                padding: 0 10px 0 8px;
+                margin: 0 4px;
+                border-radius: 6px;
+                cursor: pointer;
+                white-space: nowrap;
+                color: @text-toolbar-header-ie;
+                color: @text-toolbar-header;
+
+                .rtl & {
+                    padding: 0 8px 0 10px;
+                }
+
+                &:hover {
+                    background-color: @highlight-header-button-hover-ie;
+                    background-color: @highlight-header-button-hover;
+                }
+
+                &.active {
+                    background-color: @highlight-header-button-pressed-ie;
+                    background-color: @highlight-header-button-pressed;
+                }
+
+                .file-tab-icon {
+                    flex-shrink: 0;
+                    width: 14px;
+                    height: 10px;
+                    margin-right: 6px;
+                    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+                    background-size: 100% 1px;
+                    background-position: 0 0, 0 50%, 0 100%;
+                    background-repeat: no-repeat;
+
+                    .rtl & {
+                        margin-right: 0;
+                        margin-left: 6px;
+                    }
+                }
+
+                .file-tab-caption {
+                    .font-size-medium();
+                }
             }
         }
 
@@ -185,11 +237,16 @@ label {
                 > a {
                     margin-bottom: 0;
                 }
+
+                // 已移到左侧的“文件”标签不再参与标签栏布局
+                &.moved-to-left {
+                    display: none !important;
+                }
             }
         }
 
         > .extra.right {
-            flex: 0 1 30%;
+            flex: 0 0 30%;
             max-width: 520px;
             min-width: 0;
             overflow: hidden;
@@ -202,5 +259,21 @@ label {
                 display: none !important;
             }
         }
+    }
+}
+
+// 标签背景与工具栏一致（style-off-tabs）时，左侧“文件”入口改用普通文本色
+#toolbar.merged-title.style-off-tabs .file-tab-item {
+    color: @text-normal-ie;
+    color: @text-normal;
+
+    &:hover {
+        background-color: @highlight-button-hover-ie;
+        background-color: @highlight-button-hover;
+    }
+
+    &.active {
+        background-color: @highlight-button-pressed-ie;
+        background-color: @highlight-button-pressed;
     }
 }

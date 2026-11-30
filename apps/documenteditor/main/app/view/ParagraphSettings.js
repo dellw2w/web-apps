@@ -95,8 +95,25 @@ define([
 
             this._arrLineRule = [
                 {displayValue: this.textAtLeast,defaultValue: 5, value: c_paragraphLinerule.LINERULE_LEAST, minValue: 0.03,   step: 0.01, defaultUnit: 'cm'},
-                {displayValue: this.textAuto,   defaultValue: 1, value: c_paragraphLinerule.LINERULE_AUTO, minValue: 0.5,    step: 0.01, defaultUnit: ''},
+                {displayValue: this.textAuto,   defaultValue: 1.15, value: c_paragraphLinerule.LINERULE_AUTO, minValue: 0.5,    step: 0.01, defaultUnit: ''},
                 {displayValue: this.textExact,  defaultValue: 5, value: c_paragraphLinerule.LINERULE_EXACT, minValue: 0.03,   step: 0.01, defaultUnit: 'cm'}
+            ];
+            // Word 风格的“单倍行距”：内部映射为 多倍行距 1.0（w:line=240 auto）。
+            // 索引固定为 3，避免与 c_paragraphLinerule 的 0/1/2 冲突。
+            this._arrLineRule.push({
+                displayValue: '单倍行距',
+                defaultValue: 1,
+                value: 3,
+                minValue: 0.5,
+                step: 0.01,
+                defaultUnit: ''
+            });
+            // 下拉展示顺序：单倍行距、最小值、多倍行距、固定值
+            this._arrLineRuleData = [
+                this._arrLineRule[3],
+                this._arrLineRule[0],
+                this._arrLineRule[1],
+                this._arrLineRule[2]
             ];
 
             this._arrSpecial = [
@@ -137,7 +154,7 @@ define([
                 cls: 'input-group-nr',
                 menuStyle: 'min-width: 85px;',
                 editable: false,
-                data: this._arrLineRule,
+                data: this._arrLineRuleData,
                 disabled: this._locked,
                 dataHint: '1',
                 dataHintDirection: 'bottom',
@@ -381,9 +398,12 @@ define([
         onNumLineHeightChange: function(field, newValue, oldValue, eOpts){
             if ( this.cmbLineRule.getRawValue() === '' )
                 return;
-            var type = c_paragraphLinerule.LINERULE_AUTO;
+            // “单倍行距”的数值框也可编辑（与 WPS 一致）：编辑后按多倍行距处理
+            var nRule = this.cmbLineRule.getValue();
+            if (3 === nRule)
+                nRule = c_paragraphLinerule.LINERULE_AUTO;
             if (this.api)
-                this.api.put_PrLineSpacing(this.cmbLineRule.getValue(), (this.cmbLineRule.getValue()==c_paragraphLinerule.LINERULE_AUTO) ? field.getNumberValue() : Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
+                this.api.put_PrLineSpacing(nRule, (nRule==c_paragraphLinerule.LINERULE_AUTO) ? field.getNumberValue() : Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
         },
 
         onNumSpacingBeforeChange: function(field, newValue, oldValue, eOpts){
@@ -409,11 +429,19 @@ define([
         },
 
         onLineRuleSelect: function(combo, record) {
+            // 单倍行距 = 多倍行距 1.0
+            var bSingle = (3 === record.value);
             if (this.api)
-                this.api.put_PrLineSpacing(record.value, record.defaultValue);
-            this.numLineHeight.setDefaultUnit(this._arrLineRule[record.value].defaultUnit);
-            this.numLineHeight.setMinValue(this._arrLineRule[record.value].minValue);
-            this.numLineHeight.setStep(this._arrLineRule[record.value].step);
+                this.api.put_PrLineSpacing(bSingle ? c_paragraphLinerule.LINERULE_AUTO : record.value,
+                    bSingle ? 1 : record.defaultValue);
+
+            var nRuleIdx = bSingle ? 3 : record.value;
+            this.numLineHeight.setDefaultUnit(this._arrLineRule[nRuleIdx].defaultUnit);
+            this.numLineHeight.setMinValue(this._arrLineRule[nRuleIdx].minValue);
+            this.numLineHeight.setStep(this._arrLineRule[nRuleIdx].step);
+            this.numLineHeight.setDisabled(false);
+            if (bSingle)
+                this.numLineHeight.setValue(1, true);
             this.fireEvent('editcomplete', this);
         },
 
@@ -421,13 +449,25 @@ define([
             var linerule = value.get_LineRule();
             var line = value.get_Line();
 
-            if ( this._state.LineRuleIdx!==linerule ) {
-                this.cmbLineRule.setValue((linerule !== null) ? this._arrLineRule[linerule].value : '');
-                this.numLineHeight.setMinValue(this._arrLineRule[(linerule !== null) ? linerule : 1].minValue);
-                this.numLineHeight.setDefaultUnit(this._arrLineRule[(linerule !== null) ? linerule : 1].defaultUnit);
-                this.numLineHeight.setStep(this._arrLineRule[(linerule !== null) ? linerule : 1].step);
+            // 多倍行距 1.0 与 Word 的“单倍行距”等价，下拉里显示为“单倍行距”
+            var bSingle = (linerule === c_paragraphLinerule.LINERULE_AUTO && null !== line && Math.abs(line - 1) < 0.001);
+            var nDisplayRule = bSingle ? 3 : linerule;
 
-                this._state.LineRuleIdx=linerule;
+            if ( this._state.LineRuleIdx!==nDisplayRule ) {
+                var nRuleIdx = (null !== nDisplayRule) ? nDisplayRule : 1;
+                this.cmbLineRule.setValue((null !== nDisplayRule) ? this._arrLineRule[nDisplayRule].value : '');
+                this.numLineHeight.setMinValue(this._arrLineRule[nRuleIdx].minValue);
+                this.numLineHeight.setDefaultUnit(this._arrLineRule[nRuleIdx].defaultUnit);
+                this.numLineHeight.setStep(this._arrLineRule[nRuleIdx].step);
+                this.numLineHeight.setDisabled(false);
+
+                this._state.LineRuleIdx=nDisplayRule;
+            }
+
+            if (bSingle) {
+                this.numLineHeight.setValue(1, true);
+                this._state.LineHeight = line;
+                return;
             }
 
             if ( Math.abs(this._state.LineHeight-line)>0.001 ||
@@ -683,13 +723,18 @@ define([
                     ContextualSpacing: prop.get_ContextualSpacing()
                 };
 
-                if ( this._state.LineRuleIdx!==Spacing.LineRule ) {
-                    this.cmbLineRule.setValue((Spacing.LineRule !== null) ? this._arrLineRule[Spacing.LineRule].value : '');
-                    this.numLineHeight.setMinValue(this._arrLineRule[(Spacing.LineRule !== null) ? Spacing.LineRule : 1].minValue);
-                    this.numLineHeight.setDefaultUnit(this._arrLineRule[(Spacing.LineRule !== null) ? Spacing.LineRule : 1].defaultUnit);
-                    this.numLineHeight.setStep(this._arrLineRule[(Spacing.LineRule !== null) ? Spacing.LineRule : 1].step);
+                // 多倍行距 1.0 显示为“单倍行距”
+                var bSingleLine = (Spacing.LineRule === c_paragraphLinerule.LINERULE_AUTO && null !== Spacing.Line && Math.abs(Spacing.Line - 1) < 0.001);
+                var nDisplayRule = bSingleLine ? 3 : Spacing.LineRule;
+                if ( this._state.LineRuleIdx!==nDisplayRule ) {
+                    var nRuleIdx = (null !== nDisplayRule) ? nDisplayRule : 1;
+                    this.cmbLineRule.setValue((null !== nDisplayRule) ? this._arrLineRule[nDisplayRule].value : '');
+                    this.numLineHeight.setMinValue(this._arrLineRule[nRuleIdx].minValue);
+                    this.numLineHeight.setDefaultUnit(this._arrLineRule[nRuleIdx].defaultUnit);
+                    this.numLineHeight.setStep(this._arrLineRule[nRuleIdx].step);
+                    this.numLineHeight.setDisabled(false);
 
-                    this._state.LineRuleIdx=Spacing.LineRule;
+                    this._state.LineRuleIdx=nDisplayRule;
                 }
 
                 if ( Math.abs(this._state.LineHeight-Spacing.Line)>0.001 ||
@@ -817,7 +862,7 @@ define([
                 this.numLineHeight.setDefaultUnit(this._arrLineRule[this._state.LineRuleIdx].defaultUnit);
                 this.numLineHeight.setStep(this._arrLineRule[this._state.LineRuleIdx].step);
                 var val = '';
-                if ( this._state.LineRuleIdx == c_paragraphLinerule.LINERULE_AUTO ) {
+                if ( this._state.LineRuleIdx == c_paragraphLinerule.LINERULE_AUTO || this._state.LineRuleIdx === 3 ) {
                     val = this._state.LineHeight;
                 } else if (this._state.LineHeight !== null ) {
                     val = Common.Utils.Metric.fnRecalcFromMM(this._state.LineHeight);

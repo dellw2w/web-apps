@@ -649,9 +649,9 @@ define([
                         action: 'line-space',
                         lock: [_set.noParagraphSelected, _set.paragraphLock, _set.headerLock, _set.richEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
                         menu: new Common.UI.Menu({
-                            style: 'min-width: 60px;',
+                            style: 'min-width: 90px;',
                             items: [
-                                {caption: '1.0', value: 1.0, checkable: true, toggleGroup: 'linesize'},
+                                {caption: '单倍行距', value: 1.0, checkable: true, toggleGroup: 'linesize'},
                                 {caption: '1.15', value: 1.15, checkable: true, toggleGroup: 'linesize'},
                                 {caption: '1.5', value: 1.5, checkable: true, toggleGroup: 'linesize'},
                                 {caption: '2.0', value: 2.0, checkable: true, toggleGroup: 'linesize'},

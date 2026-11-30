@@ -110,8 +110,23 @@ define([
 
             this._arrLineRule = [
                 {displayValue: this.textAtLeast,defaultValue: 5, value: c_paragraphLinerule.LINERULE_LEAST, minValue: 0.03,   step: 0.01, defaultUnit: 'cm'},
-                {displayValue: this.textAuto,   defaultValue: 1, value: c_paragraphLinerule.LINERULE_AUTO, minValue: 0.5,    step: 0.01, defaultUnit: ''},
+                {displayValue: this.textAuto,   defaultValue: 1.15, value: c_paragraphLinerule.LINERULE_AUTO, minValue: 0.5,    step: 0.01, defaultUnit: ''},
                 {displayValue: this.textExact,  defaultValue: 5, value: c_paragraphLinerule.LINERULE_EXACT, minValue: 0.03,   step: 0.01, defaultUnit: 'cm'}
+            ];
+            // Word 风格的“单倍行距”：映射为 多倍行距 1.0，索引固定为 3
+            this._arrLineRule.push({
+                displayValue: '单倍行距',
+                defaultValue: 1,
+                value: 3,
+                minValue: 0.5,
+                step: 0.01,
+                defaultUnit: ''
+            });
+            this._arrLineRuleData = [
+                this._arrLineRule[3],
+                this._arrLineRule[0],
+                this._arrLineRule[1],
+                this._arrLineRule[2]
             ];
 
             this._arrSpecial = [
@@ -267,9 +282,9 @@ define([
                 el: $('#paragraphadv-spin-line-rule'),
                 cls: 'input-group-nr',
                 editable: false,
-                data: this._arrLineRule,
+                data: this._arrLineRuleData,
                 style: 'width: 85px;',
-                menuStyle   : 'min-width: 85px;',
+                menuStyle   : 'min-width: 110px;',
                 takeFocusOnClose: true
             });
             this.cmbLineRule.setValue('');
@@ -1019,11 +1034,16 @@ define([
                 value = props.get_Spacing() ? props.get_Spacing().get_After() : null;
                 this.numSpacingAfter.setValue((value !== null) ? (value<0 ? value : Common.Utils.Metric.fnRecalcFromMM(value)) : '', true);
 
-                var linerule = props.get_Spacing().get_LineRule();
-                this.cmbLineRule.setValue((linerule !== null) ? linerule : '');
+                var spacing = props.get_Spacing();
+                var linerule = (spacing !== null && spacing !== undefined) ? spacing.get_LineRule() : null;
+                var lineValue = (spacing !== null && spacing !== undefined && spacing.get_Line() !== null) ? spacing.get_Line() : null;
+                // 多倍行距 1.0 等价于 Word 的“单倍行距”，显示为索引 3，避免用户看到“多倍行距 1”
+                var bSingleLine = (linerule === c_paragraphLinerule.LINERULE_AUTO && lineValue !== null && Math.abs(lineValue - 1) < 0.001);
+                this.CurLineRuleIdx = bSingleLine ? 3 : linerule;
+                this.cmbLineRule.setValue(bSingleLine ? 3 : ((linerule !== null) ? linerule : ''));
 
-                if(props.get_Spacing() !== null && props.get_Spacing().get_Line() !== null) {
-                    this.numLineHeight.setValue((linerule==c_paragraphLinerule.LINERULE_AUTO) ? props.get_Spacing().get_Line() : Common.Utils.Metric.fnRecalcFromMM(props.get_Spacing().get_Line()), true);
+                if(lineValue !== null) {
+                    this.numLineHeight.setValue((linerule==c_paragraphLinerule.LINERULE_AUTO) ? lineValue : Common.Utils.Metric.fnRecalcFromMM(lineValue), true);
                 } else {
                     this.numLineHeight.setValue('', true);
                 }
@@ -1578,31 +1598,51 @@ define([
                 var properties = (this._originalProps) ? this._originalProps : new Asc.asc_CParagraphProperty();
                 this.Spacing = properties.get_Spacing();
             }
-            this.Spacing.put_LineRule(record.value);
-            if ( this.CurLineRuleIdx !== this.Spacing.get_LineRule() ) {
-                this.numLineHeight.setDefaultUnit(this._arrLineRule[record.value].defaultUnit);
-                this.numLineHeight.setMinValue(this._arrLineRule[record.value].minValue);
-                this.numLineHeight.setStep(this._arrLineRule[record.value].step);
+            var nDisplayIdx = record.value;   // 0 最小值 / 1 多倍行距 / 2 固定值 / 3 单倍行距
+            var nLineRule = (3 === nDisplayIdx) ? c_paragraphLinerule.LINERULE_AUTO : nDisplayIdx;
+            // 单倍行距内部也是多倍行距，因此判断“上一个是否为倍数”时要一并算上
+            var bPrevMultiple = (this.CurLineRuleIdx === c_paragraphLinerule.LINERULE_AUTO || this.CurLineRuleIdx === 3);
+            this.Spacing.put_LineRule(nLineRule);
+            this.numLineHeight.setDefaultUnit(this._arrLineRule[nDisplayIdx].defaultUnit);
+            this.numLineHeight.setMinValue(this._arrLineRule[nDisplayIdx].minValue);
+            this.numLineHeight.setStep(this._arrLineRule[nDisplayIdx].step);
+            if (3 === nDisplayIdx) {
+                // 单倍行距固定为 1.0，但仍允许在数值框中微调
+                this.Spacing.put_Line(1);
+                this.numLineHeight.setValue(1);
+            } else {
                 var value = this.numLineHeight.getNumberValue();
-                if (this.Spacing.get_LineRule() === c_paragraphLinerule.LINERULE_AUTO) {
-                    this.numLineHeight.setValue(this._arrLineRule[record.value].defaultValue);
-                } else if (this.CurLineRuleIdx === c_paragraphLinerule.LINERULE_AUTO) {
-                    this.numLineHeight.setValue(Common.Utils.Metric.fnRecalcFromMM(this._arrLineRule[record.value].defaultValue));
+                if (nLineRule === c_paragraphLinerule.LINERULE_AUTO) {
+                    this.numLineHeight.setValue(this._arrLineRule[nDisplayIdx].defaultValue);
+                } else if (bPrevMultiple) {
+                    this.numLineHeight.setValue(Common.Utils.Metric.fnRecalcFromMM(this._arrLineRule[nDisplayIdx].defaultValue));
                 } else {
                     this.numLineHeight.setValue(value);
                 }
-                this.CurLineRuleIdx = record.value;
             }
+            this.CurLineRuleIdx = nDisplayIdx;
         },
 
         onNumLineHeightChange: function(field, newValue, oldValue, eOpts) {
-            if ( this.cmbLineRule.getRawValue() === '' )
+            var nRule = this.cmbLineRule.getValue();
+            if ( nRule === '' || nRule === null || nRule === undefined )
                 return;
             if (this.Spacing === null) {
                 var properties = (this._originalProps) ? this._originalProps : new Asc.asc_CParagraphProperty();
                 this.Spacing = properties.get_Spacing();
             }
-            this.Spacing.put_Line((this.cmbLineRule.getValue()==c_paragraphLinerule.LINERULE_AUTO) ? field.getNumberValue() : Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
+            if (3 === nRule) {
+                // 单倍行距下编辑数值：仍按多倍行距保存；不等于 1 时把下拉切到“多倍行距”（setValue 不触发 selected）
+                var nValue = field.getNumberValue();
+                this.Spacing.put_LineRule(c_paragraphLinerule.LINERULE_AUTO);
+                this.Spacing.put_Line(nValue);
+                if (Math.abs(nValue - 1) >= 0.001) {
+                    this.CurLineRuleIdx = c_paragraphLinerule.LINERULE_AUTO;
+                    this.cmbLineRule.setValue(c_paragraphLinerule.LINERULE_AUTO);
+                }
+                return;
+            }
+            this.Spacing.put_Line((nRule==c_paragraphLinerule.LINERULE_AUTO) ? field.getNumberValue() : Common.Utils.Metric.fnRecalcToMM(field.getNumberValue()));
         },
 
         // Единица измерения отступа по умолчанию — та же, что и в настройках документа.

@@ -107,6 +107,22 @@ label {
     height: 40px;
 }
 
+// 内层 .toolbar 的高度同样按 40px 标签栏计算，
+// 否则它仍是 32px + 功能区高度，内容会向下溢出 8px，导致底部背景与功能区错位
+#toolbar > .toolbar {
+    &:not(.folded) {
+        height: calc(40px + @toolbar-height-controls);
+    }
+
+    &.folded {
+        height: 40px;
+
+        &.expanded {
+            height: calc(40px + @toolbar-height-controls);
+        }
+    }
+}
+
 #toolbar .toolbar-mask {
     top: 40px;
 }

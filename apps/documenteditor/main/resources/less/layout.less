@@ -102,6 +102,20 @@ label {
     display: none !important;
 }
 
+// 上方功能区（标签栏）统一为 40px 高，与脚本中的布局高度保持一致
+#toolbar .box-tabs {
+    height: 40px;
+}
+
+#toolbar .toolbar-mask {
+    top: 40px;
+}
+
+// 协作用户下拉菜单紧贴加高后的标签栏底部
+#toolbar .cousers-menu {
+    top: calc(40px - 8px);
+}
+
 // 单行功能区：左侧为文档标题与保存等快捷操作，中间为标签页，右侧为搜索/编辑模式/协作用户。
 // 标题限制最大宽度，避免文件名过长挤占中间功能区。
 #toolbar.merged-title {
@@ -111,6 +125,12 @@ label {
 
             #box-document-title {
                 min-width: 0;
+            }
+
+            // logo 与两侧按钮保持同一垂直中心
+            #header-logo {
+                display: inline-flex;
+                align-items: center;
             }
 
             #id-box-doc-name {
@@ -129,8 +149,22 @@ label {
             }
         }
 
+        // 标签页在中间区域居中，并与左右两侧图标垂直居中对齐
         > .tabs {
             flex-grow: 1;
+            justify-content: center;
+
+            > ul {
+                padding: 0;
+            }
+
+            li {
+                align-items: center;
+
+                > a {
+                    margin-bottom: 0;
+                }
+            }
         }
 
         > .extra.right {

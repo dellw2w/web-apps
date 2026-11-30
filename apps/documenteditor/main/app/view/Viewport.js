@@ -69,6 +69,11 @@ define([
         render: function() {
             this.$el.html(this.template({}));
 
+            // 上方功能区（标签栏）统一为 40px 高，与这里的布局高度保持一致
+            Common.Utils.InternalSettings.set('toolbar-height-tabs', 40);
+            Common.Utils.InternalSettings.set('toolbar-height-compact', 40);
+            Common.Utils.InternalSettings.set('toolbar-height-normal', 40 + Common.Utils.InternalSettings.get('toolbar-height-controls'));
+
             // Workaround Safari's scrolling problem
             if (Common.Utils.isSafari) {
                 $('body').addClass('safari');

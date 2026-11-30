@@ -317,7 +317,66 @@ define([], function () { 'use strict';
                 catch (e) {}
             }
 
+            // 启用行网格时，Word 只有在单倍行距下才会对齐到网格。
+            // 同步把文档默认段落行距切到单倍（等价于“多倍行距 1.0”），使界面与 Word 行为一致。
+            if (0 !== gridType)
+                this.applySingleLineSpacing(!!this._applySingleLineToAll);
+            this._applySingleLineToAll = false;
+
             this.api.asc_SetSectionProps(this.properties);
+        },
+
+        applySingleLineSpacing: function(bForceAll) {
+            try
+            {
+                var oLogicDocument = (this.api && this.api.WordControl) ? this.api.WordControl.m_oLogicDocument : null;
+                var oStyles = oLogicDocument ? oLogicDocument.Styles : null;
+                if (!oStyles || !oStyles.Get_DefaultParaPr || !oStyles.Set_DefaultParaPr)
+                    return;
+
+                var oDefaultParaPr = oStyles.Get_DefaultParaPr();
+                if (!oDefaultParaPr || !oDefaultParaPr.Copy)
+                    return;
+
+                var oNewParaPr = oDefaultParaPr.Copy();
+                if (!oNewParaPr.Spacing)
+                    oNewParaPr.Spacing = new AscWord.ParaSpacing();
+                oNewParaPr.Spacing.Line     = 1;
+                oNewParaPr.Spacing.LineRule = Asc.linerule_Auto;
+
+                oStyles.Set_DefaultParaPr(oNewParaPr);
+
+                // 立即重新编译所有段落的段落属性，让行距马上生效并反映到界面
+                var arrParagraphs = oLogicDocument.GetAllParagraphs ? oLogicDocument.GetAllParagraphs({All : true}) : null;
+                if (arrParagraphs)
+                {
+                    // 公文版心预设：段落上可能已有用户手动设置的直接行距（优先级高于默认值），
+                    // 只改默认值无法覆盖。因此预设每次都强制把各段落直接行距改为单倍，保留段前/段后。
+                    var bAction = !!(bForceAll && oLogicDocument.StartAction && oLogicDocument.FinalizeAction);
+                    if (bAction)
+                        oLogicDocument.StartAction(AscDFH.historydescription_Document_SetParagraphLineSpacing);
+
+                    for (var i = 0; i < arrParagraphs.length; ++i)
+                    {
+                        var oParagraph = arrParagraphs[i];
+                        if (bForceAll && oParagraph.Set_Spacing)
+                            oParagraph.Set_Spacing({Line : 1, LineRule : Asc.linerule_Auto}, false);
+                        if (oParagraph.Recalc_CompiledPr)
+                            oParagraph.Recalc_CompiledPr();
+                        if (oParagraph.Recalc_RunsCompiledPr)
+                            oParagraph.Recalc_RunsCompiledPr();
+                    }
+
+                    if (bAction)
+                        oLogicDocument.FinalizeAction();
+                }
+
+                if (oLogicDocument.Recalculate)
+                    oLogicDocument.Recalculate(true);
+                if (oLogicDocument.UpdateInterface)
+                    oLogicDocument.UpdateInterface();
+            }
+            catch (e) {}
         },
 
         applyOfficialDocumentPreset: function() {
@@ -326,6 +385,8 @@ define([], function () { 'use strict';
 
             // 公文版心预设：显式允许把正文字体/字号写入文档默认文本属性
             this._applyGridTextPr = true;
+            // 公文版心预设：每次都强制整篇文档的段落行距为单倍（覆盖用户之前的直接行距设置）
+            this._applySingleLineToAll = true;
 
             // 公文版心：A4，上 37 / 下 35 / 左 28 / 右 26 mm，22 行 × 28 字，三号仿宋
             var props = this.properties;
@@ -381,7 +442,10 @@ define([], function () { 'use strict';
                 return this.gridLinePitch || 312;
 
             var pitchMM = textH / nLines;
-            return Math.max(1, Math.round(pitchMM * 20 * 72 / 25.4));
+            // Word 的行数 = floor(可用高度 / linePitch)，所以这里必须向下取整：
+            // 四舍五入会让 nLines × linePitch 略大于可用高度，Word 打开时少一行。
+            // 例：225mm / 22 行 = 10.2273mm = 579.83 twip → 580 时 Word 只有 21 行，取 579 才是 22 行。
+            return Math.max(1, Math.floor(pitchMM * 20 * 72 / 25.4));
         },
 
         getLinesFromLinePitch: function() {

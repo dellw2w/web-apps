@@ -88,7 +88,11 @@
         }
 
         .loadmask > .brendpanel {
-            min-height: 28px;
+            min-height: 40px;
+            height: 40px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
             background: #446995;
             background: var(--sk-background-toolbar-header-word);
             padding: var(--sk-layout-padding-header);
@@ -99,7 +103,7 @@
             background: var(--sk-background-toolbar-header-pdf);
         }
 
-        .loadmask > .brendpanel .underline {
+        .loadmask > .brendpanel.underline {
             background: #f1f1f1;
             background: var(--sk-background-toolbar-header-word);
         }
@@ -107,11 +111,30 @@
         .loadmask > .brendpanel > div {
             display: flex;
             align-items: center;
-            height: 28px;
+            height: 40px;
         }
 
-        .loadmask > .brendpanel .spacer {
-            flex-grow: 1;
+        /* 单行功能区：左侧标题与快捷按钮、中间标签、右侧按钮，与编辑器实际布局一致 */
+        .loadmask > .brendpanel > .bp-left {
+            flex: 0 1 30%;
+            max-width: 520px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .loadmask > .brendpanel > .bp-tabs {
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .loadmask > .brendpanel > .bp-right {
+            flex: 0 1 30%;
+            max-width: 520px;
+            min-width: 0;
+            justify-content: flex-end;
+            overflow: hidden;
         }
 
         .loadmask > .brendpanel .rect {
@@ -124,7 +147,21 @@
             background: var(--sk-background-toolbar-tab);
         }
 
-        .loadmask > .brendpanel .underline .rect {
+        .loadmask > .brendpanel .rect.title {
+            width: 120px;
+        }
+
+        .loadmask > .brendpanel .btn-rect {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            margin: 0 6px;
+            background: var(--sk-background-toolbar-tab);
+        }
+
+        .loadmask > .brendpanel.underline .rect,
+        .loadmask > .brendpanel.underline .btn-rect {
             background: #d8dadc;
             background: var(--sk-background-toolbar-tab);
             opacity: 0.4;
@@ -324,7 +361,7 @@
     <script src="../../../../../apps/common/main/lib/util/htmlutils.js?__inline=true"></script>
     <script src="../../../../../apps/common/main/lib/util/docserviceworker.js?__inline=true"></script>
 
-    <div id="loading-mask" class="loadmask"><div class="brendpanel" style="display: none;"><div><div class="spacer"></div></div><div><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span></div></div>
+    <div id="loading-mask" class="loadmask"><div class="brendpanel" style="display: none;"><div class="bp-left"><span class="btn-rect"></span><span class="btn-rect"></span><span class="btn-rect"></span><span class="rect title"></span></div><div class="bp-tabs"><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span></div><div class="bp-right"><span class="btn-rect"></span><span class="btn-rect"></span><span class="btn-rect"></span></div></div>
     <div id="sktoolbar" class="sktoolbar" style="display: none;"><section class="box-controls"><ul><li class="compact" style="width: 30px;display: none;"></li><li class="compact space" style="display: none;"></li><li class="compact" style="width: 90px;display: none;"></li><li class="not-compact" style="width: 63px;"></li><li class="space"></li><li style="width: 234px;"></li><li class="space"></li><li style="width: 189px;"></li><li class="fat"></li></ul><ul><li class="compact" style="width: 30px;display: none;"></li><li class="compact space" style="display: none;"></li><li class="compact" style="width: 90px;display: none;"></li><li class="not-compact" style="width: 63px;"></li><li class="space"></li><li style="width: 234px;"></li><li class="space"></li><li style="width: 189px;"></li></ul></section></div>
     <div id="sktoolbar-pdf" class="sktoolbar" style="display: none;"><section class="box-controls"><ul><li class="compact" style="width: 30px;display: none;"></li><li class="compact space" style="display: none;"></li><li class="compact" style="width: 90px;display: none;"></li><li class="not-compact" style="width: 63px;"></li><li class="space" style="width: 98px;"></li><li style="width: 105px;"></li><li class="space"></li><li style="width: 160px;"></li></ul><ul><li class="compact" style="width: 30px;display: none;"></li><li class="compact space" style="display: none;"></li><li class="compact" style="width: 90px;display: none;"></li><li class="not-compact" style="width: 63px;"></li><li class="space"></li><li class="big"/><li class="big"/><li class="space"></li><li style="width: 105px;"></li><li class="space"></li><li style="width: 160px;"></li></ul></section></div>
     <div class="placeholder" style="display: none;"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
@@ -340,28 +377,22 @@
             visible = true;
 
         isForm && document.body.classList.add('pdf-form');
+        // 单行功能区：只读/精简模式只保留中间标签区域，隐藏左右两侧的标题与按钮占位
         if (compact || view || notoolbar) {
-            let child = document.querySelector('.brendpanel > :nth-child(2)');
-            child && child.parentNode && child.parentNode.removeChild(child);
+            ['.bp-left', '.bp-right'].forEach(function (sel) {
+                let el = document.querySelector('.brendpanel ' + sel);
+                el && el.parentNode && el.parentNode.removeChild(el);
+            });
         }
 
         if ( !tabBackground || /-ls$/.test(tabBackground)) {// try get tab background from localstorage
             tabBackground = checkLocalStorage && localStorage.getItem("settings-tab-background") !== null ? localStorage.getItem("settings-tab-background") : tabBackground ? tabBackground.match(/(.*?)-ls/)[1] : 'header';
         }
 
-        if (compact || view) {
-            if (notoolbar) {
-                let child = document.querySelector('.brendpanel > :nth-child(1)');
-                child && child.parentNode && child.parentNode.removeChild(child);
-                visible = false;
-            } else {
-                document.querySelector('.brendpanel > :nth-child(1)').style.height = '32px';
-                (tabBackground==='toolbar') && document.querySelector('.brendpanel > :nth-child(1)').classList.add('underline');
-            }
-        } else if (notoolbar) {
-            document.querySelector('.brendpanel > :nth-child(1)').style.height = '28px';
-        } else {
-            (tabBackground==='toolbar') && document.querySelector('.brendpanel > :nth-child(2)').classList.add('underline');
+        if (notoolbar) {
+            visible = false;
+        } else if (tabBackground === 'toolbar') {
+            document.querySelector('.brendpanel').classList.add('underline');
         }
 
         if (compact) {
@@ -379,7 +410,7 @@
                 document.querySelector('.fat').style.left = '592px';
         }
 
-        visible && (document.querySelector('.brendpanel').style.display = 'block');
+        visible && (document.querySelector('.brendpanel').style.display = 'flex');
         if (fillforms)
             document.getElementById('sktoolbar-pdf').style.display = 'block';
         else if (!(view && (params["toolbar"] !== 'true') || notoolbar))

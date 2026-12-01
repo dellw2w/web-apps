@@ -411,29 +411,34 @@ define([
             if (!$controls.length)
                 return;
 
-            var $panels = $controls.find('> .box-panels');
+            var $panels = $controls.find('> .box-panels'),
+                $static = $controls.find('> .panel.static').first();
+
             // 先清除上一次的偏移，避免宽度变化后累计
+            $static.css('transform', '');
             $panels.find('> .panel').css('transform', '');
 
             var $active = $panels.find('> .panel.active').first();
             if (!$active.length || !$active.is(':visible'))
                 return;
 
-            var $static = $controls.find('> .panel.static').first(),
-                rowWidth = $controls[0].clientWidth,
+            var rowWidth = $controls[0].clientWidth,
                 staticWidth = $static.length ? $static[0].offsetWidth : 0,
-                panelWidth = $active[0].offsetWidth;
+                panelWidth = $active[0].offsetWidth,
+                groupWidth = staticWidth + panelWidth;
 
             if (!rowWidth || !panelWidth)
                 return;
             // 放不下时交给原生“更多”折叠，不做视觉偏移
-            if (staticWidth + panelWidth >= rowWidth)
+            if (groupWidth >= rowWidth)
                 return;
 
-            // 让「左侧快捷面板 + 按钮组」这一整段在行内居中：
-            // 组宽 = 静态面板 + 按钮组，左右留白相等，故右移量 = 行宽 - 组宽
-            var shift = Math.round(rowWidth - staticWidth - panelWidth);
-            shift > 0 && $active.css('transform', 'translateX(' + shift + 'px)');
+            // 把「左侧快捷面板 + 按钮组」整段一起平移，使左右留白相等
+            var shift = Math.round((rowWidth - groupWidth) / 2);
+            if (shift > 0) {
+                $static.css('transform', 'translateX(' + shift + 'px)');
+                $panels.css('transform', 'translateX(' + shift + 'px)');
+            }
         },
 
         // 是否为单行功能区（标题在左、标签居中、搜索等在最右）

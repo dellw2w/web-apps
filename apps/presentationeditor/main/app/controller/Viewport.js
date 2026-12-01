@@ -99,6 +99,7 @@ define([
                         var config = PE.getController('Main').appOptions;
                         me.viewport.vlayout.getItem('toolbar').el.toggleClass('merged-title', me.isMergedTitleMode(config));
                         me.setupFileTabLeft(config);
+                        me.scheduleCenterControls();
                         if (config.isEdit && me.isMergedTitleMode(config) && me.header.btnSave)
                             toolbar.btnCollabChanges = me.header.btnSave;
                     },
@@ -134,6 +135,10 @@ define([
             // 左侧“文件”入口需要跟随标签激活状态高亮
             Common.NotificationCenter.on('tab:active', function (tab) {
                 me.$fileTabItem && me.$fileTabItem.toggleClass('active', tab === 'file');
+                me.scheduleCenterControls();
+            });
+            $(window).on('resize', function () {
+                me.scheduleCenterControls();
             });
             this._isDisabledPreview = false;
         },
@@ -414,6 +419,53 @@ define([
         onTabStyleChange: function (style) {
             style = style || Common.Utils.InternalSettings.get("settings-tab-style");
             this.viewport.vlayout.getItem('toolbar').el.toggleClass('lined-tabs', style==='line');
+        },
+
+        // 延迟重算居中（布局、折叠可能异步完成，多次调用以取最终宽度）
+        scheduleCenterControls: function () {
+            var me = this;
+            setTimeout(function () { me.centerControls(); }, 0);
+            setTimeout(function () { me.centerControls(); }, 250);
+        },
+
+        /**
+         * 第二行「左侧快捷面板 + 标签页按钮组」整体水平居中。
+         * 只用 transform 做视觉偏移，不改动任何布局尺寸，
+         * 因此原生的溢出判断与“更多”折叠逻辑完全不受影响；
+         * 内容放不下（会触发“更多”）时不做偏移。
+         */
+        centerControls: function () {
+            var $toolbar = $('#toolbar');
+            if (!$toolbar.hasClass('merged-title') || Common.UI.isRTL())
+                return;
+
+            var $controls = $toolbar.find('> .toolbar > .box-controls').first();
+            if (!$controls.length)
+                return;
+
+            var $panels = $controls.find('> .box-panels');
+            // 先清除上一次的偏移，避免宽度变化后累计
+            $panels.find('> .panel').css('transform', '');
+
+            var $active = $panels.find('> .panel.active').first();
+            if (!$active.length || !$active.is(':visible'))
+                return;
+
+            var $static = $controls.find('> .panel.static').first(),
+                rowWidth = $controls[0].clientWidth,
+                staticWidth = $static.length ? $static[0].offsetWidth : 0,
+                panelWidth = $active[0].offsetWidth;
+
+            if (!rowWidth || !panelWidth)
+                return;
+            // 放不下时交给原生“更多”折叠，不做视觉偏移
+            if (staticWidth + panelWidth >= rowWidth)
+                return;
+
+            // 让「左侧快捷面板 + 按钮组」这一整段在行内居中：
+            // 组宽 = 静态面板 + 按钮组，左右留白相等，故右移量 = 行宽 - 组宽
+            var shift = Math.round(rowWidth - staticWidth - panelWidth);
+            shift > 0 && $active.css('transform', 'translateX(' + shift + 'px)');
         },
 
         onTabBackgroundChange: function (background) {

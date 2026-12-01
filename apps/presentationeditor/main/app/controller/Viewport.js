@@ -226,9 +226,6 @@ define([
                 me.viewport.vlayout.getItem('toolbar').el.addClass('style-skip-docname');
 
             me.header.btnSearch.on('toggle', me.onSearchToggle.bind(this));
-            // 布局完成后触发一次尺寸重算，让第二行按原有“更多”逻辑折叠，避免超宽
-            setTimeout(function () { Common.NotificationCenter.trigger('window:resize'); }, 100);
-            setTimeout(function () { Common.NotificationCenter.trigger('window:resize'); }, 400);
         },
 
         onAppReady: function (config) {

@@ -274,6 +274,8 @@ label {
 // 与 word 一致：第二行「左侧快捷面板 + 标签页按钮组」作为整体居中
 #toolbar.merged-title .box-controls {
     justify-content: safe center;
+    // 内容超宽时在工具栏圆角面板内裁剪，避免越界
+    overflow: hidden;
 
     .box-panels {
         flex: 0 1 auto;

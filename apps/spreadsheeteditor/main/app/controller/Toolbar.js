@@ -4788,14 +4788,19 @@ define([
                     }
 
                     if ( config.canProtect ) {
-                        var tab = {action: 'protect', caption: me.toolbar.textTabProtect, layoutname: 'toolbar-protect', dataHintTitle: 'T'};
+                        // 定制：去掉独立的“保护”标签页，把保护相关功能并入“审阅”（原协作）标签页
                         var $panel = me.getApplication().getController('Common.Controllers.Protection').createToolbarPanel();
                         if ($panel) {
                             (config.isSignatureSupport || config.isPasswordSupport) && $panel.append($('<div class="separator long"></div>'));
                             var wbtab = me.getApplication().getController('WBProtection');
                             $panel.append(wbtab.createToolbarPanel());
-                            me.toolbar.addTab(tab, $panel, 7);
-                            me.toolbar.setVisible('protect', Common.UI.LayoutManager.isElementVisible('toolbar-protect'));
+
+                            var $reviewPanel = me.toolbar.getTab('review');
+                            if ($reviewPanel && $reviewPanel.length) {
+                                // 保留按布局配置隐藏整组保护功能的能力
+                                $panel.children().attr('data-layout-name', 'toolbar-protect');
+                                $reviewPanel.append($panel.children());
+                            }
                             Array.prototype.push.apply(me.toolbar.lockControls, wbtab.getView('WBProtection').getButtons());
                         }
                     }

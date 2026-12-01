@@ -2821,11 +2821,15 @@ define([
 
                 if ( config.canProtect && config.isDesktopApp ) {
                     if (config.isSignatureSupport || config.isPasswordSupport) { // don't add protect panel to toolbar
-                        tab = {action: 'protect', caption: me.toolbar.textTabProtect, layoutname: 'toolbar-protect', dataHintTitle: 'T'};
+                        // 定制：去掉独立的“保护”标签页，把保护相关功能并入“审阅”（原协作）标签页
                         $panel = me.getApplication().getController('Common.Controllers.Protection').createToolbarPanel();
                         if ($panel) {
-                            me.toolbar.addTab(tab, $panel, 8);
-                            me.toolbar.setVisible('protect', Common.UI.LayoutManager.isElementVisible('toolbar-protect'));
+                            var $reviewPanel = me.toolbar.getTab('review');
+                            if ($reviewPanel && $reviewPanel.length) {
+                                // 保留按布局配置隐藏整组保护功能的能力
+                                $panel.children().attr('data-layout-name', 'toolbar-protect');
+                                $reviewPanel.append($panel.children());
+                            }
                         }
                     }
                 }

@@ -270,11 +270,3 @@ label {
 }
 
 
-// 功能区（第二行按钮）水平居中：面板按内容宽度用自动外边距居中；
-// 内容超宽时自动外边距归零，仍由原有“更多”逻辑折叠，不会越界
-#toolbar.merged-title .box-controls .box-panels > .panel.active {
-    margin-left: auto;
-    margin-right: auto;
-    // 把“剩余空间居中”补偿为整行居中：左移左侧快捷面板宽度的一半
-    transform: translateX(calc(var(--toolbar-static-width, 0px) / -2));
-}

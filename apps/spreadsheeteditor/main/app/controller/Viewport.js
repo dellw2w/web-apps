@@ -110,6 +110,7 @@ define([
                         me.setupFileTabLeft(config);
                         me.updateControlsCenter();
                         setTimeout(function () { me.updateControlsCenter(); }, 0);
+                        setTimeout(function () { me.updateControlsCenter(); }, 300);
                         if (config.isEdit && me.isMergedTitleMode(config) && me.header.btnSave)
                             toolbar.btnCollabChanges = me.header.btnSave;
                     },
@@ -148,6 +149,7 @@ define([
             });
             $(window).on('resize', function () {
                 setTimeout(function () { me.updateControlsCenter(); }, 50);
+                setTimeout(function () { me.updateControlsCenter(); }, 300);
             });
         },
 
@@ -271,7 +273,9 @@ define([
             var rowWidth = $controls.outerWidth(),
                 staticWidth = $static.outerWidth() || 0,
                 panelWidth = $active.outerWidth();
-            el.style.setProperty('--toolbar-static-width', (panelWidth + staticWidth <= rowWidth ? staticWidth : 0) + 'px');
+            // 面板中心在整行居中的位置：左侧偏移 = (行宽 - 静态面板宽 - 面板宽)/2 - 静态面板宽/2
+            var offset = (rowWidth - staticWidth - panelWidth) / 2 - staticWidth / 2;
+            $active.css('margin-left', Math.max(0, Math.round(offset)) + 'px');
         },
 
         onLayoutChanged: function(area) {

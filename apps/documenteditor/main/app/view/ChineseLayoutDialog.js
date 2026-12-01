@@ -388,13 +388,14 @@ define([], function () { 'use strict';
             // 公文版心预设：每次都强制整篇文档的段落行距为单倍（覆盖用户之前的直接行距设置）
             this._applySingleLineToAll = true;
 
-            // 公文版心：A4，上 37 / 下 35 / 左 28 / 右 26 mm，22 行 × 28 字，三号仿宋
+            // 公文版心：A4，上 34.6（对应上白边 37）/ 下 32.6（对应下白边 35）/ 左 28 / 右 26 mm，22 行 × 28 字，三号仿宋
+            // 依据 GB/T 33476.2-2016：上边距 34.58 / 下边距 32.58 / 左 28 / 右 26 mm
             var props = this.properties;
             props.put_W(210);
             props.put_H(297);
             props.put_Orientation(0);
-            props.put_TopMargin(37);
-            props.put_BottomMargin(35);
+            props.put_TopMargin(34.6);
+            props.put_BottomMargin(32.6);
             props.put_LeftMargin(28);
             props.put_RightMargin(26);
             props.put_Gutter(0);

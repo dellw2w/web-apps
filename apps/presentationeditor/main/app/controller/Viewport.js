@@ -99,9 +99,6 @@ define([
                         var config = PE.getController('Main').appOptions;
                         me.viewport.vlayout.getItem('toolbar').el.toggleClass('merged-title', me.isMergedTitleMode(config));
                         me.setupFileTabLeft(config);
-                        me.updateControlsCenter();
-                        setTimeout(function () { me.updateControlsCenter(); }, 0);
-                        setTimeout(function () { me.updateControlsCenter(); }, 300);
                         if (config.isEdit && me.isMergedTitleMode(config) && me.header.btnSave)
                             toolbar.btnCollabChanges = me.header.btnSave;
                     },
@@ -137,11 +134,6 @@ define([
             // 左侧“文件”入口需要跟随标签激活状态高亮
             Common.NotificationCenter.on('tab:active', function (tab) {
                 me.$fileTabItem && me.$fileTabItem.toggleClass('active', tab === 'file');
-                setTimeout(function () { me.updateControlsCenter(); }, 50);
-            });
-            $(window).on('resize', function () {
-                setTimeout(function () { me.updateControlsCenter(); }, 50);
-                setTimeout(function () { me.updateControlsCenter(); }, 300);
             });
             this._isDisabledPreview = false;
         },
@@ -240,25 +232,6 @@ define([
         },
 
 
-        // 让第二行内容（左侧快捷面板 + 标签页按钮组）整体在整行内水平居中：
-        // 面板在“剩余空间”中居中后，再左移静态面板宽度的一半；超宽时不做偏移
-        updateControlsCenter: function () {
-            var el = $('#toolbar')[0];
-            if (!el || !$(el).hasClass('merged-title'))
-                return;
-            el.style.removeProperty('--toolbar-static-width');
-            var $controls = $(el).find('> .toolbar > .box-controls').first();
-            var $static = $controls.find('> .panel.static').first();
-            var $active = $controls.find('> .box-panels > .panel.active').first();
-            if (!$controls.length || !$static.length || !$active.length)
-                return;
-            var rowWidth = $controls.outerWidth(),
-                staticWidth = $static.outerWidth() || 0,
-                panelWidth = $active.outerWidth();
-            // 面板中心在整行居中的位置：左侧偏移 = (行宽 - 静态面板宽 - 面板宽)/2 - 静态面板宽/2
-            var offset = (rowWidth - staticWidth - panelWidth) / 2 - staticWidth / 2;
-            $active.css('margin-left', Math.max(0, Math.round(offset)) + 'px');
-        },
 
         onLayoutChanged: function(area) {
             switch (area) {

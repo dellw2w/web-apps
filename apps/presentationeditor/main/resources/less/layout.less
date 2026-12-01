@@ -287,4 +287,6 @@ label {
 #toolbar.merged-title .box-controls .box-panels > .panel.active {
     margin-left: auto;
     margin-right: auto;
+    // 把“剩余空间居中”补偿为整行居中：左移左侧快捷面板宽度的一半
+    transform: translateX(calc(var(--toolbar-static-width, 0px) / -2));
 }

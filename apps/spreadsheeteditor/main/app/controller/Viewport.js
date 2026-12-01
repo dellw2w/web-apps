@@ -108,6 +108,8 @@ define([
                         var config = SSE.getController('Main').appOptions;
                         me.viewport.vlayout.getItem('toolbar').el.toggleClass('merged-title', me.isMergedTitleMode(config));
                         me.setupFileTabLeft(config);
+                        me.updateControlsCenter();
+                        setTimeout(function () { me.updateControlsCenter(); }, 0);
                         if (config.isEdit && me.isMergedTitleMode(config) && me.header.btnSave)
                             toolbar.btnCollabChanges = me.header.btnSave;
                     },
@@ -142,6 +144,10 @@ define([
             // 左侧“文件”入口需要跟随标签激活状态高亮
             Common.NotificationCenter.on('tab:active', function (tab) {
                 me.$fileTabItem && me.$fileTabItem.toggleClass('active', tab === 'file');
+                setTimeout(function () { me.updateControlsCenter(); }, 50);
+            });
+            $(window).on('resize', function () {
+                setTimeout(function () { me.updateControlsCenter(); }, 50);
             });
         },
 
@@ -247,6 +253,25 @@ define([
             this.boxFormula.css('border-left', 'none');
 
             Common.NotificationCenter.on('search:show', _.bind(this.onSearchShow, this));
+        },
+
+
+        // 让第二行内容（左侧快捷面板 + 标签页按钮组）整体在整行内水平居中：
+        // 面板在“剩余空间”中居中后，再左移静态面板宽度的一半；超宽时不做偏移
+        updateControlsCenter: function () {
+            var el = $('#toolbar')[0];
+            if (!el || !$(el).hasClass('merged-title'))
+                return;
+            el.style.removeProperty('--toolbar-static-width');
+            var $controls = $(el).find('> .toolbar > .box-controls').first();
+            var $static = $controls.find('> .panel.static').first();
+            var $active = $controls.find('> .box-panels > .panel.active').first();
+            if (!$controls.length || !$static.length || !$active.length)
+                return;
+            var rowWidth = $controls.outerWidth(),
+                staticWidth = $static.outerWidth() || 0,
+                panelWidth = $active.outerWidth();
+            el.style.setProperty('--toolbar-static-width', (panelWidth + staticWidth <= rowWidth ? staticWidth : 0) + 'px');
         },
 
         onLayoutChanged: function(area) {

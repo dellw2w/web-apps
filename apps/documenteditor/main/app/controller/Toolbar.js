@@ -3975,9 +3975,6 @@ define([
                         const doctabController = application.getController('DocProtection');
                         const doctabView = doctabController.getView('DocProtection');
                         const doctabButtons = doctabView.getButtons();
-                        if(doctabButtons.length > 0 && (config.isSignatureSupport || config.isPasswordSupport)) {
-                            $panel.append($('<div class="separator long"></div>'));
-                        }
                         $panel.append(doctabController.createToolbarPanel());
 
                         var $reviewPanel = me.toolbar.getTab('review');

@@ -86,8 +86,15 @@ define([
                         if (!config.isEditDiagram && !config.isEditMailMerge && !config.isEditOle)
                             toolbar.setExtra('right', me.header.getPanel('right', config));
 
-                        if (!config.twoLevelHeader || config.compactHeader)
+                        if (!me.isMergedTitleMode(config)) {
                             toolbar.setExtra('left', me.header.getPanel('left', config));
+                        } else {
+                            // 单行功能区：文档标题与快捷操作并入标签页左侧区域
+                            var $title = me.header.getPanel('title', config);
+                            var $logo = me.header.getPanel('left', config);
+                            $logo && $title.find('.extra').html($logo);
+                            toolbar.setExtra('left', $title);
+                        }
 
                         if ( me.appConfig && me.appConfig.isEdit && !config.compactHeader && toolbar.btnCollabChanges )
                             toolbar.btnCollabChanges = me.header.btnSave;
@@ -96,6 +103,13 @@ define([
                         Common.Utils.InternalSettings.set("sse-settings-quick-print-button", value);
                         if (me.header && me.header.btnPrintQuick)
                             me.header.btnPrintQuick[value ? 'show' : 'hide']();*/
+                    },
+                    'render:after' : function (toolbar) {
+                        var config = SSE.getController('Main').appOptions;
+                        me.viewport.vlayout.getItem('toolbar').el.toggleClass('merged-title', me.isMergedTitleMode(config));
+                        me.setupFileTabLeft(config);
+                        if (config.isEdit && me.isMergedTitleMode(config) && me.header.btnSave)
+                            toolbar.btnCollabChanges = me.header.btnSave;
                     },
                     'view:compact'  : function (toolbar, state) {
                         me.viewport.vlayout.getItem('toolbar').height = state ?
@@ -125,6 +139,10 @@ define([
             Common.NotificationCenter.on('tabstyle:changed', this.onTabStyleChange.bind(this));
             Common.NotificationCenter.on('tabbackground:changed', this.onTabBackgroundChange.bind(this));
             Common.NotificationCenter.on('uitheme:changed', this.onThemeChanged.bind(this));
+            // 左侧“文件”入口需要跟随标签激活状态高亮
+            Common.NotificationCenter.on('tab:active', function (tab) {
+                me.$fileTabItem && me.$fileTabItem.toggleClass('active', tab === 'file');
+            });
         },
 
         setApi: function(api) {
@@ -156,20 +174,13 @@ define([
             }
 
             if ( config.twoLevelHeader && !config.isEditDiagram && !config.isEditMailMerge && !config.isEditOle && !config.compactHeader) {
-                var $title = me.viewport.vlayout.getItem('title').el;
-                $title.html(me.header.getPanel('title', config)).show();
-                $title.find('.extra').html(me.header.getPanel('left', config));
-
                 var toolbar = me.viewport.vlayout.getItem('toolbar');
-                toolbar.el.addClass('top-title');
-                toolbar.height -= _intvars.get('toolbar-height-tabs') - _intvars.get('toolbar-height-tabs-top-title');
+                toolbar.el.addClass('merged-title');
 
-                var _tabs_new_height = _intvars.get('toolbar-height-tabs-top-title');
-                _intvars.set('toolbar-height-tabs', _tabs_new_height);
-                _intvars.set('toolbar-height-compact', _tabs_new_height);
-                _intvars.set('toolbar-height-normal', _tabs_new_height + _intvars.get('toolbar-height-controls'));
-
-                $filemenu.css('top', (Common.UI.LayoutManager.isElementVisible('toolbar') ? _tabs_new_height : 0) + _intvars.get('document-title-height'));
+                if ( config.isEdit ) {
+                    var toolbarView = me.getApplication().getController('Toolbar').getView('Toolbar');
+                    toolbarView.btnCollabChanges = me.header.btnSave;
+                }
             }
 
             me.onTabStyleChange();
@@ -371,6 +382,54 @@ define([
             this.viewport.vlayout.getItem('toolbar').el.toggleClass('style-off-tabs', background==='toolbar');
         },
 
+        // 是否为单行功能区（标题在左、标签居中、搜索等在最右）
+        isMergedTitleMode: function (config) {
+            config = config || this.appConfig || {};
+            return !!(config.twoLevelHeader && !config.compactHeader &&
+                !config.isEditDiagram && !config.isEditMailMerge && !config.isEditOle);
+        },
+
+        /**
+         * 把“文件”从标签组移到左侧区域（与保存等快捷操作相邻）。
+         * 原标签节点仍保留在标签组里（由样式隐藏），继续承担点击与激活状态逻辑，
+         * 左侧入口只是它的代理，避免破坏标签栏的滚动、重排与可见性计算。
+         */
+        setupFileTabLeft: function (config) {
+            this.$fileTabItem = null;
+            config = config || this.appConfig;
+            if (!this.isMergedTitleMode(config))
+                return;
+
+            var $boxTabs = $('#toolbar .box-tabs');
+            var $fileLi = $boxTabs.find('> .tabs > ul > li').filter(function () {
+                return $(this).find('> a[data-tab=file]').length > 0;
+            }).first();
+            var $left = $boxTabs.find('> .extra.left > section').first();
+            if (!$fileLi.length || !$left.length)
+                return;
+
+            $fileLi.addClass('moved-to-left');
+
+            var me = this,
+                $item = $('<div class="file-tab-item">' +
+                    '<svg class="file-tab-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+                        '<path d="M3 2.5H13"></path>' +
+                        '<path d="M3 7.5H13"></path>' +
+                        '<path d="M3 12.5H13"></path>' +
+                    '</svg>' +
+                    '<span class="file-tab-caption"></span>' +
+                '</div>');
+
+            $item.find('.file-tab-caption').text($fileLi.find('> a').text());
+            $item.toggleClass('active', $fileLi.hasClass('active'));
+            $item.on('click', function () {
+                me.toolbar && me.toolbar.onTabClick({currentTarget: $fileLi.get(0)});
+            });
+
+            $left.prepend($item);
+            this.$fileTabItem = $item;
+        },
+
         onThemeChanged: function () {
             if (Common.UI.Themes.available()) {
                 var _intvars = Common.Utils.InternalSettings,
@@ -382,8 +441,7 @@ define([
                     var $filemenu = $('.toolbar-fullview-panel');
                     _intvars.set('toolbar-height-controls', parseInt(computed_style.getPropertyValue("--toolbar-height-controls") || 84));
                     _intvars.set('toolbar-height-normal', _intvars.get('toolbar-height-tabs') + _intvars.get('toolbar-height-controls'));
-                    $filemenu.css('top', (Common.UI.LayoutManager.isElementVisible('toolbar') ? _intvars.get('toolbar-height-tabs') : 0) +
-                                         (config.twoLevelHeader && !config.compactHeader ? _intvars.get('document-title-height') : 0));
+                    $filemenu.css('top', Common.UI.LayoutManager.isElementVisible('toolbar') ? _intvars.get('toolbar-height-tabs') : 0);
 
                     this.viewport.vlayout.getItem('toolbar').height = this.toolbar && this.toolbar.isCompact() ?
                         _intvars.get('toolbar-height-compact') : _intvars.get('toolbar-height-normal');

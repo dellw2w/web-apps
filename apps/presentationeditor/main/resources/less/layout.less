@@ -85,3 +85,213 @@ label {
     width: 100%;
     height: 100%;
 }
+
+// 精简界面：隐藏右上角的当前用户头像，并把「查看用户」（协作用户列表）按钮排到最右侧
+#box-right-btn-group [data-layout-name="header-user"],
+#box-document-title [data-layout-name="header-user"] {
+    display: none !important;
+}
+
+#box-right-btn-group > .hedset[data-layout-name="header-users"] {
+    order: 1;
+}
+
+// 精简界面：隐藏右上角“打开文件所在位置”和“收藏”按钮及其插槽，避免留下空白间距
+#slot-btn-back,
+#btn-go-back,
+#slot-btn-favorite,
+#id-btn-favorite {
+    display: none !important;
+}
+
+// 上方功能区（标签栏）统一为 40px 高，与脚本中的布局高度保持一致
+#toolbar .box-tabs {
+    height: 40px;
+}
+
+// 内层 .toolbar 的高度同样按 40px 标签栏计算，避免内容向下溢出造成背景错位
+#toolbar > .toolbar {
+    &:not(.folded) {
+        height: calc(40px + @toolbar-height-controls);
+    }
+
+    &.folded {
+        height: 40px;
+
+        &.expanded {
+            height: calc(40px + @toolbar-height-controls);
+        }
+    }
+}
+
+#toolbar .toolbar-mask {
+    top: 40px;
+}
+
+// 协作用户下拉菜单紧贴加高后的标签栏底部
+#toolbar .cousers-menu {
+    top: calc(40px - 8px);
+}
+
+// 单行功能区：左侧为文档标题与保存等快捷操作，中间为标签页，右侧为搜索/编辑模式/协作用户。
+// 左右区域等宽（30%，上限 520px），中间区域取剩余空间，这样标签页整体位于屏幕水平中央。
+#toolbar.merged-title {
+    .box-tabs {
+        > .extra.left {
+            // 不参与收缩：否则窗口变窄时左侧被压扁，标题/图标会挤到中间标签区下面
+            flex: 0 0 30%;
+            max-width: 520px;
+            min-width: 0;
+            overflow: hidden;
+
+            // 内容超出左侧区域时在本区域内裁掉，避免压到中间的标签栏上
+            #box-document-title {
+                min-width: 0;
+                overflow: hidden;
+            }
+
+            // logo 与两侧按钮保持同一垂直中心
+            #header-logo {
+                display: inline-flex;
+                align-items: center;
+            }
+
+            // 空间不足时优先压缩标题，保证保存等快捷图标完整
+            #id-box-doc-name {
+                flex-grow: 0;
+                flex-shrink: 1;
+                min-width: 40px;
+                max-width: 240px;
+            }
+
+            #title-doc-name {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .hedset {
+                flex-shrink: 0;
+            }
+
+            // 左侧“文件”入口（原标签组中的文件标签由样式隐藏）
+            .file-tab-item {
+                display: flex;
+                align-items: center;
+                align-self: center;
+                flex-shrink: 0;
+                height: 28px;
+                padding: 0 10px 0 8px;
+                margin: 0 4px;
+                border-radius: 6px;
+                cursor: pointer;
+                white-space: nowrap;
+                color: @text-toolbar-header-ie;
+                color: @text-toolbar-header;
+
+                .rtl & {
+                    padding: 0 8px 0 10px;
+                }
+
+                &:hover {
+                    background-color: @highlight-header-button-hover-ie;
+                    background-color: @highlight-header-button-hover;
+                }
+
+                &.active {
+                    background-color: @highlight-header-button-pressed-ie;
+                    background-color: @highlight-header-button-pressed;
+                }
+
+                .file-tab-icon {
+                    flex-shrink: 0;
+                    width: 16px;
+                    height: 16px;
+                    margin-right: 6px;
+                    fill: none;
+                    stroke: currentColor;
+                    stroke-width: 1px;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+
+                    .rtl & {
+                        margin-right: 0;
+                        margin-left: 6px;
+                    }
+                }
+
+                .file-tab-caption {
+                    .font-size-medium();
+                }
+            }
+        }
+
+        // 标签页在中间区域居中，并与左右两侧图标垂直居中对齐
+        > .tabs {
+            flex: 1 1 auto;
+            justify-content: center;
+
+            > ul {
+                padding: 0;
+            }
+
+            li {
+                align-items: center;
+
+                > a {
+                    margin-bottom: 0;
+                }
+
+                // 已移到左侧的“文件”标签不再参与标签栏布局
+                &.moved-to-left {
+                    display: none !important;
+                }
+            }
+        }
+
+        > .extra.right {
+            flex: 0 0 30%;
+            max-width: 520px;
+            min-width: 0;
+            overflow: hidden;
+
+            > section {
+                justify-content: flex-end;
+            }
+
+            #box-doc-name {
+                display: none !important;
+            }
+        }
+    }
+}
+
+// 标签背景与工具栏一致（style-off-tabs）时，左侧“文件”入口改用普通文本色
+#toolbar.merged-title.style-off-tabs .file-tab-item {
+    color: @text-normal-ie;
+    color: @text-normal;
+
+    &:hover {
+        background-color: @highlight-button-hover-ie;
+        background-color: @highlight-button-hover;
+    }
+
+    &.active {
+        background-color: @highlight-button-pressed-ie;
+        background-color: @highlight-button-pressed;
+    }
+}
+
+// 功能区（第二行按钮）水平居中，左侧快捷面板与标签页按钮组一起整体居中
+#toolbar.merged-title .box-controls {
+    justify-content: safe center;
+
+    .box-panels {
+        flex: 0 1 auto;
+        display: flex;
+        justify-content: safe center;
+
+        > .panel {
+            flex-shrink: 0;
+        }
+    }
+}

@@ -118,28 +118,48 @@
         }
 
         .loadmask > .brendpanel {
-            /* width: 100%; */
-            min-height: 28px;
+            min-height: 40px;
+            height: 40px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
             background: #40865c;
             background: var(--sk-background-toolbar-header-cell);
             padding: var(--sk-layout-padding-header);
         }
 
-        .loadmask > .brendpanel .underline {
+        .loadmask > .brendpanel.underline {
             background: #f1f1f1;
-            /* background: var(--background-toolbar, #f1f1f1); */
             background: var(--sk-background-toolbar-header-cell);
         }
 
         .loadmask > .brendpanel > div {
             display: flex;
             align-items: center;
-            height: 28px;
+            height: 40px;
         }
 
-        .loadmask > .brendpanel .spacer {
-            /* margin-left: auto; */
-            flex-grow: 1;
+        /* 单行功能区：左侧标题与快捷按钮、中间标签、右侧按钮，与编辑器实际布局一致 */
+        .loadmask > .brendpanel > .bp-left {
+            flex: 0 1 30%;
+            max-width: 520px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .loadmask > .brendpanel > .bp-tabs {
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .loadmask > .brendpanel > .bp-right {
+            flex: 0 1 30%;
+            max-width: 520px;
+            min-width: 0;
+            justify-content: flex-end;
+            overflow: hidden;
         }
 
         .loadmask > .brendpanel .rect {
@@ -152,7 +172,21 @@
             background: var(--sk-background-toolbar-tab);
         }
 
-        .loadmask > .brendpanel .underline .rect {
+        .loadmask > .brendpanel .rect.title {
+            width: 120px;
+        }
+
+        .loadmask > .brendpanel .btn-rect {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            margin: 0 6px;
+            background: var(--sk-background-toolbar-tab);
+        }
+
+        .loadmask > .brendpanel.underline .rect,
+        .loadmask > .brendpanel.underline .btn-rect {
             background: #d8dadc;
             background: var(--sk-background-toolbar-tab);
             opacity: 0.4;
@@ -421,19 +455,19 @@
     <script src="../../common/main/lib/util/docserviceworker.js"></script>
     <div id="loading-mask" class="loadmask">
         <div class="brendpanel" style="display: none;">
-            <div>
-                <div class="spacer"></div>
+            <div class="bp-left">
+                <span class="btn-rect"></span>
+                <span class="btn-rect"></span>
+                <span class="btn-rect"></span>
+                <span class="rect title"></span>
             </div>
-            <div>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <span class="rect"></span>
-                <div class="spacer"></div>
+            <div class="bp-tabs">
+                <span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span><span class="rect"></span>
+            </div>
+            <div class="bp-right">
+                <span class="btn-rect"></span>
+                <span class="btn-rect"></span>
+                <span class="btn-rect"></span>
             </div>
         </div>
         <div class="sktoolbar" style="display: none;">
@@ -481,27 +515,21 @@
         }
 
         if (compact || view || notoolbar) {
-            let child = document.querySelector('.brendpanel > :nth-child(2)');
-            child && child.parentNode && child.parentNode.removeChild(child);
+            // 单行功能区：只读/精简模式只保留中间标签区域，隐藏左右两侧的标题与按钮占位
+            ['.bp-left', '.bp-right'].forEach(function (sel) {
+                let el = document.querySelector('.brendpanel ' + sel);
+                el && el.parentNode && el.parentNode.removeChild(el);
+            });
         }
 
         if ( !tabBackground || /-ls$/.test(tabBackground)) {// try get tab background from localstorage
             tabBackground = checkLocalStorage && localStorage.getItem("settings-tab-background") !== null ? localStorage.getItem("settings-tab-background") : tabBackground ? tabBackground.match(/(.*?)-ls/)[1] : 'header';
         }
 
-        if (compact || view) {
-            if (notoolbar) {
-                let child = document.querySelector('.brendpanel > :nth-child(1)');
-                child && child.parentNode && child.parentNode.removeChild(child);
-                visible = false;
-            } else {
-                document.querySelector('.brendpanel > :nth-child(1)').style.height = '32px';
-                (tabBackground==='toolbar') && document.querySelector('.brendpanel > :nth-child(1)').classList.add('underline');
-            }
-        } else if (notoolbar) {
-            document.querySelector('.brendpanel > :nth-child(1)').style.height = '28px';
-        } else {
-            (tabBackground==='toolbar') && document.querySelector('.brendpanel > :nth-child(2)').classList.add('underline');
+        if (notoolbar) {
+            visible = false;
+        } else if (tabBackground === 'toolbar') {
+            document.querySelector('.brendpanel').classList.add('underline');
         }
 
         if (compact) {
@@ -519,7 +547,7 @@
                 document.querySelector('.fat').style.left = '944px';
         }
 
-        visible && (document.querySelector('.brendpanel').style.display = 'block');
+        visible && (document.querySelector('.brendpanel').style.display = 'flex');
         !(view || notoolbar) && (document.querySelector('.sktoolbar').style.display = 'block');
         document.querySelector('.skformula').style.display = 'block';
         document.querySelector('.placeholder').style.display = 'block';

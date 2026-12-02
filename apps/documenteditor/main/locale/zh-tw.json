@@ -4498,7 +4498,7 @@
   "DE.Views.SignatureSettings.txtSignedForm": "This document has been signed and cannot be edited.",
   "DE.Views.Statusbar.tipMultiplePages": "Multiple pages",
   "DE.Views.TableSettings.textAutofit": "Automaticaly resize to fit content",
-  "DE.Views.TableSettings.textSplitRow": "Allow row to break across pages",
+  "DE.Views.TableSettings.textSplitRow": "允許跨頁斷行",
   "DE.Views.Toolbar.textHorizontalLine": "Horizontal line",
   "DE.Views.Toolbar.textTabChart": "Chart design",
   "DE.Views.Toolbar.textTabHeaderFooter": "Header & Footer",

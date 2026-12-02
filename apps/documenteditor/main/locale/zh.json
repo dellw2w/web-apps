@@ -4562,5 +4562,5 @@
   "DE.Views.ImageSettings.textConvertToShape": "Convert to shape",
   "DE.Views.ImageSettings.textRotate": "Rotate",
   "DE.Views.ShapeSettings.textRotate": "Rotate",
-  "DE.Views.TableSettings.textSplitRow": "Allow row to break across pages"
+  "DE.Views.TableSettings.textSplitRow": "允许跨页断行"
 }

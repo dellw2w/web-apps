@@ -1809,6 +1809,17 @@ define([
                     });
                     this.toolbarControls.push(this.btnChineseLayout);
 
+                    this.btnTwoLinesInOne = new Common.UI.Button({
+                        id: 'id-toolbar-btn-two-lines',
+                        cls: 'btn-toolbar',
+                        iconImg: 'resources/img/two-lines-in-one.svg',
+                        hint: this.tipTwoLinesInOne,
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'top'
+                    });
+                    this.toolbarControls.push(this.btnTwoLinesInOne);
+
                     this.listStylesAdditionalMenuItem = new Common.UI.MenuItem({
                         cls: 'save-style-container',
                         iconCls: 'menu__icon btn-zoomup',
@@ -2217,6 +2228,7 @@ define([
                 _injectComponent('#slot-field-fontname', this.cmbFontName);
                 _injectComponent('#slot-btn-tnr', this.btnTimesNewRoman);
                 _injectComponent('#slot-btn-chinese-layout', this.btnChineseLayout);
+                _injectComponent('#slot-btn-two-lines', this.btnTwoLinesInOne);
                 _injectComponent('#slot-field-fontsize', this.cmbFontSize);
                 _injectComponent('#slot-btn-print', this.btnPrint);
                 _injectComponent('#slot-btn-save', this.btnSave);

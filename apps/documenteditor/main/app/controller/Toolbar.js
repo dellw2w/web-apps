@@ -378,6 +378,7 @@ define([
             toolbar.cmbFontName.on('combo:focusin',                     _.bind(this.onComboOpen, this, false));
             toolbar.btnTimesNewRoman.on('click',                        _.bind(this.onTimesNewRomanClick, this));
             toolbar.btnChineseLayout.on('click',                        _.bind(this.onChineseLayoutClick, this));
+            toolbar.btnTwoLinesInOne.on('click',                        _.bind(this.onTwoLinesInOneClick, this));
             toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
@@ -1484,6 +1485,47 @@ define([
             });
             win.show();
             win.setSettings(this.api.asc_GetSectionProps());
+
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onTwoLinesInOneClick: function() {
+            if (!this.api)
+                return;
+
+            var sSelected = '';
+            try {
+                sSelected = this.api.asc_GetSelectedText(false) || '';
+            } catch (e) {
+                sSelected = '';
+            }
+
+            var oLayout = null;
+            try {
+                oLayout = this.api.asc_getEastAsianLayout ? this.api.asc_getEastAsianLayout() : null;
+            } catch (e) {
+                oLayout = null;
+            }
+
+            // 对话框获得焦点后文档选区可能被折叠，先保存选区状态，应用前再恢复
+            var oSelectionState = null;
+            try {
+                oSelectionState = this.api.getSelectionState ? this.api.getSelectionState() : null;
+            } catch (e) {
+                oSelectionState = null;
+            }
+
+            var win = new DE.Views.TwoLinesInOneDialog({
+                api: this.api,
+                selectionState: oSelectionState
+            });
+            win.show();
+            win.setSettings({
+                Text            : sSelected,
+                Combine         : oLayout ? oLayout.Combine : true,
+                CombineBrackets : (oLayout && undefined !== oLayout.CombineBrackets && null !== oLayout.CombineBrackets)
+                    ? oLayout.CombineBrackets : 3
+            });
 
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },

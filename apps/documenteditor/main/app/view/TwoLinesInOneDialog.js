@@ -1,0 +1,201 @@
+/*
+ * (c) Copyright Ascensio System Limited 2010-2026
+ * 双行合一（w:eastAsianLayout combine）设置对话框
+ */
+
+define([], function () { 'use strict';
+
+    DE.Views.TwoLinesInOneDialog = Common.UI.Window.extend(_.extend({
+        options: {
+            width: 420,
+            header: true,
+            cls: 'modal-dlg',
+            id: 'window-two-lines-in-one',
+            buttons: ['ok', 'cancel']
+        },
+
+        BRACKET_ANGLE   : 0,
+        BRACKET_CURLY   : 1,
+        BRACKET_NONE    : 2,
+        BRACKET_ROUND   : 3,
+        BRACKET_SQUARE  : 4,
+
+        initialize: function(options) {
+            _.extend(this.options, {
+                title: this.textTitle
+            }, options || {});
+
+            this.template = [
+                '<div class="box" style="padding: 4px 0;">',
+                    '<div id="tlo-cb-enable" style="margin-bottom: 10px;"></div>',
+                    '<label class="input-label">' + this.textText + '</label>',
+                    '<div id="tlo-txt-text" style="margin-top: 4px;"></div>',
+                    '<label class="input-label" style="display: block; margin-top: 12px;">' + this.textBrackets + '</label>',
+                    '<div id="tlo-cmb-brackets" style="margin-top: 4px;"></div>',
+                    '<label class="input-label" style="display: block; margin-top: 12px;">' + this.textPreview + '</label>',
+                    '<div id="tlo-preview" style="margin-top: 4px; min-height: 64px; border: 1px solid #d6d6d6;',
+                        ' display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box;"></div>',
+                '</div>'
+            ].join('');
+
+            this.options.tpl = _.template(this.template)(this.options);
+
+            this.api = this.options.api;
+            this.settings = null;
+
+            Common.UI.Window.prototype.initialize.call(this, this.options);
+        },
+
+        render: function() {
+            Common.UI.Window.prototype.render.call(this);
+
+            this.cbEnable = new Common.UI.CheckBox({
+                el        : $('#tlo-cb-enable'),
+                labelText : this.textEnable
+            });
+            this.cbEnable.on('change', _.bind(this.updatePreview, this));
+
+            this.txtText = new Common.UI.InputField({
+                el         : $('#tlo-txt-text'),
+                allowBlank : true,
+                value      : ''
+            });
+            this.txtText.$el.find('input').on('keyup input', _.bind(this.updatePreview, this));
+
+            this.cmbBrackets = new Common.UI.ComboBox({
+                el               : $('#tlo-cmb-brackets'),
+                style            : 'width: 360px;',
+                menuStyle        : 'min-width: 200px;',
+                editable         : false,
+                takeFocusOnClose : true,
+                cls              : 'input-group-nr',
+                data             : [
+                    { value : this.BRACKET_NONE,   displayValue : this.textBracketNone },
+                    { value : this.BRACKET_ROUND,  displayValue : this.textBracketRound },
+                    { value : this.BRACKET_SQUARE, displayValue : this.textBracketSquare },
+                    { value : this.BRACKET_ANGLE,  displayValue : this.textBracketAngle },
+                    { value : this.BRACKET_CURLY,  displayValue : this.textBracketCurly }
+                ]
+            });
+            this.cmbBrackets.on('selected', _.bind(this.updatePreview, this));
+
+            this.window = this.getChild();
+            this.window.find('.dlg-btn').on('click', _.bind(this.onBtnClick, this));
+        },
+
+        getFocusedComponents: function() {
+            return [this.cbEnable, this.txtText, this.cmbBrackets].concat(this.getFooterButtons());
+        },
+
+        getDefaultFocusableComponent: function() {
+            return this.txtText;
+        },
+
+        onBtnClick: function(event) {
+            this._handleInput(event.currentTarget.attributes['result'].value);
+        },
+
+        onPrimary: function() {
+            this._handleInput('ok');
+            return false;
+        },
+
+        _handleInput: function(state) {
+            if (state === 'ok')
+                this.applySettings();
+
+            this.close();
+        },
+
+        setSettings: function(settings) {
+            settings = settings || {};
+            this.settings = settings;
+
+            var bCombine = (undefined !== settings.Combine) ? true === settings.Combine : true;
+            this.cbEnable.setValue(bCombine);
+            this.txtText.setValue(undefined !== settings.Text ? settings.Text : '');
+
+            var nBrackets = (undefined !== settings.CombineBrackets && null !== settings.CombineBrackets)
+                ? settings.CombineBrackets : this.BRACKET_ROUND;
+            this.cmbBrackets.setValue(nBrackets);
+
+            this.updatePreview();
+        },
+
+        getBracketChars: function(nStyle) {
+            switch (nStyle) {
+                case this.BRACKET_ANGLE:  return { left : '\u3008', right : '\u3009' };
+                case this.BRACKET_CURLY:  return { left : '\uFF5B', right : '\uFF5D' };
+                case this.BRACKET_ROUND:  return { left : '\uFF08', right : '\uFF09' };
+                case this.BRACKET_SQUARE: return { left : '\uFF3B', right : '\uFF3D' };
+                default:                  return { left : '',      right : ''      };
+            }
+        },
+
+        updatePreview: function() {
+            var $preview = $('#tlo-preview');
+            if (!$preview.length)
+                return;
+
+            var sText = this.txtText ? (this.txtText.getValue() || '') : '';
+            if (!this.cbEnable.isChecked() || !sText.length) {
+                $preview.html('<span style="color: #999;">' + _.escape(this.textEmptyPreview) + '</span>');
+                return;
+            }
+
+            var nStyle = this.cmbBrackets.getValue();
+            var oChars = this.getBracketChars(nStyle);
+            var arrChars = Array.from(sText);
+            var nUpper = Math.ceil(arrChars.length / 2);
+            var sUpper = _.escape(arrChars.slice(0, nUpper).join(''));
+            var sLower = _.escape(arrChars.slice(nUpper).join(''));
+
+            var sBracketStyle = 'font-size: 26px; line-height: 26px; color: #333;';
+            var sRowStyle     = 'font-size: 13px; line-height: 16px; text-align: left; white-space: nowrap;';
+
+            $preview.html(
+                '<span style="' + sBracketStyle + '">' + _.escape(oChars.left) + '</span>'
+                + '<span style="display: inline-block; min-width: 40px; margin: 0 2px;">'
+                    + '<div style="' + sRowStyle + '">' + sUpper + '</div>'
+                    + '<div style="' + sRowStyle + '">' + sLower + '</div>'
+                + '</span>'
+                + '<span style="' + sBracketStyle + '">' + _.escape(oChars.right) + '</span>'
+            );
+        },
+
+        applySettings: function() {
+            if (!this.api || !this.api.asc_putEastAsianLayout)
+                return;
+
+            // 恢复打开对话框时保存的选区，避免对话框抢焦点后选区被折叠导致重复插入
+            var oSelectionState = this.options.selectionState;
+            if (oSelectionState && this.api.asc_setSelectionState) {
+                try {
+                    this.api.asc_setSelectionState(oSelectionState);
+                } catch (e) {}
+            }
+
+            var bEnable = this.cbEnable.isChecked();
+            var sText   = this.txtText ? (this.txtText.getValue() || '') : '';
+            var nStyle  = this.cmbBrackets.getValue();
+
+            this.api.asc_putEastAsianLayout({
+                Combine         : bEnable,
+                CombineBrackets : nStyle,
+                Text            : bEnable ? sText : undefined
+            });
+        },
+
+        textTitle: 'Two lines in one',
+        textEnable: 'Enable two lines in one',
+        textText: 'Text',
+        textBrackets: 'Brackets',
+        textPreview: 'Preview',
+        textEmptyPreview: 'No preview',
+        textBracketNone: 'None',
+        textBracketRound: 'Parentheses',
+        textBracketSquare: 'Square brackets',
+        textBracketAngle: 'Angle brackets',
+        textBracketCurly: 'Braces'
+    }, DE.Views.TwoLinesInOneDialog || {}))
+});

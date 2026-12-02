@@ -89,6 +89,7 @@
                     <div class="elset">
                         <span class="btn-slot" id="slot-btn-select-all"></span>
                         <span class="btn-slot" id="slot-btn-chinese-layout"></span>
+                        <span class="btn-slot" id="slot-btn-two-lines"></span>
                     </div>
                 </div>
             </section>

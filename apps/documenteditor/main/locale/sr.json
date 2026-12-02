@@ -2438,6 +2438,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Dno",
   "DE.Views.DocumentHolder.AlignCenter": "Centar",
   "DE.Views.DocumentHolder.AlignJust": "Obostrano poravnaj",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Levo",
   "DE.Views.DocumentHolder.AlignMiddle": "Sredina",
   "DE.Views.DocumentHolder.AlignRight": "Desno",

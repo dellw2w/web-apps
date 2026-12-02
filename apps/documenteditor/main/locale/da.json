@@ -3978,6 +3978,7 @@
   "DE.Views.DocProtection.txtUnlockTitle": "Unprotect document",
   "DE.Views.DocumentHolder.AlignCenter": "Center",
   "DE.Views.DocumentHolder.AlignJust": "Justify",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Left",
   "DE.Views.DocumentHolder.AlignMiddle": "Middle",
   "DE.Views.DocumentHolder.AlignRight": "Right",

@@ -2438,6 +2438,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Unten",
   "DE.Views.DocumentHolder.AlignCenter": "Zentriert",
   "DE.Views.DocumentHolder.AlignJust": "Ausrichten",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Links",
   "DE.Views.DocumentHolder.AlignMiddle": "Mitte",
   "DE.Views.DocumentHolder.AlignRight": "Rechts",

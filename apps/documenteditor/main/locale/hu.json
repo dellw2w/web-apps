@@ -2424,6 +2424,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Alsó",
   "DE.Views.DocumentHolder.AlignCenter": "Középre",
   "DE.Views.DocumentHolder.AlignJust": "Sorkizárt",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Bal",
   "DE.Views.DocumentHolder.AlignMiddle": "Középre",
   "DE.Views.DocumentHolder.AlignRight": "Jobb",

@@ -1354,6 +1354,15 @@ define([], function () {
                             checkable   : true,
                             checked     : false,
                             halign      : 3 
+                        }),
+                        me.menuTableCellDistribute = new Common.UI.MenuItem({
+                            iconImg     : 'resources/img/align-distribute.svg',
+                            caption     : me.AlignDistribute,
+                            toggleGroup : 'popuptablecellhalign',
+                            checkmark   : false,
+                            checkable   : true,
+                            checked     : false,
+                            halign      : 4
                         })
                     ]
                 })
@@ -1814,6 +1823,7 @@ define([], function () {
                     me.menuTableCellHCenter.setChecked(halign == 2);
                     me.menuTableCellRight.setChecked(halign == 0);
                     me.menuTableCellJust.setChecked(halign == 3);        
+                    me.menuTableCellDistribute.setChecked(halign == 4);
 
                     var dir = value.tableProps.value.get_CellsTextDirection();
                     var cls = '';
@@ -2155,6 +2165,15 @@ define([], function () {
                             checked     : false,
                             toggleGroup : 'popupparagraphhalign',
                             halign      : 3 
+                        }),
+                        me.menuParagraphDistribute = new Common.UI.MenuItem({
+                            iconImg     : 'resources/img/align-distribute.svg',
+                            caption     : me.AlignDistribute,
+                            checkmark   : false,
+                            checkable   : true,
+                            checked     : false,
+                            toggleGroup : 'popupparagraphhalign',
+                            halign      : 4
                         })
                     ]
                 })
@@ -2484,6 +2503,7 @@ define([], function () {
                         me.menuParagraphHCenter.setChecked(halign == 2);
                         me.menuParagraphRight.setChecked(halign == 0);
                         me.menuParagraphJust.setChecked(halign == 3);
+                        me.menuParagraphDistribute.setChecked(halign == 4);
                         
 
                         var dir = value.imgProps.value.get_Vert();

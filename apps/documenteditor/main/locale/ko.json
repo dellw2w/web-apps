@@ -2424,6 +2424,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "아래쪽",
   "DE.Views.DocumentHolder.AlignCenter": "가운데",
   "DE.Views.DocumentHolder.AlignJust": "양쪽 맞춤",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "왼쪽",
   "DE.Views.DocumentHolder.AlignMiddle": "가운데",
   "DE.Views.DocumentHolder.AlignRight": "오른쪽",

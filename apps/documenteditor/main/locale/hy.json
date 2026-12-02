@@ -2413,6 +2413,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Ներքև",
   "DE.Views.DocumentHolder.AlignCenter": "Կենտրոն",
   "DE.Views.DocumentHolder.AlignJust": "Հավասարեցնել",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Ձախ",
   "DE.Views.DocumentHolder.AlignMiddle": "Մեջտեղ",
   "DE.Views.DocumentHolder.AlignRight": "Աջ",

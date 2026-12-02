@@ -2424,6 +2424,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "下",
   "DE.Views.DocumentHolder.AlignCenter": "中央揃え",
   "DE.Views.DocumentHolder.AlignJust": "両端揃え",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "左",
   "DE.Views.DocumentHolder.AlignMiddle": "中央",
   "DE.Views.DocumentHolder.AlignRight": "右",

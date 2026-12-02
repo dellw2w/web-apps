@@ -2424,6 +2424,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Dno",
   "DE.Views.DocumentHolder.AlignCenter": "Centar",
   "DE.Views.DocumentHolder.AlignJust": "Poravnaj",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Lijevo",
   "DE.Views.DocumentHolder.AlignMiddle": "Sredina",
   "DE.Views.DocumentHolder.AlignRight": "Desno",

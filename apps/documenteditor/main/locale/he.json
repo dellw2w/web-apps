@@ -2424,6 +2424,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "תחתית",
   "DE.Views.DocumentHolder.AlignCenter": "מרכז",
   "DE.Views.DocumentHolder.AlignJust": "יישור",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "שמאל",
   "DE.Views.DocumentHolder.AlignMiddle": "אמצע",
   "DE.Views.DocumentHolder.AlignRight": "ימין",

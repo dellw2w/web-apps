@@ -2320,6 +2320,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Дно",
   "DE.Views.DocumentHolder.AlignCenter": "Центар",
   "DE.Views.DocumentHolder.AlignJust": "Обострано поравнај",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Лево",
   "DE.Views.DocumentHolder.AlignRight": "Десно",
   "DE.Views.DocumentHolder.AlignTop": "Врх",

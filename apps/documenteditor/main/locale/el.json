@@ -2424,6 +2424,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Κάτω μέρος",
   "DE.Views.DocumentHolder.AlignCenter": "Κέντρο",
   "DE.Views.DocumentHolder.AlignJust": "Πλήρης στοίχιση",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Αριστερά",
   "DE.Views.DocumentHolder.AlignMiddle": "Μέση",
   "DE.Views.DocumentHolder.AlignRight": "Δεξιά",

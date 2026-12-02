@@ -4401,6 +4401,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Bottom",
   "DE.Views.DocumentHolder.AlignCenter": "Center",
   "DE.Views.DocumentHolder.AlignJust": "Justify",
+  "DE.Views.DocumentHolder.AlignDistribute": "分散對齊",
   "DE.Views.DocumentHolder.AlignLeft": "Left",
   "DE.Views.DocumentHolder.AlignMiddle": "Middle",
   "DE.Views.DocumentHolder.AlignRight": "Right",

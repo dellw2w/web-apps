@@ -2246,6 +2246,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "أسفل",
   "DE.Views.DocumentHolder.AlignCenter": "المنتصف",
   "DE.Views.DocumentHolder.AlignJust": "ضبط",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "يسار",
   "DE.Views.DocumentHolder.AlignMiddle": "متوسط",
   "DE.Views.DocumentHolder.aboveText": "فوق",

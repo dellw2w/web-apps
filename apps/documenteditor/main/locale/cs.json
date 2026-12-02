@@ -2329,6 +2329,7 @@
   "DE.Views.DocumentHolder.AlignBottom": "Dole",
   "DE.Views.DocumentHolder.AlignCenter": "Na střed",
   "DE.Views.DocumentHolder.AlignJust": "Do bloku",
+  "DE.Views.DocumentHolder.AlignDistribute": "Distributed",
   "DE.Views.DocumentHolder.AlignLeft": "Vlevo",
   "DE.Views.DocumentHolder.AlignMiddle": "Střed",
   "DE.Views.DocumentHolder.AlignRight": "Vpravo",

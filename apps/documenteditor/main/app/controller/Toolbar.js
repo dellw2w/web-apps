@@ -377,6 +377,7 @@ define([
             toolbar.cmbFontName.on('combo:focusin',                     _.bind(this.onComboOpen, this, false));
             toolbar.btnTimesNewRoman.on('click',                        _.bind(this.onTimesNewRomanClick, this));
             toolbar.btnChineseLayout.on('click',                        _.bind(this.onChineseLayoutClick, this));
+            toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -1477,6 +1478,18 @@ define([
             });
             win.show();
             win.setSettings(this.api.asc_GetSectionProps());
+
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onOfficialElementsClick: function() {
+            if (!this.api)
+                return;
+
+            var win = new DE.Views.OfficialElementsDialog({
+                api: this.api
+            });
+            win.show();
 
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },

@@ -875,6 +875,18 @@ define([
                     this.mnuNumbersPicker = clone(this.mnuMarkersPicker);
                     this.mnuMultilevelPicker = clone(this.mnuMarkersPicker);
 
+                    this.btnOfficialElements = new Common.UI.Button({
+                        id: 'tlbtn-official-elements',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconCls: 'toolbar__icon btn-chinese-layout',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        caption: '公文要素',
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.paragraphControls.push(this.btnOfficialElements);
+
                     this.btnInsertTable = new Common.UI.Button({
                         id: 'tlbtn-inserttable',
                         cls: 'btn-toolbar x-huge icon-top',
@@ -2223,6 +2235,7 @@ define([
                 _injectComponent('#slot-btn-numbering', this.btnNumbers);
                 _injectComponent('#slot-btn-multilevels', this.btnMultilevels);
                 _injectComponent('#slot-btn-instable', this.btnInsertTable);
+                _injectComponent('#slot-btn-official-elements', this.btnOfficialElements);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);
                 _injectComponent('#slot-btn-instextart', this.btnInsertTextArt);

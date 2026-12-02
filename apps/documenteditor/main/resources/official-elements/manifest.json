@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "name": "发文机关",
+      "items": [
+        {
+          "id": "2b018d79b7f4",
+          "name": "发文机关标志（单机关）",
+          "bin": "build/2b018d79b7f4/content.bin",
+          "thumb": "build/2b018d79b7f4/thumb.png"
+        },
+        {
+          "id": "4d166ea459bb",
+          "name": "发文机关标志（多机关）",
+          "bin": "build/4d166ea459bb/content.bin",
+          "thumb": "build/4d166ea459bb/thumb.png"
+        }
+      ]
+    },
+    {
+      "name": "测试",
+      "items": [
+        {
+          "id": "e367b5fc64ff",
+          "name": "模板",
+          "bin": "build/e367b5fc64ff/content.bin",
+          "thumb": "build/e367b5fc64ff/thumb.png"
+        },
+        {
+          "id": "f9248534c56d",
+          "name": "红头模板1",
+          "bin": "build/f9248534c56d/content.bin",
+          "thumb": "build/f9248534c56d/thumb.png"
+        },
+        {
+          "id": "a7ae7b57e856",
+          "name": "红头模板2",
+          "bin": "build/a7ae7b57e856/content.bin",
+          "thumb": "build/a7ae7b57e856/thumb.png"
+        }
+      ]
+    }
+  ]
+}

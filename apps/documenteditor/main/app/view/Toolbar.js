@@ -614,6 +614,22 @@ define([
                         label: this.tipAlignJust
                     };
 
+                    this.btnAlignDistribute = new Common.UI.Button({
+                        id: 'id-toolbar-btn-align-distribute',
+                        cls: 'btn-toolbar',
+                        iconCls: 'svgicon svg-icon-align-distribute',
+                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
+                        enableToggle: true,
+                        toggleGroup: 'alignGroup',
+                        dataHint: '1',
+                        dataHintDirection: 'bottom'
+                    });
+                    this.paragraphControls.push(this.btnAlignDistribute);
+                    this.shortcutHints.DistributePara = {
+                        btn: this.btnAlignDistribute,
+                        label: this.tipAlignDistribute
+                    };
+
                     this.btnDecLeftOffset = new Common.UI.Button({
                         id: 'id-toolbar-btn-decoffset',
                         cls: 'btn-toolbar',
@@ -2226,6 +2242,7 @@ define([
                 _injectComponent('#slot-btn-align-center', this.btnAlignCenter);
                 _injectComponent('#slot-btn-align-right', this.btnAlignRight);
                 _injectComponent('#slot-btn-align-just', this.btnAlignJust);
+                _injectComponent('#slot-btn-align-distribute', this.btnAlignDistribute);
                 _injectComponent('#slot-btn-incoffset', this.btnIncLeftOffset);
                 _injectComponent('#slot-btn-decoffset', this.btnDecLeftOffset);
                 _injectComponent('#slot-btn-linespace', this.btnLineSpace);

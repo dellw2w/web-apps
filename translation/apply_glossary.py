@@ -6,7 +6,7 @@
 可安全自动处理的规则（按优先级）：
   shortcut     快捷键 camelCase 标签，优先用 shortcut-labels.zh-CN.json 中的人工译名，
                未收录时退回 glossary.shortcutTokens 逐词拼接
-  untranslated zh 与 en 相同，且 en 恰好是 glossary.terms 中的术语
+  untranslated zh 与 en 相同，且能命中 untranslated.zh-CN.json 整句译名或 glossary.terms 术语
   glossary     命中术语表 aliases（>=4 字按包含匹配，<=3 字仅整句相等）
 
 中英混排（mixed）不做自动改写，需人工判断。
@@ -34,7 +34,7 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 
-def build_rule(editor, exact, aliases, tokens_map, skip_patterns, labels):
+def build_rule(editor, exact, aliases, tokens_map, skip_patterns, labels, phrases):
     """对单个编辑器生成改写条目。"""
     base = os.path.join(ROOT, 'apps', editor, 'main', 'locale')
     en_path = os.path.join(base, 'en.json')
@@ -62,9 +62,9 @@ def build_rule(editor, exact, aliases, tokens_map, skip_patterns, labels):
             if sug:
                 new, rule = sug, 'shortcut'
 
-        # 2) 未翻译术语
+        # 2) 未翻译术语/整句
         if rule == '' and old.strip() == str(en.get(key, '')).strip():
-            term = exact.get(old.strip().lower())
+            term = phrases.get(old.strip()) or exact.get(old.strip().lower())
             if term:
                 new, rule = term, 'untranslated'
 
@@ -124,10 +124,12 @@ def main():
     exact, aliases, keep, tokens_map, skip_patterns = audit.build_glossary()
     with open(os.path.join(HERE, 'shortcut-labels.zh-CN.json'), 'r', encoding='utf-8') as f:
         labels = json.load(f)
+    with open(os.path.join(HERE, 'untranslated.zh-CN.json'), 'r', encoding='utf-8') as f:
+        phrases = json.load(f)
 
     total = 0
     for editor in editors:
-        zh, edits = build_rule(editor, exact, aliases, tokens_map, skip_patterns, labels)
+        zh, edits = build_rule(editor, exact, aliases, tokens_map, skip_patterns, labels, phrases)
         if zh is None:
             continue
         if only_rule:

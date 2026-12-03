@@ -155,44 +155,113 @@ define([], function () { 'use strict';
             var oChars = this.getBracketChars(nStyle);
             var arrChars = Array.from(sText);
 
-            // 空格作为换行点：空格前放上行，空格后放下行，空格本身不显示；
-            // 没有空格时按字符数均分（与文档内排版一致）。
+            // 与文档内一致：空格作为显式换行点（空格前放上行，空格后放下行）；
+            // 没有空格时按字符数均分。内容超出预览宽度时折成多组“两行”。
             var nSplit = arrChars.indexOf(' ');
-            var arrUpper, arrLower;
+
+            // 根据预览框宽度估算每行能放多少个字符（全角按 1 个、半角按 0.55 个计）
+            var nAvailable = $preview.width() || 320;
+            var nCapacity  = Math.max(1, Math.floor((nAvailable - 72) / 13));
+
+            var fnCharWidth = function(sChar) {
+                return /[\u0000-\u00ff]/.test(sChar) ? 0.55 : 1;
+            };
+
+            var fnWrapSeq = function(arr) {
+                var arrRows = [], arrRow = [], nW = 0;
+                for (var i = 0; i < arr.length; i++) {
+                    var w = fnCharWidth(arr[i]);
+                    if (arrRow.length > 0 && nW + w > nCapacity + 0.001) {
+                        arrRows.push(arrRow);
+                        arrRow = [];
+                        nW = 0;
+                    }
+                    arrRow.push(arr[i]);
+                    nW += w;
+                }
+                if (arrRow.length > 0)
+                    arrRows.push(arrRow);
+                return arrRows;
+            };
+
+            var arrRows;
             if (nSplit >= 0) {
-                arrUpper = arrChars.slice(0, nSplit);
-                arrLower = arrChars.slice(nSplit + 1);
+                arrRows = fnWrapSeq(arrChars.slice(0, nSplit))
+                    .concat(fnWrapSeq(arrChars.slice(nSplit + 1)));
             } else {
-                var nUpper = Math.ceil(arrChars.length / 2);
-                arrUpper = arrChars.slice(0, nUpper);
-                arrLower = arrChars.slice(nUpper);
+                arrRows = fnWrapSeq(arrChars);
+
+                // 不折行时按字符数均分成上下两行
+                if (arrRows.length === 1) {
+                    var nUpper = Math.ceil(arrRows[0].length / 2);
+                    arrRows = [arrRows[0].slice(0, nUpper), arrRows[0].slice(nUpper)];
+                }
             }
 
-            // HTML 会折叠普通空格，转成不换行空格以保留输入的空格
-            var fnEscapeRow = function(arr) {
-                return _.escape(arr.join('')).replace(/ /g, '&nbsp;');
-            };
-            var sUpper = fnEscapeRow(arrUpper);
-            var sLower = fnEscapeRow(arrLower);
-            var nRowChars = Math.max(arrUpper.length, arrLower.length, 1);
+            if (arrRows.length < 1)
+                arrRows = [[]];
 
-            // 括号高度对齐两行总高（每行 16px）
+            // 行数为奇数时把最后一行均分成两行，保证最后一组仍是双行
+            if (arrRows.length > 1 && arrRows.length % 2 === 1) {
+                var arrLast = arrRows[arrRows.length - 1];
+                if (arrLast.length > 1) {
+                    var nMid = Math.ceil(arrLast.length / 2);
+                    arrRows.pop();
+                    arrRows.push(arrLast.slice(0, nMid));
+                    arrRows.push(arrLast.slice(nMid));
+                }
+            }
+
+            // 最后一组上下两行长度相差很大时重新均分，避免短行被拉得过开
+            if (arrRows.length >= 2 && arrRows.length % 2 === 0) {
+                var nLastIndex = arrRows.length - 1;
+                var arrUpLast  = arrRows[nLastIndex - 1];
+                var arrLoLast  = arrRows[nLastIndex];
+                if (arrLoLast.length > 0 && arrUpLast.length > 0
+                    && (arrLoLast.length < arrUpLast.length * 0.5
+                        || arrUpLast.length < arrLoLast.length * 0.5)) {
+                    var arrTail   = arrUpLast.concat(arrLoLast);
+                    var nTailSplit = Math.max(1, Math.ceil(arrTail.length / 2));
+                    if (nTailSplit >= arrTail.length)
+                        nTailSplit = arrTail.length - 1;
+                    arrRows[nLastIndex - 1] = arrTail.slice(0, nTailSplit);
+                    arrRows[nLastIndex]     = arrTail.slice(nTailSplit);
+                }
+            }
+
+            var fnRowHtml = function(arrRow, nCols) {
+                var sAlign = arrRow.length === 1 ? 'center' : 'justify';
+                var sText  = _.escape(arrRow.join('')).replace(/ /g, '&nbsp;');
+                return '<div style="font-size: 13px; line-height: 16px; white-space: nowrap;'
+                    + ' width: ' + nCols + 'em; text-align: ' + sAlign + '; text-align-last: ' + sAlign + ';">'
+                    + sText + '</div>';
+            };
+
+            var arrSegmentsHtml = [];
+            for (var nRow = 0; nRow < arrRows.length; nRow += 2) {
+                var arrUpper = arrRows[nRow];
+                var arrLower = arrRows[nRow + 1] || [];
+                var nCols    = Math.max(arrUpper.length, arrLower.length, 1);
+
+                arrSegmentsHtml.push(
+                    '<div style="display: block;">'
+                    + fnRowHtml(arrUpper, nCols)
+                    + fnRowHtml(arrLower, nCols)
+                    + '</div>'
+                );
+            }
+
+            // 括号只在整组内容的首尾各绘制一次
             var sBracketStyle = 'font-size: 30px; line-height: 32px; color: #333;';
 
-            // 两行等宽：较短的一行分散对齐，单字时居中（与文档内绘制一致）
-            var fnRowStyle = function(arrRow) {
-                var sAlign = arrRow.length === 1 ? 'center' : 'justify';
-                return 'font-size: 13px; line-height: 16px; white-space: nowrap;'
-                    + ' width: ' + nRowChars + 'em; text-align: ' + sAlign + '; text-align-last: ' + sAlign + ';';
-            };
-
             $preview.html(
-                '<span style="' + sBracketStyle + '">' + _.escape(oChars.left) + '</span>'
-                + '<span style="display: inline-block; margin: 0 2px;">'
-                    + '<div style="' + fnRowStyle(arrUpper) + '">' + sUpper + '</div>'
-                    + '<div style="' + fnRowStyle(arrLower) + '">' + sLower + '</div>'
-                + '</span>'
+                '<div style="display: flex; align-items: center;">'
+                + '<span style="' + sBracketStyle + '">' + _.escape(oChars.left) + '</span>'
+                + '<div style="display: inline-block; margin: 0 2px;">'
+                + arrSegmentsHtml.join('')
+                + '</div>'
                 + '<span style="' + sBracketStyle + '">' + _.escape(oChars.right) + '</span>'
+                + '</div>'
             );
         },
 

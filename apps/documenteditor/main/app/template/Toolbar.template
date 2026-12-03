@@ -67,6 +67,7 @@
                         <span class="btn-slot split" id="slot-btn-incoffset"></span>
                         <span class="btn-slot split" id="slot-btn-linespace"></span>
                         <span class="btn-slot split" id="slot-btn-direction"></span>
+                        <span class="btn-slot" id="slot-btn-two-lines"></span>
                     </div>
                     <div class="elset">
                         <span class="btn-slot split" id="<% if (!isRTL) { %>slot-btn-align-left<% } else { %>slot-btn-align-right<% } %>"></span>
@@ -89,7 +90,6 @@
                     <div class="elset">
                         <span class="btn-slot" id="slot-btn-select-all"></span>
                         <span class="btn-slot" id="slot-btn-chinese-layout"></span>
-                        <span class="btn-slot" id="slot-btn-two-lines"></span>
                     </div>
                 </div>
             </section>

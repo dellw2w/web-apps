@@ -42,3 +42,4 @@ selenium-debug.log
 
 # i18n 审计报告（本地生成）
 translation/report/
+translation/__pycache__/

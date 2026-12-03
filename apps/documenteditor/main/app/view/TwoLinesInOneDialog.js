@@ -26,9 +26,9 @@ define([], function () { 'use strict';
             }, options || {});
 
             this.template = [
-                '<div class="box" style="padding: 4px 0;">',
-                    '<div id="tlo-cb-enable" style="margin-bottom: 10px;"></div>',
-                    '<label class="input-label">' + this.textText + '</label>',
+                '<div class="box">',
+                    '<div id="tlo-cb-enable" style="margin-bottom: 12px;"></div>',
+                    '<label class="input-label" style="display: block;">' + this.textText + '</label>',
                     '<div id="tlo-txt-text" style="margin-top: 4px;"></div>',
                     '<label class="input-label" style="display: block; margin-top: 12px;">' + this.textBrackets + '</label>',
                     '<div id="tlo-cmb-brackets" style="margin-top: 4px;"></div>',
@@ -57,6 +57,7 @@ define([], function () { 'use strict';
 
             this.txtText = new Common.UI.InputField({
                 el         : $('#tlo-txt-text'),
+                style      : 'width: 100%;',
                 allowBlank : true,
                 value      : ''
             });
@@ -64,7 +65,7 @@ define([], function () { 'use strict';
 
             this.cmbBrackets = new Common.UI.ComboBox({
                 el               : $('#tlo-cmb-brackets'),
-                style            : 'width: 360px;',
+                style            : 'width: 100%;',
                 menuStyle        : 'min-width: 200px;',
                 editable         : false,
                 takeFocusOnClose : true,

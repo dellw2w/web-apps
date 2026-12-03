@@ -33,6 +33,16 @@
                 box-shadow: none;
             }
 
+            // 单位下拉列表收窄：默认 20px 的左右内边距对「厘米/字符」这类短词过宽
+            .dropdown-menu {
+                min-width: 0;
+
+                > li > a {
+                    padding-left: 6px;
+                    padding-right: 6px;
+                }
+            }
+
             .form-control {
                 padding-left: 2px;
                 padding-right: 0;

@@ -353,7 +353,7 @@ define([
                 editable: false,
                 data: this._arrUnitsIndent,
                 style: 'width: 50px;',
-                menuStyle   : 'min-width: 60px;',
+                menuStyle   : 'min-width: 46px;',
                 takeFocusOnClose: true
             });
             this.cmbUnitIndentLeft.setValue(this._indentUnits.left);
@@ -365,7 +365,7 @@ define([
                 editable: false,
                 data: this._arrUnitsIndent,
                 style: 'width: 50px;',
-                menuStyle   : 'min-width: 60px;',
+                menuStyle   : 'min-width: 46px;',
                 takeFocusOnClose: true
             });
             this.cmbUnitIndentRight.setValue(this._indentUnits.right);
@@ -377,7 +377,7 @@ define([
                 editable: false,
                 data: this._arrUnitsIndent,
                 style: 'width: 50px;',
-                menuStyle   : 'min-width: 60px;',
+                menuStyle   : 'min-width: 46px;',
                 takeFocusOnClose: true
             });
             this.cmbUnitSpecialBy.setValue(this._indentUnits.special);

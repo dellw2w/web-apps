@@ -159,8 +159,11 @@ define([], function () { 'use strict';
                     }
                 } catch (e) {}
 
-                // 直接插入素材片段：素材里自带的内容控件会原样保留，不再额外包裹
-                api.asc_PasteData(AscCommon.c_oAscClipboardDataFormat.Internal, stream, undefined, undefined, true, function() {
+                // 直接插入素材片段：素材里自带的内容控件会原样保留，不再额外包裹。
+                // useCurrentPoint 传 false，让 asc_PasteData 开启一个历史动作：
+                // 否则插入的内容不会记入历史，也就不会产生重算数据，第二次插入到
+                // 表格单元格时会出现单元格/嵌套表格不重算，鼠标移动报 IsInText 错误。
+                api.asc_PasteData(AscCommon.c_oAscClipboardDataFormat.Internal, stream, undefined, undefined, false, function() {
                     try {
                         var doc = api.WordControl.m_oLogicDocument;
                         if (doc) {
@@ -168,6 +171,11 @@ define([], function () { 'use strict';
                             doc.MoveCursorRight(false, false, true);
                             doc.Recalculate();
                         }
+                    } catch (e) {}
+
+                    // 结束上面开启的历史动作
+                    try {
+                        api._finalizeAction && api._finalizeAction();
                     } catch (e) {}
 
                     me._insertDone($card);

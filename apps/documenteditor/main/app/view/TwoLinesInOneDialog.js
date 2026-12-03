@@ -138,7 +138,14 @@ define([], function () { 'use strict';
             if (!$preview.length)
                 return;
 
-            var sText = this.txtText ? (this.txtText.getValue() || '') : '';
+            // InputField.getValue() 只在失焦/回车时更新，这里直接读输入框，保证输入时预览实时刷新
+            var sText = '';
+            if (this.txtText)
+            {
+                var $input = this.txtText._input;
+                sText = ($input && $input.length) ? ($input.val() || '') : (this.txtText.getValue() || '');
+            }
+
             if (!this.cbEnable.isChecked() || !sText.length) {
                 $preview.html('<span style="color: #999;">' + _.escape(this.textEmptyPreview) + '</span>');
                 return;
@@ -147,24 +154,43 @@ define([], function () { 'use strict';
             var nStyle = this.cmbBrackets.getValue();
             var oChars = this.getBracketChars(nStyle);
             var arrChars = Array.from(sText);
-            var nUpper = Math.ceil(arrChars.length / 2);
-            var sUpper = _.escape(arrChars.slice(0, nUpper).join(''));
-            var sLower = _.escape(arrChars.slice(nUpper).join(''));
 
-            var sBracketStyle = 'font-size: 26px; line-height: 26px; color: #333;';
+            // 空格作为换行点：空格前放上行，空格后放下行，空格本身不显示；
+            // 没有空格时按字符数均分（与文档内排版一致）。
+            var nSplit = arrChars.indexOf(' ');
+            var arrUpper, arrLower;
+            if (nSplit >= 0) {
+                arrUpper = arrChars.slice(0, nSplit);
+                arrLower = arrChars.slice(nSplit + 1);
+            } else {
+                var nUpper = Math.ceil(arrChars.length / 2);
+                arrUpper = arrChars.slice(0, nUpper);
+                arrLower = arrChars.slice(nUpper);
+            }
+
+            // HTML 会折叠普通空格，转成不换行空格以保留输入的空格
+            var fnEscapeRow = function(arr) {
+                return _.escape(arr.join('')).replace(/ /g, '&nbsp;');
+            };
+            var sUpper = fnEscapeRow(arrUpper);
+            var sLower = fnEscapeRow(arrLower);
+            var nRowChars = Math.max(arrUpper.length, arrLower.length, 1);
+
+            // 括号高度对齐两行总高（每行 16px）
+            var sBracketStyle = 'font-size: 30px; line-height: 32px; color: #333;';
 
             // 两行等宽：较短的一行分散对齐，单字时居中（与文档内绘制一致）
             var fnRowStyle = function(arrRow) {
                 var sAlign = arrRow.length === 1 ? 'center' : 'justify';
                 return 'font-size: 13px; line-height: 16px; white-space: nowrap;'
-                    + ' width: ' + nUpper + 'em; text-align: ' + sAlign + '; text-align-last: ' + sAlign + ';';
+                    + ' width: ' + nRowChars + 'em; text-align: ' + sAlign + '; text-align-last: ' + sAlign + ';';
             };
 
             $preview.html(
                 '<span style="' + sBracketStyle + '">' + _.escape(oChars.left) + '</span>'
                 + '<span style="display: inline-block; margin: 0 2px;">'
-                    + '<div style="' + fnRowStyle(arrChars.slice(0, nUpper)) + '">' + sUpper + '</div>'
-                    + '<div style="' + fnRowStyle(arrChars.slice(nUpper)) + '">' + sLower + '</div>'
+                    + '<div style="' + fnRowStyle(arrUpper) + '">' + sUpper + '</div>'
+                    + '<div style="' + fnRowStyle(arrLower) + '">' + sLower + '</div>'
                 + '</span>'
                 + '<span style="' + sBracketStyle + '">' + _.escape(oChars.right) + '</span>'
             );

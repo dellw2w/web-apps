@@ -39,3 +39,6 @@ apps/spreadsheeteditor/mobile/offlinedocs
 selenium-debug.log
 **/test/bin
 **/test/reports
+
+# i18n 审计报告（本地生成）
+translation/report/

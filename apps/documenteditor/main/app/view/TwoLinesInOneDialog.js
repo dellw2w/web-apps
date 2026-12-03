@@ -151,13 +151,19 @@ define([], function () { 'use strict';
             var sLower = _.escape(arrChars.slice(nUpper).join(''));
 
             var sBracketStyle = 'font-size: 26px; line-height: 26px; color: #333;';
-            var sRowStyle     = 'font-size: 13px; line-height: 16px; text-align: left; white-space: nowrap;';
+
+            // 两行等宽：较短的一行分散对齐，单字时居中（与文档内绘制一致）
+            var fnRowStyle = function(arrRow) {
+                var sAlign = arrRow.length === 1 ? 'center' : 'justify';
+                return 'font-size: 13px; line-height: 16px; white-space: nowrap;'
+                    + ' width: ' + nUpper + 'em; text-align: ' + sAlign + '; text-align-last: ' + sAlign + ';';
+            };
 
             $preview.html(
                 '<span style="' + sBracketStyle + '">' + _.escape(oChars.left) + '</span>'
-                + '<span style="display: inline-block; min-width: 40px; margin: 0 2px;">'
-                    + '<div style="' + sRowStyle + '">' + sUpper + '</div>'
-                    + '<div style="' + sRowStyle + '">' + sLower + '</div>'
+                + '<span style="display: inline-block; margin: 0 2px;">'
+                    + '<div style="' + fnRowStyle(arrChars.slice(0, nUpper)) + '">' + sUpper + '</div>'
+                    + '<div style="' + fnRowStyle(arrChars.slice(nUpper)) + '">' + sLower + '</div>'
                 + '</span>'
                 + '<span style="' + sBracketStyle + '">' + _.escape(oChars.right) + '</span>'
             );

@@ -1809,6 +1809,17 @@ define([
                     });
                     this.toolbarControls.push(this.btnChineseLayout);
 
+                    this.btnOfficialFormat = new Common.UI.Button({
+                        id: 'id-toolbar-btn-official-format',
+                        cls: 'btn-toolbar',
+                        iconImg: 'resources/img/official-format.svg',
+                        hint: '公文一键智能排版',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'top'
+                    });
+                    this.toolbarControls.push(this.btnOfficialFormat);
+
                     this.btnTwoLinesInOne = new Common.UI.Button({
                         id: 'id-toolbar-btn-two-lines',
                         cls: 'btn-toolbar',
@@ -2228,6 +2239,7 @@ define([
                 _injectComponent('#slot-field-fontname', this.cmbFontName);
                 _injectComponent('#slot-btn-tnr', this.btnTimesNewRoman);
                 _injectComponent('#slot-btn-chinese-layout', this.btnChineseLayout);
+                _injectComponent('#slot-btn-official-format', this.btnOfficialFormat);
                 _injectComponent('#slot-btn-two-lines', this.btnTwoLinesInOne);
                 _injectComponent('#slot-field-fontsize', this.cmbFontSize);
                 _injectComponent('#slot-btn-print', this.btnPrint);

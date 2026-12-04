@@ -33,8 +33,8 @@ define([], function () { 'use strict';
                     '<label class="input-label" style="display: block; margin-top: 12px;">' + this.textBrackets + '</label>',
                     '<div id="tlo-cmb-brackets" style="margin-top: 4px;"></div>',
                     '<label class="input-label" style="display: block; margin-top: 12px;">' + this.textPreview + '</label>',
-                    '<div id="tlo-preview" style="margin-top: 4px; min-height: 64px; border: 1px solid #d6d6d6;',
-                        ' display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box;"></div>',
+                    '<div id="tlo-preview" style="margin-top: 4px; min-height: 64px; max-height: 220px; overflow-y: auto; border: 1px solid #d6d6d6;',
+                        ' display: flex; align-items: flex-start; justify-content: center; padding: 8px; box-sizing: border-box;"></div>',
                 '</div>'
             ].join('');
 
@@ -160,7 +160,8 @@ define([], function () { 'use strict';
             var nSplit = arrChars.indexOf(' ');
 
             // 根据预览框宽度估算每行能放多少个字符（全角按 1 个、半角按 0.55 个计）
-            var nAvailable = $preview.width() || 320;
+            // 预留 20px 给纵向滚动条，避免超长内容时出现横向溢出
+            var nAvailable = ($preview.width() || 320) - 20;
             var nCapacity  = Math.max(1, Math.floor((nAvailable - 72) / 13));
 
             var fnCharWidth = function(sChar) {
@@ -251,16 +252,20 @@ define([], function () { 'use strict';
                 );
             }
 
-            // 括号只在整组内容的首尾各绘制一次
+            // 括号只在整组内容的首尾各绘制一次：左括号贴内容顶部，右括号贴内容底部
             var sBracketStyle = 'font-size: 30px; line-height: 32px; color: #333;';
 
             $preview.html(
-                '<div style="display: flex; align-items: center;">'
+                '<div style="display: inline-flex; align-items: stretch;">'
+                + '<div style="display: flex; align-items: flex-start;">'
                 + '<span style="' + sBracketStyle + '">' + _.escape(oChars.left) + '</span>'
-                + '<div style="display: inline-block; margin: 0 2px;">'
+                + '</div>'
+                + '<div style="margin: 0 2px;">'
                 + arrSegmentsHtml.join('')
                 + '</div>'
+                + '<div style="display: flex; align-items: flex-end;">'
                 + '<span style="' + sBracketStyle + '">' + _.escape(oChars.right) + '</span>'
+                + '</div>'
                 + '</div>'
             );
         },

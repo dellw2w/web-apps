@@ -270,6 +270,7 @@ require([
                     'documenteditor/main/app/view/PageMarginsDialog',
                     'documenteditor/main/app/view/ChineseLayoutDialog',
                     'documenteditor/main/app/view/TwoLinesInOneDialog',
+                    'documenteditor/main/app/view/OfficialFormatDialog',
                     'documenteditor/main/app/view/OfficialElementsDialog',
                     'documenteditor/main/app/view/PageSizeDialog',
                     'documenteditor/main/app/view/CustomColumnsDialog',

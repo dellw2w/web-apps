@@ -135,6 +135,8 @@ define([], function () { 'use strict';
             this.window = this.getChild();
             this.window.find('.dlg-btn').on('click', _.bind(this.onBtnClick, this));
             this.window.on('click', '.ofmt-sample', _.bind(this.onSampleClick, this));
+            this.window.on('click', '.ofmt-ignore', _.bind(this.onIgnoreClick, this));
+            this.window.on('click', '.ofmt-restore-ignored', _.bind(this.onRestoreIgnored, this));
         },
 
         getFocusedComponents: function() {
@@ -172,6 +174,90 @@ define([], function () { 'use strict';
 
             if (this.api && this.api.asc_OfficialFormatLocate)
                 this.api.asc_OfficialFormatLocate({ paraIndex: nPara });
+        },
+
+        // 忽略规则按文档保存，避免同一文档反复提示同一误报
+        getIgnoreKey: function() {
+            var sDoc = '';
+            try {
+                if (this.api && this.api.asc_getFileName)
+                    sDoc = this.api.asc_getFileName() || '';
+            } catch (e) {}
+            if (!sDoc) {
+                try {
+                    if (this.api && this.api.getDocumentInfo) {
+                        var oInfo = this.api.getDocumentInfo();
+                        if (oInfo && oInfo.fileName)
+                            sDoc = oInfo.fileName;
+                    }
+                } catch (e) {}
+            }
+            if (!sDoc) {
+                try {
+                    var oMain = window.DE && DE.getController ? DE.getController('Main') : null;
+                    var oCfg  = oMain && oMain.getConfig ? oMain.getConfig() : null;
+                    var oDocCfg = oCfg && oCfg.document ? oCfg.document : null;
+                    if (oDocCfg)
+                        sDoc = oDocCfg.title || oDocCfg.url || '';
+                } catch (e) {}
+            }
+            if (!sDoc) {
+                try {
+                    var sHref = window.location.href;
+                    var nPos = sHref.indexOf('fileName=');
+                    if (nPos >= 0)
+                        sDoc = decodeURIComponent(sHref.substring(nPos + 9).split('&')[0]);
+                } catch (e) {}
+            }
+            if (!sDoc) {
+                try {
+                    if (this.api)
+                        sDoc = this.api.documentTitle || this.api.DocumentUrl || '';
+                } catch (e) {}
+            }
+            if (!sDoc) {
+                try {
+                    var oStats = this.lastCheckResult && this.lastCheckResult.stats;
+                    if (oStats)
+                        sDoc = 'doc-' + (oStats.paragraphs || 0) + '-' + (oStats.sections || 0) + '-' + (oStats.characters || 0);
+                } catch (e) {}
+            }
+            return 'ofmt:ignored:' + (sDoc || 'default');
+        },
+
+        getIgnoredRules: function() {
+            try {
+                var sValue = window.localStorage.getItem(this.getIgnoreKey());
+                var arrRules = sValue ? JSON.parse(sValue) : [];
+                return _.isArray(arrRules) ? arrRules : [];
+            } catch (e) {
+                return [];
+            }
+        },
+
+        setIgnoredRules: function(arrRules) {
+            try {
+                window.localStorage.setItem(this.getIgnoreKey(), JSON.stringify(arrRules));
+            } catch (e) {}
+        },
+
+        onIgnoreClick: function(event) {
+            event.preventDefault();
+            var sRule = $(event.currentTarget).attr('data-rule');
+            if (!sRule)
+                return;
+
+            var arrRules = this.getIgnoredRules();
+            if (arrRules.indexOf(sRule) < 0)
+                arrRules.push(sRule);
+            this.setIgnoredRules(arrRules);
+            this.renderResult(this.lastCheckResult);
+        },
+
+        onRestoreIgnored: function(event) {
+            event.preventDefault();
+            this.setIgnoredRules([]);
+            this.renderResult(this.lastCheckResult);
         },
 
         setSettings: function(settings) {
@@ -253,6 +339,7 @@ define([], function () { 'use strict';
                 page      : this.cbPage.isChecked(),
                 layout    : this.cbLayout.isChecked()
             };
+            opts.ignoredRules = this.getIgnoredRules();
 
             var result = null;
             try {
@@ -318,7 +405,16 @@ define([], function () { 'use strict';
                 return;
             }
 
-            var arrIssues = result.issues || [];
+            this.lastCheckResult = result;
+
+            var arrAll = result.issues || [];
+
+            // 忽略规则只影响展示与自动修复，不改变检查本身
+            var arrIgnored = this.getIgnoredRules();
+            var arrIssues = arrAll.filter(function(issue) {
+                return arrIgnored.indexOf(issue.id) < 0;
+            });
+
             var nFixable = 0;
             for (var i = 0; i < arrIssues.length; i++) {
                 if (arrIssues[i].fixable)
@@ -332,7 +428,12 @@ define([], function () { 'use strict';
                 this.renderApplyResult(this.lastApply);
 
             if (!arrIssues.length) {
-                $result.html('<div class="ofmt-empty">未发现需要处理的问题。</div>');
+                if (arrAll.length) {
+                    $result.html('<div class="ofmt-empty">当前 ' + arrAll.length
+                        + ' 项问题均已被忽略。<a href="#" class="ofmt-restore-ignored">恢复显示</a></div>');
+                } else {
+                    $result.html('<div class="ofmt-empty">未发现需要处理的问题。</div>');
+                }
                 return;
             }
 
@@ -362,12 +463,32 @@ define([], function () { 'use strict';
                     sSamples = '<div class="ofmt-samples">例：' + arrSampleHtml.join('　/　') + '</div>';
                 }
 
+                var sEvidence = '';
+                if (issue.evidence) {
+                    sEvidence = '<div class="ofmt-evidence">'
+                        + '<span class="ofmt-ev-cur">当前：' + _.escape(issue.evidence.current || '—') + '</span>'
+                        + '<span class="ofmt-ev-arrow">→</span>'
+                        + '<span class="ofmt-ev-exp">期望：' + _.escape(issue.evidence.expected || '—') + '</span>'
+                        + '</div>';
+                }
+
                 arrHtml.push('<div class="' + sCls + '">'
                     + '<div class="ofmt-issue-head">' + sLevel + sBadge
                     + '<span class="ofmt-message">' + _.escape(issue.message) + '</span>'
-                    + '<span class="ofmt-count">' + (issue.count || 0) + '</span></div>'
+                    + '<span class="ofmt-count">' + (issue.count || 0) + '</span>'
+                    + '<a href="#" class="ofmt-ignore" data-rule="' + _.escape(issue.id) + '">忽略</a></div>'
+                    + sEvidence
                     + sSamples
                     + '</div>');
+            }
+
+            // 被忽略且本次实际存在的问题，提供恢复入口
+            var nIgnoredShown = arrAll.filter(function(issue) {
+                return arrIgnored.indexOf(issue.id) >= 0;
+            }).length;
+            if (nIgnoredShown > 0) {
+                arrHtml.push('<div class="ofmt-ignored-bar">已忽略 ' + nIgnoredShown
+                    + ' 项 · <a href="#" class="ofmt-restore-ignored">恢复显示</a></div>');
             }
 
             $result.html(arrHtml.join(''));
@@ -402,6 +523,15 @@ define([], function () { 'use strict';
                 '.ofmt-message { flex: 1; color: #333; }',
                 '.ofmt-count { color: #d9534f; font-weight: bold; margin-left: 8px; }',
                 '.ofmt-samples { font-size: 11px; color: #8a8a8a; margin-top: 4px; }',
+                '.ofmt-evidence { font-size: 11px; color: #5a5a5a; margin-top: 4px; }',
+                '.ofmt-ev-cur { color: #c5221f; }',
+                '.ofmt-ev-exp { color: #137333; }',
+                '.ofmt-ev-arrow { color: #999; margin: 0 4px; }',
+                '.ofmt-ignore { margin-left: 8px; font-size: 11px; color: #8a8a8a; text-decoration: none; flex: 0 0 auto; }',
+                '.ofmt-ignore:hover { color: #1967D2; text-decoration: underline; }',
+                '.ofmt-ignored-bar { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #e0e0e0; font-size: 11px; color: #8a8a8a; }',
+                '.ofmt-restore-ignored { color: #1967D2; text-decoration: none; }',
+                '.ofmt-restore-ignored:hover { text-decoration: underline; }',
                 '.ofmt-sample { color: #1967D2; cursor: pointer; text-decoration: none; }',
                 '.ofmt-sample:hover { text-decoration: underline; }',
                 '.ofmt-sample-static { color: #8a8a8a; }',

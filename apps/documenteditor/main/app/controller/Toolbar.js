@@ -382,28 +382,6 @@ define([
             toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.btnSmartDoc.on('click',                             _.bind(this.onSmartDocEnterClick, this));
             toolbar.btnSmartDocExit.on('click',                         _.bind(this.onSmartDocExitClick, this));
-            toolbar.cmbSmartDocFontName.on('selected',                  _.bind(this.onFontNameSelect, this));
-            toolbar.cmbSmartDocFontName.on('show:after',                _.bind(this.onComboOpen, this, true));
-            toolbar.cmbSmartDocFontName.on('hide:after',                _.bind(this.onHideMenus, this));
-            toolbar.cmbSmartDocFontName.on('combo:blur',                _.bind(this.onComboBlur, this));
-            toolbar.cmbSmartDocFontName.on('combo:focusin',             _.bind(this.onComboOpen, this, false));
-            toolbar.cmbSmartDocFontSize.on('selected',                  _.bind(this.onFontSizeSelect, this));
-            toolbar.cmbSmartDocFontSize.on('changed:before',            _.bind(this.onFontSizeChanged, this, true));
-            toolbar.cmbSmartDocFontSize.on('changed:after',             _.bind(this.onFontSizeChanged, this, false));
-            toolbar.cmbSmartDocFontSize.on('combo:blur',                _.bind(this.onComboBlur, this));
-            toolbar.cmbSmartDocFontSize.on('combo:focusin',             _.bind(this.onComboOpen, this, false));
-            toolbar.cmbSmartDocFontSize.on('show:after',                _.bind(this.onComboOpen, this, true));
-            toolbar.cmbSmartDocFontSize.on('hide:after',                _.bind(this.onHideMenus, this));
-            toolbar.btnSmartDocBold.on('click',                         _.bind(this.onBold, this));
-            toolbar.btnSmartDocItalic.on('click',                       _.bind(this.onItalic, this));
-            toolbar.btnSmartDocUnderline.on('click',                    _.bind(this.onUnderline, this));
-            toolbar.btnSmartDocAlignLeft.on('click',                    _.bind(this.onHorizontalAlign, this, 1));
-            toolbar.btnSmartDocAlignCenter.on('click',                  _.bind(this.onHorizontalAlign, this, 2));
-            toolbar.btnSmartDocAlignRight.on('click',                   _.bind(this.onHorizontalAlign, this, 0));
-            toolbar.btnSmartDocAlignJust.on('click',                    _.bind(this.onHorizontalAlign, this, 3));
-            toolbar.mnuSmartDocLineSpace.on('item:toggle',              _.bind(this.onLineSpaceToggle, this));
-            toolbar.mnuSmartDocLineSpace.on('item:click',               _.bind(this.onLineSpaceClick, this));
-            toolbar.mnuSmartDocLineSpace.on('show:after',               _.bind(this.onLineSpaceShow, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -608,10 +586,7 @@ define([
         },
 
         onApiChangeFont: function(font) {
-            if (!Common.Utils.ModalWindow.isVisible()) {
-                this.toolbar.cmbFontName.onApiChangeFont(font);
-                this.toolbar.cmbSmartDocFontName.onApiChangeFont(font);
-            }
+            !Common.Utils.ModalWindow.isVisible() && this.toolbar.cmbFontName.onApiChangeFont(font);
         },
 
         onApiFontSize: function(size) {
@@ -628,7 +603,6 @@ define([
             var val = type === 'string' ? size + '_str' : size;
             if (this._state.fontsize !== val) {
                 this.toolbar.cmbFontSize.setValue(val);
-                this.toolbar.cmbSmartDocFontSize.setValue(val);
                 this._state.fontsize = val;
             }
         },
@@ -636,7 +610,6 @@ define([
         onApiBold: function(on) {
             if (this._state.bold !== on) {
                 this.toolbar.btnBold.toggle(on === true, true);
-                this.toolbar.btnSmartDocBold.toggle(on === true, true);
                 this._state.bold = on;
             }
         },
@@ -644,7 +617,6 @@ define([
         onApiItalic: function(on) {
             if (this._state.italic !== on) {
                 this.toolbar.btnItalic.toggle(on === true, true);
-                this.toolbar.btnSmartDocItalic.toggle(on === true, true);
                 this._state.italic = on;
             }
         },
@@ -652,7 +624,6 @@ define([
         onApiUnderline: function(on) {
             if (this._state.underline !== on) {
                 this.toolbar.btnUnderline.toggle(on === true, true);
-                this.toolbar.btnSmartDocUnderline.toggle(on === true, true);
                 this._state.underline = on;
             }
         },
@@ -708,10 +679,6 @@ define([
                     toolbar.btnAlignCenter.toggle(false, true);
                     toolbar.btnAlignJust.toggle(false, true);
                     toolbar.btnAlignDistribute.toggle(false, true);
-                    toolbar.btnSmartDocAlignRight.toggle(false, true);
-                    toolbar.btnSmartDocAlignLeft.toggle(false, true);
-                    toolbar.btnSmartDocAlignCenter.toggle(false, true);
-                    toolbar.btnSmartDocAlignJust.toggle(false, true);
                     return;
                 }
 
@@ -720,31 +687,7 @@ define([
                 toolbar.btnAlignCenter.toggle(v===2, true);
                 toolbar.btnAlignJust.toggle(v===3, true);
                 toolbar.btnAlignDistribute.toggle(v===4, true);
-                toolbar.btnSmartDocAlignRight.toggle(this._state.rtlDir ? v===1 : v===0, true);
-                toolbar.btnSmartDocAlignLeft.toggle(this._state.rtlDir ? v===0 : v===1, true);
-                toolbar.btnSmartDocAlignCenter.toggle(v===2, true);
-                toolbar.btnSmartDocAlignJust.toggle(v===3, true);
             }
-        },
-
-        updateLineSpaceMenu: function(menu, line) {
-            if (!menu) return;
-
-            menu.clearAll(true);
-            if (line < 0) return;
-
-            if ( Math.abs(line-1.)<0.0001 )
-                menu.items[0].setChecked(true, true);
-            else if ( Math.abs(line-1.15)<0.0001 )
-                menu.items[1].setChecked(true, true);
-            else if ( Math.abs(line-1.5)<0.0001 )
-                menu.items[2].setChecked(true, true);
-            else if ( Math.abs(line-2)<0.0001 )
-                menu.items[3].setChecked(true, true);
-            else if ( Math.abs(line-2.5)<0.0001 )
-                menu.items[4].setChecked(true, true);
-            else if ( Math.abs(line-3)<0.0001 )
-                menu.items[5].setChecked(true, true);
         },
 
         onApiLineSpacing: function(vc) {
@@ -752,8 +695,21 @@ define([
 
             if (this._state.linespace !== line) {
                 this._state.linespace = line;
-                this.updateLineSpaceMenu(this.toolbar.mnuLineSpace, line);
-                this.updateLineSpaceMenu(this.toolbar.mnuSmartDocLineSpace, line);
+                this.toolbar.mnuLineSpace.clearAll(true);
+                if (line<0) return;
+
+                if ( Math.abs(line-1.)<0.0001 )
+                    this.toolbar.mnuLineSpace.items[0].setChecked(true, true);
+                else if ( Math.abs(line-1.15)<0.0001 )
+                    this.toolbar.mnuLineSpace.items[1].setChecked(true, true);
+                else if ( Math.abs(line-1.5)<0.0001 )
+                    this.toolbar.mnuLineSpace.items[2].setChecked(true, true);
+                else if ( Math.abs(line-2)<0.0001 )
+                    this.toolbar.mnuLineSpace.items[3].setChecked(true, true);
+                else if ( Math.abs(line-2.5)<0.0001 )
+                    this.toolbar.mnuLineSpace.items[4].setChecked(true, true);
+                else if ( Math.abs(line-3)<0.0001 )
+                    this.toolbar.mnuLineSpace.items[5].setChecked(true, true);
             }
         },
 
@@ -982,10 +938,9 @@ define([
 
             this.toolbar.lockToolbar(Common.enumLock.fixedForm, if_form && if_form.get_Fixed(), {array: [
                 toolbar.btnAlignLeft, toolbar.btnAlignCenter, toolbar.btnAlignRight, toolbar.btnAlignJust, toolbar.btnAlignDistribute,
-                toolbar.btnSmartDocAlignLeft, toolbar.btnSmartDocAlignCenter, toolbar.btnSmartDocAlignRight, toolbar.btnSmartDocAlignJust,
                 toolbar.btnMarkers, toolbar.btnNumbers, toolbar.btnMultilevels,
                 toolbar.btnDecLeftOffset, toolbar.btnIncLeftOffset,
-                toolbar.btnLineSpace, toolbar.btnSmartDocLineSpace, toolbar.btnBorders
+                toolbar.btnLineSpace, toolbar.btnBorders
             ]});  
             this.toolbar.lockToolbar(Common.enumLock.controlPlain, control_plain, {array: [toolbar.btnInsertTable,  toolbar.btnInsertChart,  toolbar.btnInsertText, toolbar.btnInsertTextArt,
                                                                                 toolbar.btnInsertShape, toolbar.btnInsertSmartArt, toolbar.btnInsertEquation, toolbar.btnDropCap, toolbar.btnColumns, toolbar.mnuInsertPageNum ]});
@@ -1038,7 +993,7 @@ define([
             this.toolbar.lockToolbar(Common.enumLock.chartLock, in_chart && image_locked, {array: [toolbar.btnInsertChart]});
 
             this.toolbar.lockToolbar(Common.enumLock.cantAddEquation, !can_add_image&&!in_equation, {array: [toolbar.btnInsertEquation]});
-            this.toolbar.lockToolbar(Common.enumLock.noParagraphSelected, !in_para, {array: [toolbar.btnInsertSymbol, toolbar.btnLineSpace, toolbar.btnSmartDocLineSpace, toolbar.btnBorders]});
+            this.toolbar.lockToolbar(Common.enumLock.noParagraphSelected, !in_para, {array: [toolbar.btnInsertSymbol, toolbar.btnLineSpace, toolbar.btnBorders]});
             this.toolbar.lockToolbar(Common.enumLock.inImage, in_image, {array: [toolbar.btnColumns]});
             this.toolbar.lockToolbar(Common.enumLock.inImagePara, in_image && in_para, {array: [toolbar.btnLineNumbers]});
 
@@ -4431,10 +4386,8 @@ define([
 
         applySettings: function() {
             if (this.toolbar.cmbFontSize && Common.Utils.InternalSettings.get("de-settings-western-font-size")!==undefined) {
-                var fontSizeData = Common.Utils.InternalSettings.get("de-settings-western-font-size") ? this.toolbar._fontSizeWestern.concat(this.toolbar._fontSizeChinese) :
-                                                                                                        this.toolbar._fontSizeChinese.concat(this.toolbar._fontSizeWestern);
-                this.toolbar.cmbFontSize.setData(fontSizeData);
-                this.toolbar.cmbSmartDocFontSize.setData(fontSizeData);
+                this.toolbar.cmbFontSize.setData(Common.Utils.InternalSettings.get("de-settings-western-font-size") ? this.toolbar._fontSizeWestern.concat(this.toolbar._fontSizeChinese) :
+                                                                                                                      this.toolbar._fontSizeChinese.concat(this.toolbar._fontSizeWestern));
                 this._state.type_fontsize = Common.Utils.InternalSettings.get("de-settings-western-font-size") ? 'number' : 'string';
                 if (this._state.fontsize!==undefined) {
                     var oldval = this._state.fontsize;

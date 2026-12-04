@@ -1818,136 +1818,6 @@ define([
                     });
                     this.paragraphControls.push(this.cmbFontName);
 
-                    //
-                    // 智能公文面板：基础编辑控件（第二套实例，与开始面板共用处理逻辑）
-                    //
-
-                    this.cmbSmartDocFontSize = new Common.UI.ComboBox({
-                        cls: 'input-group-nr',
-                        menuCls: 'scrollable-menu',
-                        menuStyle: 'min-width: 55px;max-height: 454px;',
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewText, _set.docLockForms, _set.docLockCommentsText, _set.viewMode],
-                        hint: this.tipFontSize,
-                        dataHint: '1',
-                        dataHintDirection: 'top'
-                    });
-                    this.paragraphControls.push(this.cmbSmartDocFontSize);
-
-                    this.cmbSmartDocFontName = new Common.UI.ComboBoxFonts({
-                        cls: 'input-group-nr',
-                        menuCls: 'scrollable-menu',
-                        menuStyle: 'min-width: 325px;',
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewText, _set.docLockForms, _set.docLockCommentsText, _set.viewMode],
-                        hint: this.tipFontName,
-                        store: new Common.Collections.Fonts(),
-                        dataHint: '1',
-                        dataHintDirection: 'top'
-                    });
-                    this.paragraphControls.push(this.cmbSmartDocFontName);
-
-                    this.btnSmartDocBold = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-bold',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-bold',
-                        hint: this.textBold,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewText, _set.docLockForms, _set.docLockCommentsText, _set.viewMode],
-                        enableToggle: true,
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocBold);
-
-                    this.btnSmartDocItalic = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-italic',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-italic',
-                        hint: this.textItalic,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewText, _set.docLockForms, _set.docLockCommentsText, _set.viewMode],
-                        enableToggle: true,
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocItalic);
-
-                    this.btnSmartDocUnderline = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-underline',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-underline',
-                        hint: this.textUnderline,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewText, _set.docLockForms, _set.docLockCommentsText, _set.viewMode],
-                        enableToggle: true,
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocUnderline);
-
-                    this.btnSmartDocAlignLeft = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-align-left',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-align-left',
-                        hint: this.tipAlignLeft,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
-                        enableToggle: true,
-                        toggleGroup: 'smartdocAlignGroup',
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocAlignLeft);
-
-                    this.btnSmartDocAlignCenter = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-align-center',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-align-center',
-                        hint: this.tipAlignCenter,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
-                        enableToggle: true,
-                        toggleGroup: 'smartdocAlignGroup',
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocAlignCenter);
-
-                    this.btnSmartDocAlignRight = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-align-right',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-align-right',
-                        hint: this.tipAlignRight,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
-                        enableToggle: true,
-                        toggleGroup: 'smartdocAlignGroup',
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocAlignRight);
-
-                    this.btnSmartDocAlignJust = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-align-just',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-align-just',
-                        hint: this.tipAlignJust,
-                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
-                        enableToggle: true,
-                        toggleGroup: 'smartdocAlignGroup',
-                        dataHint: '1',
-                        dataHintDirection: 'bottom'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocAlignJust);
-
-                    this.btnSmartDocLineSpace = new Common.UI.Button({
-                        id: 'id-toolbar-btn-smartdoc-linespace',
-                        cls: 'btn-toolbar',
-                        iconCls: 'toolbar__icon btn-linespace',
-                        action: 'line-space',
-                        hint: this.tipLineSpace,
-                        lock: [_set.noParagraphSelected, _set.paragraphLock, _set.headerLock, _set.richEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockViewPara, _set.docLockForms, _set.docLockCommentsPara, _set.fixedForm, _set.viewMode],
-                        menu: createLineSpaceMenu(),
-                        dataHint: '1',
-                        dataHintDirection: 'top',
-                        dataHintOffset: '0, -6'
-                    });
-                    this.paragraphControls.push(this.btnSmartDocLineSpace);
-                    this.mnuSmartDocLineSpace = this.btnSmartDocLineSpace.menu;
-
                     this.btnTimesNewRoman = new Common.UI.Button({
                         id: 'id-toolbar-btn-tnr',
                         cls: 'btn-toolbar',
@@ -2428,16 +2298,6 @@ define([
                 _injectComponent('#slot-btn-official-elements', this.btnOfficialElements);
                 _injectComponent('#slot-btn-smartdoc', this.btnSmartDoc);
                 _injectComponent('#slot-btn-smartdoc-exit', this.btnSmartDocExit);
-                _injectComponent('#slot-smartdoc-fontname', this.cmbSmartDocFontName);
-                _injectComponent('#slot-smartdoc-fontsize', this.cmbSmartDocFontSize);
-                _injectComponent('#slot-smartdoc-bold', this.btnSmartDocBold);
-                _injectComponent('#slot-smartdoc-italic', this.btnSmartDocItalic);
-                _injectComponent('#slot-smartdoc-underline', this.btnSmartDocUnderline);
-                _injectComponent('#slot-smartdoc-linespace', this.btnSmartDocLineSpace);
-                _injectComponent('#slot-smartdoc-align-left', this.btnSmartDocAlignLeft);
-                _injectComponent('#slot-smartdoc-align-center', this.btnSmartDocAlignCenter);
-                _injectComponent('#slot-smartdoc-align-right', this.btnSmartDocAlignRight);
-                _injectComponent('#slot-smartdoc-align-just', this.btnSmartDocAlignJust);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);
                 _injectComponent('#slot-btn-instextart', this.btnInsertTextArt);
@@ -2567,7 +2427,6 @@ define([
                         fontSizeData = Common.Utils.InternalSettings.get("de-settings-western-font-size") ? me._fontSizeWestern.concat(me._fontSizeChinese) : me._fontSizeChinese.concat(me._fontSizeWestern);
                     }
                     me.cmbFontSize.setData(fontSizeData);
-                    me.cmbSmartDocFontSize.setData(fontSizeData);
                 }
 
                 var _set = Common.enumLock;
@@ -2883,7 +2742,6 @@ define([
                 this.btnBorders.updateHint(this.tipBorders);
                 this.btnChangeCase.updateHint(this.tipChangeCase);
                 this.btnLineSpace.updateHint(this.tipLineSpace);
-                this.btnSmartDocLineSpace.updateHint(this.tipLineSpace);
                 this.btnTextDir.updateHint(this.tipTextDir);
                 this.btnMarkers.updateHint(this.tipMarkers);
                 this.btnNumbers.updateHint(this.tipNumbers);

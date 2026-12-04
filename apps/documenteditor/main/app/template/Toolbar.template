@@ -98,6 +98,30 @@
                 </div>
             </section>
             <section class="panel" data-tab="smartdoc" role="tabpanel" aria-labelledby="smartdoc">
+                <div class="group small">
+                    <div class="elset font-attr display-flex-row-center">
+                        <span class="btn-slot float-left" id="slot-smartdoc-fontname"></span>
+                        <span class="btn-slot margin-left-2 float-left" id="slot-smartdoc-fontsize"></span>
+                    </div>
+                    <div class="elset font-attr">
+                        <span class="btn-slot" id="slot-smartdoc-bold"></span>
+                        <span class="btn-slot" id="slot-smartdoc-italic"></span>
+                        <span class="btn-slot" id="slot-smartdoc-underline"></span>
+                    </div>
+                </div>
+                <div class="separator long"></div>
+                <div class="group small">
+                    <div class="elset">
+                        <span class="btn-slot split" id="slot-smartdoc-linespace"></span>
+                    </div>
+                    <div class="elset">
+                        <span class="btn-slot split" id="slot-smartdoc-align-left"></span>
+                        <span class="btn-slot split" id="slot-smartdoc-align-center"></span>
+                        <span class="btn-slot split" id="slot-smartdoc-align-right"></span>
+                        <span class="btn-slot split" id="slot-smartdoc-align-just"></span>
+                    </div>
+                </div>
+                <div class="separator long"></div>
                 <div class="group">
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-exit"></span>
                 </div>

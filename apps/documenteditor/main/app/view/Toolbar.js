@@ -934,6 +934,43 @@ define([
                     });
                     this.toolbarControls.push(this.btnSmartDocExit);
 
+                    // 智能公文：公文设置组
+                    this.btnSmartDocPageNum = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-pagenum',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconCls: 'toolbar__icon btn-pagenum',
+                        caption: '公文页码',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocPageNum);
+
+                    this.btnSmartDocLayout = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-layout',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconCls: 'toolbar__icon btn-chinese-layout',
+                        caption: '公文版式',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocLayout);
+
+                    this.btnSmartDocElements = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-elements',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/file-template.svg',
+                        caption: '公文要素',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocElements);
+
                     this.btnInsertTable = new Common.UI.Button({
                         id: 'tlbtn-inserttable',
                         cls: 'btn-toolbar x-huge icon-top',
@@ -2260,7 +2297,9 @@ define([
                 if (tab === 'smartdoc') {
                     if (g1.parent()[0] === $smart[0]) return;
 
-                    var $anchor = $smart.children('.separator').last();
+                    var $settings = $smart.children('#smartdoc-settings-group'),
+                        $anchor = $settings.length ? $settings.prev('.separator') : $();
+                    if (!$anchor.length) $anchor = $settings.length ? $settings : $smart.children('.separator').last();
                     if (!$anchor.length) $anchor = $smart.children('.group').last();
                     g1.insertBefore($anchor);
                     sep.insertBefore($anchor);
@@ -2345,6 +2384,9 @@ define([
                 _injectComponent('#slot-btn-official-elements', this.btnOfficialElements);
                 _injectComponent('#slot-btn-smartdoc', this.btnSmartDoc);
                 _injectComponent('#slot-btn-smartdoc-exit', this.btnSmartDocExit);
+                _injectComponent('#slot-btn-smartdoc-pagenum', this.btnSmartDocPageNum);
+                _injectComponent('#slot-btn-smartdoc-layout', this.btnSmartDocLayout);
+                _injectComponent('#slot-btn-smartdoc-elements', this.btnSmartDocElements);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);
                 _injectComponent('#slot-btn-instextart', this.btnInsertTextArt);

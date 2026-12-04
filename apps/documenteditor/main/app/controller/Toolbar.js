@@ -382,6 +382,9 @@ define([
             toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.btnSmartDoc.on('click',                             _.bind(this.onSmartDocEnterClick, this));
             toolbar.btnSmartDocExit.on('click',                         _.bind(this.onSmartDocExitClick, this));
+            toolbar.btnSmartDocPageNum.on('click',                      _.bind(this.onSmartDocPageNumClick, this));
+            toolbar.btnSmartDocLayout.on('click',                       _.bind(this.onChineseLayoutClick, this));
+            toolbar.btnSmartDocElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -1562,6 +1565,15 @@ define([
                 return;
 
             this.toolbar.setTab(this._prevToolbarTab || 'home');
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // 公文页码：按公文规范重建页脚页码
+        onSmartDocPageNumClick: function() {
+            if (!this.api)
+                return;
+
+            this.api.asc_AddOfficialPageNum();
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },
 

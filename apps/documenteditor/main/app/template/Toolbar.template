@@ -103,6 +103,7 @@
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-pagenum"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-layout"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-elements"></span>
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-words"></span>
                 </div>
                 <div class="separator long"></div>
                 <div class="group">

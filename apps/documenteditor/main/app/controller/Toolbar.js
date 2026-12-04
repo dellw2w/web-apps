@@ -385,6 +385,7 @@ define([
             toolbar.btnSmartDocPageNum.on('click',                      _.bind(this.onSmartDocPageNumClick, this));
             toolbar.btnSmartDocLayout.on('click',                       _.bind(this.onChineseLayoutClick, this));
             toolbar.btnSmartDocElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
+            toolbar.btnSmartDocWords.on('click',                        _.bind(this.onSmartDocWordsClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -561,6 +562,8 @@ define([
             this.api.asc_registerCallback('asc_onUnfollowUser', this.onFollowUser.bind(this, false));
             Common.NotificationCenter.on('protect:doclock', _.bind(this.onChangeProtectDocument, this));
             Common.NotificationCenter.on('document:ready', _.bind(this.onDocumentReady, this));
+
+            this.mode.isEdit && this.initOfficialNoBreakWords();
         },
 
         onChangeCompactView: function(view, compact, suppressSave) {
@@ -1575,6 +1578,77 @@ define([
 
             this.api.asc_AddOfficialPageNum();
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // 特定词不折行：加载部署级词库（词库不写入文档）
+        initOfficialNoBreakWords: function() {
+            if (this._officialNoBreakWordsInited) {
+                this.applyOfficialNoBreakWords();
+                return;
+            }
+
+            this._officialNoBreakWordsInited = true;
+
+            var me = this;
+            if (this._defaultNoBreakWords) {
+                this.applyOfficialNoBreakWords();
+                return;
+            }
+
+            $.getJSON('resources/smartdoc/no-break-words.json', function(data) {
+                me._defaultNoBreakWords = _.isArray(data) ? data : (data && data.words ? data.words : []);
+                me.applyOfficialNoBreakWords();
+            }).fail(function() {
+                me._defaultNoBreakWords = [];
+                me.applyOfficialNoBreakWords();
+            });
+        },
+
+        getOfficialNoBreakUserWords: function() {
+            var words = [];
+            try {
+                var raw = Common.localStorage.getItem('de-smartdoc-no-break-words');
+                words = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                words = [];
+            }
+            return _.isArray(words) ? words : [];
+        },
+
+        getOfficialNoBreakWords: function() {
+            var userWords = this.getOfficialNoBreakUserWords();
+            if (userWords.length)
+                return userWords;
+            return (this._defaultNoBreakWords || []).slice();
+        },
+
+        applyOfficialNoBreakWords: function() {
+            if (!this.api || !this.api.asc_SetOfficialNoBreakWords)
+                return;
+
+            this.api.asc_SetOfficialNoBreakWords(this.getOfficialNoBreakWords());
+        },
+
+        onSmartDocWordsClick: function() {
+            var me = this;
+            var win = new DE.Views.SmartDocWordsDialog({
+                words: this.getOfficialNoBreakWords(),
+                defaultWords: this._defaultNoBreakWords || [],
+                handler: function(words) {
+                    var defaults = (me._defaultNoBreakWords || []).slice().sort().join('\u0000');
+                    var current = words.slice().sort().join('\u0000');
+
+                    // 与部署默认完全一致时清除本机覆盖，后续仍跟随部署词库
+                    if (current === defaults)
+                        Common.localStorage.removeItem('de-smartdoc-no-break-words');
+                    else
+                        Common.localStorage.setItem('de-smartdoc-no-break-words', JSON.stringify(words));
+
+                    me.applyOfficialNoBreakWords();
+                    Common.NotificationCenter.trigger('edit:complete', me.toolbar);
+                }
+            });
+            win.show();
         },
 
         onComboOpen: function(needfocus, combo, e, params) {
@@ -4448,6 +4522,7 @@ define([
 
         onDocumentReady: function() {
             this._isDocReady = true;
+            this.mode.isEdit && this.applyOfficialNoBreakWords();
             var me = this;
             this._state.customPluginData && this._state.customPluginData.forEach(function(plugin) {
                 me.onPluginToolbarCustomMenuItems(plugin.action, plugin.data);

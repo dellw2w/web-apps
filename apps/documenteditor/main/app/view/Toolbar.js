@@ -971,6 +971,18 @@ define([
                     });
                     this.toolbarControls.push(this.btnSmartDocElements);
 
+                    this.btnSmartDocWords = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-words',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/no-break-words.svg',
+                        caption: '特定词',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocWords);
+
                     this.btnInsertTable = new Common.UI.Button({
                         id: 'tlbtn-inserttable',
                         cls: 'btn-toolbar x-huge icon-top',
@@ -2387,6 +2399,7 @@ define([
                 _injectComponent('#slot-btn-smartdoc-pagenum', this.btnSmartDocPageNum);
                 _injectComponent('#slot-btn-smartdoc-layout', this.btnSmartDocLayout);
                 _injectComponent('#slot-btn-smartdoc-elements', this.btnSmartDocElements);
+                _injectComponent('#slot-btn-smartdoc-words', this.btnSmartDocWords);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);
                 _injectComponent('#slot-btn-instextart', this.btnInsertTextArt);

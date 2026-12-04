@@ -183,7 +183,8 @@ define([
                                 {caption: me.textTabHome, action: 'home', extcls: 'canedit', dataHintTitle: 'H'},
                                 {caption: me.textTabInsert, action: 'ins', extcls: 'canedit', dataHintTitle: 'I'},
                                 {caption: me.textTabLayout, action: 'layout', extcls: 'canedit', layoutname: 'toolbar-layout', dataHintTitle: 'L'},
-                                {caption: me.textTabLinks, action: 'links', extcls: 'canedit', layoutname: 'toolbar-references', dataHintTitle: 'N'}
+                                {caption: me.textTabLinks, action: 'links', extcls: 'canedit', layoutname: 'toolbar-references', dataHintTitle: 'N'},
+                                {caption: '智能公文', action: 'smartdoc', extcls: 'canedit', layoutname: 'toolbar-smartdoc'}
                                 // undefined, undefined, undefined, undefined,
                             ],
                             config: config
@@ -902,6 +903,31 @@ define([
                         dataHintOffset: 'small'
                     });
                     this.paragraphControls.push(this.btnOfficialElements);
+
+                    // 智能公文：入口按钮（开始面板）与退出按钮（智能公文面板）
+                    this.btnSmartDoc = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/smartdoc.svg',
+                        caption: '智能公文',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDoc);
+
+                    this.btnSmartDocExit = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-exit',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/smartdoc.svg',
+                        caption: '退出智能公文',
+                        lock: [_set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocExit);
 
                     this.btnInsertTable = new Common.UI.Button({
                         id: 'tlbtn-inserttable',
@@ -2265,6 +2291,8 @@ define([
                 _injectComponent('#slot-btn-multilevels', this.btnMultilevels);
                 _injectComponent('#slot-btn-instable', this.btnInsertTable);
                 _injectComponent('#slot-btn-official-elements', this.btnOfficialElements);
+                _injectComponent('#slot-btn-smartdoc', this.btnSmartDoc);
+                _injectComponent('#slot-btn-smartdoc-exit', this.btnSmartDocExit);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);
                 _injectComponent('#slot-btn-instextart', this.btnInsertTextArt);

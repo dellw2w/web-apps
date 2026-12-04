@@ -380,6 +380,8 @@ define([
             toolbar.btnChineseLayout.on('click',                        _.bind(this.onChineseLayoutClick, this));
             toolbar.btnTwoLinesInOne.on('click',                        _.bind(this.onTwoLinesInOneClick, this));
             toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
+            toolbar.btnSmartDoc.on('click',                             _.bind(this.onSmartDocEnterClick, this));
+            toolbar.btnSmartDocExit.on('click',                         _.bind(this.onSmartDocExitClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -1539,6 +1541,27 @@ define([
             });
             win.show();
 
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // 进入/退出智能公文选项卡
+        onSmartDocEnterClick: function() {
+            if (!this.toolbar)
+                return;
+
+            var sCurrent = this.toolbar.lastPanel || 'home';
+            if (sCurrent !== 'smartdoc')
+                this._prevToolbarTab = sCurrent;
+
+            this.toolbar.setTab('smartdoc');
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onSmartDocExitClick: function() {
+            if (!this.toolbar)
+                return;
+
+            this.toolbar.setTab(this._prevToolbarTab || 'home');
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },
 

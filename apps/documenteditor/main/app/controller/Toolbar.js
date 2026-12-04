@@ -378,7 +378,6 @@ define([
             toolbar.cmbFontName.on('combo:focusin',                     _.bind(this.onComboOpen, this, false));
             toolbar.btnTimesNewRoman.on('click',                        _.bind(this.onTimesNewRomanClick, this));
             toolbar.btnChineseLayout.on('click',                        _.bind(this.onChineseLayoutClick, this));
-            toolbar.btnOfficialFormat.on('click',                       _.bind(this.onOfficialFormatClick, this));
             toolbar.btnTwoLinesInOne.on('click',                        _.bind(this.onTwoLinesInOneClick, this));
             toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
@@ -1486,36 +1485,6 @@ define([
             });
             win.show();
             win.setSettings(this.api.asc_GetSectionProps());
-
-            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
-        },
-
-        onOfficialFormatClick: function() {
-            if (!this.api)
-                return;
-
-            var props = null;
-            try {
-                props = this.api.asc_GetSectionProps ? this.api.asc_GetSectionProps() : null;
-            }
-            catch (e) {
-                props = null;
-            }
-
-            var nGridType = props && props.get_DocGridType ? props.get_DocGridType() : 0;
-            var bGrid = nGridType > 0;
-            var sFont = bGrid && props.get_DocGridFontName ? props.get_DocGridFontName() : undefined;
-            var nSize = bGrid && props.get_DocGridFontSize ? props.get_DocGridFontSize() : undefined;
-
-            var win = new DE.Views.OfficialFormatDialog({
-                api: this.api,
-                fontStore: this.toolbar.cmbFontName && this.toolbar.cmbFontName.store
-            });
-            win.show();
-            win.setSettings({
-                font: sFont || '仿宋_GB2312',
-                size: (nSize > 0) ? nSize : 16
-            });
 
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },

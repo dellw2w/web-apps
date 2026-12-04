@@ -2183,6 +2183,7 @@ define([
 
                 this.fireEvent('render:after', [this]);
                 Common.UI.Mixtbar.prototype.afterRender.call(this);
+                this._captureSharedFormatControls();
 
                 Common.NotificationCenter.on({
                     'window:resize': function() {
@@ -2227,6 +2228,52 @@ define([
 
                 if ( me.isTabActive('home'))
                     me.fireEvent('home:open');
+            },
+
+            // 开始面板与智能公文面板共用同一套格式控件，切换选项卡时在两侧面板间搬移
+            setTab: function (tab) {
+                var target = tab || this.lastPanel || 'home';
+                this._moveSharedFormatControls(target);
+                return Common.UI.Mixtbar.prototype.setTab.apply(this, arguments);
+            },
+
+            _captureSharedFormatControls: function () {
+                var $home = this.getTab('home');
+                if (!$home || !$home.length) return;
+
+                var $first = $home.children('.group').eq(0),
+                    $sep = $first.next('.separator'),
+                    $second = $sep.next('.group');
+                if ($first.length && $sep.length && $second.length && $first.attr('id') !== 'slot-field-styles')
+                    this._sharedFormatControls = [$first, $sep, $second];
+            },
+
+            _moveSharedFormatControls: function (tab) {
+                var controls = this._sharedFormatControls;
+                if (!controls) return;
+
+                var $home = this.getTab('home'),
+                    $smart = this.getTab('smartdoc');
+                if (!$home || !$home.length || !$smart || !$smart.length) return;
+
+                var g1 = controls[0], sep = controls[1], g2 = controls[2];
+                if (tab === 'smartdoc') {
+                    if (g1.parent()[0] === $smart[0]) return;
+
+                    var $anchor = $smart.children('.separator').last();
+                    if (!$anchor.length) $anchor = $smart.children('.group').last();
+                    g1.insertBefore($anchor);
+                    sep.insertBefore($anchor);
+                    g2.insertBefore($anchor);
+                } else {
+                    if (g1.parent()[0] === $home[0]) return;
+
+                    var $styles = $home.children('#slot-field-styles');
+                    if (!$styles.length) return;
+                    g1.insertBefore($styles);
+                    sep.insertBefore($styles);
+                    g2.insertBefore($styles);
+                }
             },
 
             rendererComponentsRestrictedEditForms: function(html) {

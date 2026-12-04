@@ -37,23 +37,6 @@
         </section>
         <section class="box-panels">
             <section class="panel" data-tab="home" role="tabpanel" aria-labelledby="home">
-                <div class="group small field-styles" id="slot-field-styles" style="min-width: 151px;width: 262px;" data-group-width="262px"></div>
-                <div class="group small">
-                    <div class="elset">
-                        <span class="btn-slot" id="slot-btn-replace"></span>
-                        <span class="btn-slot" id="slot-btn-tnr"></span>
-                    </div>
-                    <div class="elset">
-                        <span class="btn-slot" id="slot-btn-select-all"></span>
-                        <span class="btn-slot" id="slot-btn-chinese-layout"></span>
-                    </div>
-                </div>
-                <div class="separator long"></div>
-                <div class="group">
-                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc"></span>
-                </div>
-            </section>
-            <section class="panel" data-tab="smartdoc" role="tabpanel" aria-labelledby="smartdoc">
                 <div class="group small">
                     <div class="elset font-attr display-flex-row-center">
                         <span class="btn-slot float-left" id="slot-field-fontname"></span>
@@ -97,6 +80,24 @@
                         <span class="btn-slot split" id="slot-btn-borders"></span>
                     </div>
                 </div>
+                <div class="separator long invisible"></div>
+                <div class="group small field-styles" id="slot-field-styles" style="min-width: 151px;width: 262px;" data-group-width="262px"></div>
+                <div class="group small">
+                    <div class="elset">
+                        <span class="btn-slot" id="slot-btn-replace"></span>
+                        <span class="btn-slot" id="slot-btn-tnr"></span>
+                    </div>
+                    <div class="elset">
+                        <span class="btn-slot" id="slot-btn-select-all"></span>
+                        <span class="btn-slot" id="slot-btn-chinese-layout"></span>
+                    </div>
+                </div>
+                <div class="separator long"></div>
+                <div class="group">
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc"></span>
+                </div>
+            </section>
+            <section class="panel" data-tab="smartdoc" role="tabpanel" aria-labelledby="smartdoc">
                 <div class="separator long"></div>
                 <div class="group">
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-exit"></span>

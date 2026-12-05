@@ -1,36 +1,1538 @@
 {
   "groups": [
     {
-      "name": "测试",
+      "name": "公文模板",
+      "type": "template",
+      "thumbStyle": "page",
       "items": [
         {
-          "id": "e367b5fc64ff",
-          "name": "模板",
-          "bin": "build/e367b5fc64ff/content.bin",
-          "thumb": "build/e367b5fc64ff/thumb.png"
+          "id": "9251aeec4680",
+          "name": "公告（带横排表格）",
+          "bin": "build/9251aeec4680/content.bin",
+          "thumb": "build/9251aeec4680/thumb.png?v=de65abd8",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            },
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 0
+            },
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 0
+            },
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
         },
         {
-          "id": "f9248534c56d",
-          "name": "红头模板1",
-          "bin": "build/f9248534c56d/content.bin",
-          "thumb": "build/f9248534c56d/thumb.png"
+          "id": "7ac877909906",
+          "name": "公报",
+          "bin": "build/7ac877909906/content.bin",
+          "thumb": "build/7ac877909906/thumb.png?v=846ac126",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
         },
         {
-          "id": "a7ae7b57e856",
-          "name": "红头模板2",
-          "bin": "build/a7ae7b57e856/content.bin",
-          "thumb": "build/a7ae7b57e856/thumb.png"
+          "id": "de7792303538",
+          "name": "决定（5公章）",
+          "bin": "build/de7792303538/content.bin",
+          "thumb": "build/de7792303538/thumb.png?v=fadeee12",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9833333333333336,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9708333333333337,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "1afa6c2714bd",
+          "name": "决议（短署名3）",
+          "bin": "build/1afa6c2714bd/content.bin",
+          "thumb": "build/1afa6c2714bd/thumb.png?v=1fd301c5",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "f0d3fa12f1e4",
+          "name": "函",
+          "bin": "build/f0d3fa12f1e4/content.bin",
+          "thumb": "build/f0d3fa12f1e4/thumb.png?v=1687281e",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 25.805694,
+            "right": 25.999722,
+            "bottom": 10.00125,
+            "header": 15.010694,
+            "footer": 10.195278,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 1,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 0,
+                "indRight": 0,
+                "line": 1.8,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "GWZT-EN",
+                "fontEA": "仿宋",
+                "indLeft": 0,
+                "indRight": 0,
+                "line": 1.8,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 10.195277777777775
+            }
+          ]
+        },
+        {
+          "id": "13230a21b5f7",
+          "name": "命令",
+          "bin": "build/13230a21b5f7/content.bin",
+          "thumb": "build/13230a21b5f7/thumb.png?v=12436a67",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "c607ea695345",
+          "name": "意见（短署名）",
+          "bin": "build/c607ea695345/content.bin",
+          "thumb": "build/c607ea695345/thumb.png?v=57c8ebc9",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "cb16986b51ed",
+          "name": "批复（短署名）",
+          "bin": "build/cb16986b51ed/content.bin",
+          "thumb": "build/cb16986b51ed/thumb.png?v=1f6742ef",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "a66e19f10714",
+          "name": "报告（短署名2）",
+          "bin": "build/a66e19f10714/content.bin",
+          "thumb": "build/a66e19f10714/thumb.png?v=e2c15a79",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "d0f1ef6c1246",
+          "name": "报告（短署名）",
+          "bin": "build/d0f1ef6c1246/content.bin",
+          "thumb": "build/d0f1ef6c1246/thumb.png?v=9b6d9b84",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "3eff823c5391",
+          "name": "报告（长署名）",
+          "bin": "build/3eff823c5391/content.bin",
+          "thumb": "build/3eff823c5391/thumb.png?v=8ec593a4",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "3b2d2eaef3c0",
+          "name": "纪要",
+          "bin": "build/3b2d2eaef3c0/content.bin",
+          "thumb": "build/3b2d2eaef3c0/thumb.png?v=44b84745",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.8333333333333333,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "32df9ae3d0c2",
+          "name": "议案（签名章）",
+          "bin": "build/32df9ae3d0c2/content.bin",
+          "thumb": "build/32df9ae3d0c2/thumb.png?v=1cece771",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "1944344fce43",
+          "name": "请示（1公章）",
+          "bin": "build/1944344fce43/content.bin",
+          "thumb": "build/1944344fce43/thumb.png?v=447e4269",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9708333333333337,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9708333333333337,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "3cce33838db4",
+          "name": "请示（5公章）",
+          "bin": "build/3cce33838db4/content.bin",
+          "thumb": "build/3cce33838db4/thumb.png?v=43780cbb",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "17e0db4709ee",
+          "name": "通告（长署名）",
+          "bin": "build/17e0db4709ee/content.bin",
+          "thumb": "build/17e0db4709ee/thumb.png?v=5bb72dc9",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "9e7106085a2c",
+          "name": "通报（1公章）",
+          "bin": "build/9e7106085a2c/content.bin",
+          "thumb": "build/9e7106085a2c/thumb.png?v=a155d57a",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9625,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            }
+          ]
+        },
+        {
+          "id": "4b5b183ae617",
+          "name": "通知（带附件）",
+          "bin": "build/4b5b183ae617/content.bin",
+          "thumb": "build/4b5b183ae617/thumb.png?v=4c0f522a",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 27.992917,
+            "top": 34.6075,
+            "right": 25.999722,
+            "bottom": 32.596667,
+            "header": 15.010694,
+            "footer": 18.503194,
+            "gutter": 0.0,
+            "gridType": 2,
+            "gridPitch": 592,
+            "gridChar": 1229
+          },
+          "defaults": {
+            "defaultText": {
+              "ascii": "Calibri",
+              "hAnsi": "Calibri",
+              "eastAsia": "宋体",
+              "cs": "Times New Roman",
+              "size": 10.0,
+              "charSpacing": 0
+            },
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "Times New Roman",
+              "eastAsia": "仿宋",
+              "cs": "Times New Roman",
+              "size": 16.0,
+              "charSpacing": -0.105833
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          },
+          "footers": [
+            {
+              "odd": {
+                "align": 0,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 0,
+                "indRight": 5.432777777777778,
+                "line": 1.9708333333333337,
+                "rule": 1,
+                "size": 14
+              },
+              "even": {
+                "align": 1,
+                "fontASCII": "宋体",
+                "fontEA": "宋体",
+                "indLeft": 5.432777777777778,
+                "indRight": 0,
+                "line": 1.9708333333333337,
+                "rule": 1,
+                "size": 14
+              },
+              "footerDist": 18.503194444444443
+            },
+            {
+              "odd": null,
+              "even": null,
+              "footerDist": 18.503194444444443
+            }
+          ]
         }
       ]
     },
     {
       "name": "页脚",
+      "type": "element",
+      "thumbStyle": "strip",
       "items": [
         {
           "id": "0369d3629538",
           "name": "页脚",
           "bin": "build/0369d3629538/content.bin",
-          "thumb": "build/0369d3629538/thumb.png"
+          "thumb": "build/0369d3629538/thumb.png?v=2d29740c",
+          "section": {
+            "w": 210.008611,
+            "h": 297.003611,
+            "orientation": 0,
+            "left": 31.75,
+            "top": 25.4,
+            "right": 31.75,
+            "bottom": 25.4,
+            "header": 15.010694,
+            "footer": 17.497778,
+            "gutter": 0.0,
+            "gridType": 1,
+            "gridPitch": 312,
+            "gridChar": 0
+          },
+          "defaults": {
+            "defaultPara": {
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            },
+            "normalText": {
+              "ascii": "GWZT-EN",
+              "hAnsi": "仿宋",
+              "eastAsia": "仿宋",
+              "cs": "仿宋",
+              "size": 16.0
+            },
+            "normalPara": {
+              "align": 3,
+              "widowControl": false,
+              "before": 0,
+              "after": 0,
+              "line": 1,
+              "rule": 1
+            }
+          }
         }
       ]
     }

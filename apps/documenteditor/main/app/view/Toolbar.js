@@ -934,6 +934,19 @@ define([
                     });
                     this.toolbarControls.push(this.btnSmartDocExit);
 
+                    // 智能公文：AI 伴写
+                    this.btnSmartDocAi = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-ai',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/ai-write.svg',
+                        caption: 'AI 伴写',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocAi);
+
                     // 智能公文：公文设置组
                     this.btnSmartDocPageNum = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-pagenum',
@@ -970,6 +983,18 @@ define([
                         dataHintOffset: 'small'
                     });
                     this.toolbarControls.push(this.btnSmartDocElements);
+
+                    this.btnSmartDocTemplate = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-template',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/doc-template.svg',
+                        caption: '使用模板',
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocTemplate);
 
                     this.btnSmartDocWords = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-words',
@@ -2396,9 +2421,11 @@ define([
                 _injectComponent('#slot-btn-official-elements', this.btnOfficialElements);
                 _injectComponent('#slot-btn-smartdoc', this.btnSmartDoc);
                 _injectComponent('#slot-btn-smartdoc-exit', this.btnSmartDocExit);
+                _injectComponent('#slot-btn-smartdoc-ai', this.btnSmartDocAi);
                 _injectComponent('#slot-btn-smartdoc-pagenum', this.btnSmartDocPageNum);
                 _injectComponent('#slot-btn-smartdoc-layout', this.btnSmartDocLayout);
                 _injectComponent('#slot-btn-smartdoc-elements', this.btnSmartDocElements);
+                _injectComponent('#slot-btn-smartdoc-template', this.btnSmartDocTemplate);
                 _injectComponent('#slot-btn-smartdoc-words', this.btnSmartDocWords);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);

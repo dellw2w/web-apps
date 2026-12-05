@@ -99,9 +99,14 @@
             </section>
             <section class="panel" data-tab="smartdoc" role="tabpanel" aria-labelledby="smartdoc">
                 <div class="separator long"></div>
+                <div class="group" id="smartdoc-ai-group">
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-ai"></span>
+                </div>
+                <div class="separator long"></div>
                 <div class="group small" id="smartdoc-settings-group">
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-pagenum"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-layout"></span>
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-template"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-elements"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-words"></span>
                 </div>

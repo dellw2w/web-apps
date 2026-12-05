@@ -64,6 +64,12 @@ define([], function () { 'use strict';
             this.gridLinePitch = undefined;
             this.gridCharSpace = undefined;
             this._applyGridTextPr = false;
+            // 记录打开对话框时的初始网格，用于判断用户是否真的改过行数/字数。
+            // 模板的 linePitch/charSpace 是精调值，按“行×字”换算会有舍入误差（592 会被算成 579、
+            // 1229 会被算成 -848），未改动时必须原样保留。
+            this._initialGridType = 0;
+            this._initialGridLines = undefined;
+            this._initialGridChars = undefined;
 
             Common.UI.Window.prototype.initialize.call(this, this.options);
         },
@@ -191,8 +197,9 @@ define([], function () { 'use strict';
                 if (api && api.put_PrAlign)
                     api.put_PrAlign(3);
 
-                // 公文版心预设：自动插入公文页码（— 1 —，单页居右、双页居左）
-                if (api && api.asc_AddOfficialPageNum)
+                // 公文版心预设：自动插入公文页码（— 1 —，单页居右、双页居左）。
+                // 模板/文档已有页码时不再重建，否则会覆盖模板各节的页脚（含横排节的文本框页码）。
+                if (api && api.asc_AddOfficialPageNum && !this._hasExistingPageNum())
                     api.asc_AddOfficialPageNum();
             }, this));
 
@@ -240,6 +247,7 @@ define([], function () { 'use strict';
             if (undefined === gridType || null === gridType)
                 gridType = 0;
 
+            this._initialGridType = gridType;
             this.gridLinePitch = props.get_DocGridLinePitch();
             if (undefined === this.gridLinePitch || null === this.gridLinePitch || this.gridLinePitch <= 0)
                 this.gridLinePitch = 312;
@@ -263,6 +271,10 @@ define([], function () { 'use strict';
 
             this.updateGridLines();
             this.updateGridChars();
+
+            // 记住初始显示值；未改动时保存原 linePitch/charSpace，避免舍入误差改坏模板网格
+            this._initialGridLines = Math.round(this.spnGridLines.getNumberValue());
+            this._initialGridChars = Math.round(this.spnGridChars.getNumberValue());
         },
 
         applySettings: function() {
@@ -282,9 +294,21 @@ define([], function () { 'use strict';
                 gridType = 0;
 
             this.properties.put_DocGridType(gridType);
-            this.properties.put_DocGridLinePitch(0 === gridType ? this.gridLinePitch : this.getLinePitchFromLines());
+
+            // 只有用户真的改过行数/字数才按版心重算 linePitch/charSpace；
+            // 否则原样保留，避免模板精调过的网格被四舍五入改坏（行高随之变化）。
+            var nLines = Math.round(this.spnGridLines.getNumberValue()),
+                nChars = Math.round(this.spnGridChars.getNumberValue()),
+                bLinesChanged = (undefined !== this._initialGridLines && nLines !== this._initialGridLines),
+                bCharsChanged = (undefined !== this._initialGridChars && nChars !== this._initialGridChars);
+
+            if (0 === gridType)
+                this.properties.put_DocGridLinePitch(this.gridLinePitch);
+            else
+                this.properties.put_DocGridLinePitch(bLinesChanged ? this.getLinePitchFromLines() : this.gridLinePitch);
+
             if (2 === gridType)
-                this.properties.put_DocGridCharSpace(this.getCharSpaceFromChars());
+                this.properties.put_DocGridCharSpace(bCharsChanged ? this.getCharSpaceFromChars() : this.gridCharSpace);
             else
                 this.properties.put_DocGridCharSpace(this.gridCharSpace);
             // 只有用户实际改过字体/字号（或点了“公文版心”预设）才写回；
@@ -360,7 +384,14 @@ define([], function () { 'use strict';
                     {
                         var oParagraph = arrParagraphs[i];
                         if (bForceAll && oParagraph.Set_Spacing)
-                            oParagraph.Set_Spacing({Line : 1, LineRule : Asc.linerule_Auto}, false);
+                        {
+                            // 固定值/最小值常被用来精确控制版头、表格行高等高度（模板里大量使用），
+                            // 由网格预设强行改成单倍会改变行高甚至裁字，因此只规范化“多倍行距”。
+                            var oDirectSpacing = oParagraph.Pr ? oParagraph.Pr.Spacing : null,
+                                nLineRule = oDirectSpacing ? oDirectSpacing.LineRule : undefined;
+                            if (nLineRule !== Asc.linerule_Exact && nLineRule !== Asc.linerule_AtLeast)
+                                oParagraph.Set_Spacing({Line : 1, LineRule : Asc.linerule_Auto}, false);
+                        }
                         if (oParagraph.Recalc_CompiledPr)
                             oParagraph.Recalc_CompiledPr();
                         if (oParagraph.Recalc_RunsCompiledPr)
@@ -383,8 +414,11 @@ define([], function () { 'use strict';
             if (!this.properties)
                 return;
 
+            // 文档已经有网格字体/字号时（例如刚套用过模板），保留模板的值，
+            // 不再写回“仿宋_GB2312 + 三号”，避免改动模板的 docDefaults。
+            var bHasGridFont = !!(this.gridFontName || this.gridFontSize);
             // 公文版心预设：显式允许把正文字体/字号写入文档默认文本属性
-            this._applyGridTextPr = true;
+            this._applyGridTextPr = !bHasGridFont;
             // 公文版心预设：每次都强制整篇文档的段落行距为单倍（覆盖用户之前的直接行距设置）
             this._applySingleLineToAll = true;
 
@@ -402,16 +436,97 @@ define([], function () { 'use strict';
             props.put_GutterAtTop(false);
             props.put_MirrorMargins(false);
 
+            // 文档已经有完整的行+字网格（例如刚套用过模板）：模板的 linePitch/charSpace 是精调值，
+            // 按 22×28 重算会改变版心（592→579、1229→-848）。此时预设只校准页边距，
+            // 网格参数和行数/字数显示保持原样，避免点一下「公文版心」就改掉模板版式。
+            var bKeepGrid = (2 === this._initialGridType) && this.gridLinePitch > 0
+                && undefined !== this.gridCharSpace && null !== this.gridCharSpace;
+
             this.cmbGridType.setValue(2);
-            this.cmbGridFont.setValue('仿宋_GB2312');
-            this.cmbGridSize.setValue(16);
+            this.cmbGridFont.setValue(this.gridFontName || '仿宋_GB2312');
+            this.cmbGridSize.setValue(this.gridFontSize || 16);
             this.spnGridLines.setDisabled(false);
             this.spnGridChars.setDisabled(false);
-            this.spnGridLines.setValue(22, true);
-            this.spnGridChars.setValue(28, true);
 
-            this.gridLinePitch = this.getLinePitchFromLines();
-            this.gridCharSpace = this.getCharSpaceFromChars();
+            if (!bKeepGrid)
+            {
+                this.spnGridLines.setValue(22, true);
+                this.spnGridChars.setValue(28, true);
+            }
+            // linePitch/charSpace 交给 applySettings 按“是否真的改了行数/字数”决定是否重算，
+            // 这里不预先覆盖，避免模板原有的精调值被四舍五入。
+        },
+
+        // 已有页码（PAGE/PAGENUM 域）时返回 true，用于避免重复重建页脚
+        _hasExistingPageNum: function() {
+            try
+            {
+                var oLogicDocument = this.api && this.api.WordControl ? this.api.WordControl.m_oLogicDocument : null;
+                var oSections = oLogicDocument ? oLogicDocument.SectionsInfo : null;
+                if (!oSections)
+                    return false;
+
+                var nCount = oSections.GetSectionsCount();
+                for (var i = 0; i < nCount; ++i)
+                {
+                    var oSectPr = oSections.GetSectPrByIndex(i);
+                    if (!oSectPr)
+                        continue;
+
+                    var arrFooters = [
+                        oSectPr.Get_Footer_Default ? oSectPr.Get_Footer_Default() : null,
+                        oSectPr.Get_Footer_Even    ? oSectPr.Get_Footer_Even()    : null,
+                        oSectPr.Get_Footer_First   ? oSectPr.Get_Footer_First()   : null
+                    ];
+
+                    for (var j = 0; j < arrFooters.length; ++j)
+                    {
+                        if (arrFooters[j] && arrFooters[j].Content && this._contentHasPageNumField(arrFooters[j].Content))
+                            return true;
+                    }
+                }
+            }
+            catch (e) {}
+
+            return false;
+        },
+
+        _contentHasPageNumField: function(oContent) {
+            var arrItems = oContent && oContent.Content ? oContent.Content : null;
+            if (!arrItems || !arrItems.length)
+                return false;
+
+            var nPageType = (window.AscWord && undefined !== AscWord.fieldtype_PAGE) ? AscWord.fieldtype_PAGE : undefined,
+                nPageNumType = (window.AscWord && undefined !== AscWord.fieldtype_PAGENUM) ? AscWord.fieldtype_PAGENUM : undefined;
+
+            for (var i = 0; i < arrItems.length; ++i)
+            {
+                var oItem = arrItems[i];
+                if (!oItem)
+                    continue;
+
+                // 简单域（ParaField）
+                if (oItem.Get_FieldType)
+                {
+                    var nType = oItem.Get_FieldType();
+                    if ((undefined !== nPageType && nType === nPageType) || (undefined !== nPageNumType && nType === nPageNumType))
+                        return true;
+                }
+
+                // 复杂域（Word 的 fldChar + instrText PAGE）：模板页脚用的就是这种
+                if (oItem.GetComplexFieldsArrayByType)
+                {
+                    if (undefined !== nPageType && oItem.GetComplexFieldsArrayByType(nPageType).length)
+                        return true;
+                    if (undefined !== nPageNumType && oItem.GetComplexFieldsArrayByType(nPageNumType).length)
+                        return true;
+                }
+
+                if (oItem.Content && this._contentHasPageNumField(oItem))
+                    return true;
+            }
+
+            return false;
         },
 
         getTextHeightMM: function() {

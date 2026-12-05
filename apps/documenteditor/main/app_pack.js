@@ -105,6 +105,7 @@ require([
     'documenteditor/main/app/view/ChineseLayoutDialog',
     'documenteditor/main/app/view/OfficialElementsDialog',
     'documenteditor/main/app/view/SmartDocWordsDialog',
+    'documenteditor/main/app/view/AiWritingDialog',
     'documenteditor/main/app/view/PageSizeDialog',
     'documenteditor/main/app/view/CustomColumnsDialog',
     'documenteditor/main/app/view/ListSettingsDialog',

@@ -384,7 +384,9 @@ define([
             toolbar.btnSmartDocExit.on('click',                         _.bind(this.onSmartDocExitClick, this));
             toolbar.btnSmartDocPageNum.on('click',                      _.bind(this.onSmartDocPageNumClick, this));
             toolbar.btnSmartDocLayout.on('click',                       _.bind(this.onChineseLayoutClick, this));
+            toolbar.btnSmartDocAi.on('click',                           _.bind(this.onSmartDocAiClick, this));
             toolbar.btnSmartDocElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
+            toolbar.btnSmartDocTemplate.on('click',                     _.bind(this.onSmartDocTemplateClick, this));
             toolbar.btnSmartDocWords.on('click',                        _.bind(this.onSmartDocWordsClick, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
@@ -1539,11 +1541,34 @@ define([
         },
 
         onOfficialElementsClick: function() {
+            this._showOfficialMaterials('element');
+        },
+
+        // AI 伴写：按写作要求生成正文，确认后插入到光标处
+        onSmartDocAiClick: function() {
+            if (!this.api)
+                return;
+
+            var win = new DE.Views.AiWritingDialog({
+                api: this.api
+            });
+            win.show();
+
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // 使用模板：整篇套用（替换当前文档内容与版式）
+        onSmartDocTemplateClick: function() {
+            this._showOfficialMaterials('template');
+        },
+
+        _showOfficialMaterials: function(mode) {
             if (!this.api)
                 return;
 
             var win = new DE.Views.OfficialElementsDialog({
-                api: this.api
+                api: this.api,
+                mode: mode
             });
             win.show();
 

@@ -46,7 +46,8 @@ define([
     'common/main/lib/component/Window',
     'documenteditor/main/app/view/Toolbar',
     'documenteditor/main/app/controller/PageLayout',
-], function () {
+    'documenteditor/main/app/view/AiClient',
+], function (core, Window, ToolbarView, PageLayout, AiClient) {
     'use strict';
 
     DE.Controllers.Toolbar = Backbone.Controller.extend(_.extend({
@@ -388,6 +389,14 @@ define([
             toolbar.btnSmartDocElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.btnSmartDocTemplate.on('click',                     _.bind(this.onSmartDocTemplateClick, this));
             toolbar.btnSmartDocWords.on('click',                        _.bind(this.onSmartDocWordsClick, this));
+            toolbar.btnSmartDocComplete.on('click',                     _.bind(this.onSmartDocCompleteClick, this));
+            toolbar.btnSmartDocComplete.toggle(AiClient.isAutocompleteEnabled(), true);
+
+            // 与「AI 伴写」弹窗里的勾选保持同步
+            Common.NotificationCenter.on('ai:autocomplete-changed', _.bind(function() {
+                if (this.toolbar && this.toolbar.btnSmartDocComplete)
+                    this.toolbar.btnSmartDocComplete.toggle(AiClient.isAutocompleteEnabled(), true);
+            }, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
             toolbar.cmbFontSize.on('changed:after',                     _.bind(this.onFontSizeChanged, this, false));
@@ -1554,6 +1563,18 @@ define([
             });
             win.show();
 
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // 智能补全：独立开关，切换后立即生效
+        onSmartDocCompleteClick: function() {
+            var enabled = !AiClient.isAutocompleteEnabled();
+            AiClient.setAutocompleteEnabled(enabled);
+
+            if (this.toolbar && this.toolbar.btnSmartDocComplete)
+                this.toolbar.btnSmartDocComplete.toggle(enabled, true);
+
+            Common.NotificationCenter.trigger('ai:autocomplete-changed');
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },
 

@@ -4,9 +4,7 @@
  * 请求经示例服务的 /ai/chat 转发到 OpenAI 兼容模型（本地或云端）。
  */
 
-define([], function () { 'use strict';
-
-    var ENDPOINT_KEY = 'de-ai-endpoint';
+define(['documenteditor/main/app/view/AiClient'], function (AiClient) { 'use strict';
 
     function trimString(value) {
         return String(null === value || undefined === value ? '' : value).replace(/^\s+|\s+$/g, '');
@@ -51,6 +49,9 @@ define([], function () { 'use strict';
                     '<label class="ai-check" id="ai-ctx-wrap">',
                         '<input type="checkbox" id="ai-ctx" checked> 参考当前选中内容（<span id="ai-ctx-len">0</span> 字）',
                     '</label>',
+                    '<label class="ai-check" id="ai-ac-wrap">',
+                        '<input type="checkbox" id="ai-ac"> 写作时自动补全（Tab 接受，Esc 忽略）',
+                    '</label>',
                     '<div class="ai-bar">',
                         '<button id="ai-generate" class="btn normal primary ai-btn">' + this.textGenerate + '</button>',
                         '<span class="ai-status" id="ai-status"></span>',
@@ -65,7 +66,7 @@ define([], function () { 'use strict';
                     '<div class="ai-endpoint">',
                         '<label>接口</label>',
                         '<input id="ai-endpoint" spellcheck="false" placeholder="http://127.0.0.1:3000">',
-                        '<span class="ai-endpoint-hint">示例服务地址，需能访问 /ai/chat</span>',
+                        '<span class="ai-endpoint-hint">默认当前站点，需能访问 /ai/chat</span>',
                     '</div>',
                 '</div>'
             ].join('');
@@ -88,6 +89,7 @@ define([], function () { 'use strict';
             this.doctype = this.window.find('#ai-doctype');
             this.lengthSel = this.window.find('#ai-length');
             this.ctx = this.window.find('#ai-ctx');
+            this.ac = this.window.find('#ai-ac');
             this.insertBtn = this.window.find('#ai-insert');
             this.status = this.window.find('#ai-status');
             this.model = this.window.find('#ai-model');
@@ -107,6 +109,12 @@ define([], function () { 'use strict';
 
             this.endpoint.val(this._getEndpoint());
             this.endpoint.on('change blur', _.bind(this._saveEndpoint, this));
+
+            this.ac.prop('checked', AiClient.isAutocompleteEnabled());
+            this.ac.on('change', function () {
+                AiClient.setAutocompleteEnabled($(this).prop('checked'));
+                Common.NotificationCenter.trigger('ai:autocomplete-changed');
+            });
 
             this.window.find('#ai-generate').on('click', _.bind(this.onGenerate, this));
             this.insertBtn.on('click', _.bind(this.onInsert, this));
@@ -188,30 +196,12 @@ define([], function () { 'use strict';
             }
         },
 
-        // 示例服务与编辑器 iframe 不同源，默认取打开编辑器的页面地址
         _getEndpoint: function () {
-            var saved = '';
-            try {
-                saved = Common.localStorage.getItem(ENDPOINT_KEY) || '';
-            } catch (e) {}
-
-            if (saved)
-                return saved;
-
-            try {
-                var match = String(document.referrer || '').match(/^(https?:\/\/[^\/]+)/i);
-                if (match)
-                    return match[1];
-            } catch (e) {}
-
-            return window.location.origin;
+            return AiClient.getEndpoint();
         },
 
         _saveEndpoint: function () {
-            var value = trimString(this.endpoint.val()).replace(/\/+$/, '');
-            try {
-                Common.localStorage.setItem(ENDPOINT_KEY, value);
-            } catch (e) {}
+            var value = AiClient.setEndpoint(this.endpoint.val());
 
             this.endpoint.val(value);
             this._loadModelInfo();
@@ -261,42 +251,60 @@ define([], function () { 'use strict';
                 return;
             }
 
+            if (!window.fetch) {
+                this.setStatus('当前浏览器不支持流式请求', true);
+                return;
+            }
+
             var context = (this.selectionText && this.ctx.is(':checked')) ? this.selectionText : '';
 
             this._setBusy(true);
-            this.setStatus('生成中，请稍候…');
+            this.output.val('');
+            this.insertBtn.prop('disabled', true);
+            this.setStatus('生成中…');
 
-            $.ajax({
-                url: endpoint + '/ai/chat',
-                type: 'POST',
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                data: JSON.stringify({
-                    prompt: prompt,
-                    docType: this.doctype.val(),
-                    length: this.lengthSel.val(),
-                    context: context
-                }),
-                timeout: 180000
-            }).done(function (data) {
-                me._setBusy(false);
-                if (!data || !data.text) {
-                    me.setStatus('模型没有返回内容', true);
-                    return;
+            try {
+                this._abortController = window.AbortController ? new AbortController() : null;
+            } catch (e) {
+                this._abortController = null;
+            }
+
+            // 以输入框当前值为准，避免未失焦时仍使用旧地址
+            AiClient.setEndpoint(endpoint);
+
+            AiClient.chatStream({
+                prompt: prompt,
+                docType: this.doctype.val(),
+                length: this.lengthSel.val(),
+                context: context
+            }, {
+                signal: this._abortController ? this._abortController.signal : undefined,
+                onText: function (text) {
+                    me.output.val(me.output.val() + text);
+                    me.output[0].scrollTop = me.output[0].scrollHeight;
                 }
-                me.output.val(data.text);
-                me.insertBtn.prop('disabled', false);
-                me.setStatus('生成完成，可编辑后插入');
-            }).fail(function (xhr) {
-                me._setBusy(false);
-                var message = '';
-                try {
-                    message = xhr.responseJSON && xhr.responseJSON.error;
-                } catch (e) {}
-                if (!message && xhr.status === 0)
-                    message = '无法连接 AI 接口：' + endpoint;
-                me.setStatus(message || ('生成失败（HTTP ' + xhr.status + '）'), true);
+            }).then(function () {
+                me._finishStream();
+            }).catch(function (error) {
+                if (error && 'AbortError' === error.name)
+                    return;
+                me._finishStream(true);
+                me.setStatus((error && error.message) || '生成失败', true);
             });
+        },
+
+        _finishStream: function (isError) {
+            this._setBusy(false);
+            this._abortController = null;
+
+            if (isError) {
+                this.insertBtn.prop('disabled', !trimString(this.output.val()));
+                return;
+            }
+
+            var hasText = !!trimString(this.output.val());
+            this.insertBtn.prop('disabled', !hasText);
+            this.setStatus(hasText ? '生成完成，可编辑后插入' : '模型没有返回内容', !hasText);
         },
 
         onInsert: function () {

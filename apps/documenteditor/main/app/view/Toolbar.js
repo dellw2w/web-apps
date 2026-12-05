@@ -947,6 +947,20 @@ define([
                     });
                     this.toolbarControls.push(this.btnSmartDocAi);
 
+                    // 智能补全：写作中根据上下文自动续写一句（独立开关）
+                    this.btnSmartDocComplete = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-complete',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/ai-write.svg',
+                        caption: '智能补全',
+                        enableToggle: true,
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocComplete);
+
                     // 智能公文：公文设置组
                     this.btnSmartDocPageNum = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-pagenum',
@@ -2422,6 +2436,7 @@ define([
                 _injectComponent('#slot-btn-smartdoc', this.btnSmartDoc);
                 _injectComponent('#slot-btn-smartdoc-exit', this.btnSmartDocExit);
                 _injectComponent('#slot-btn-smartdoc-ai', this.btnSmartDocAi);
+                _injectComponent('#slot-btn-smartdoc-complete', this.btnSmartDocComplete);
                 _injectComponent('#slot-btn-smartdoc-pagenum', this.btnSmartDocPageNum);
                 _injectComponent('#slot-btn-smartdoc-layout', this.btnSmartDocLayout);
                 _injectComponent('#slot-btn-smartdoc-elements', this.btnSmartDocElements);
@@ -2864,6 +2879,7 @@ define([
             },
 
             updateHints: function() {
+                this.btnSmartDocComplete.updateHint(['智能补全', 'AI 识别上下文，适时续写下一句，自然延续写作思路']);
                 this.btnStrikeout.updateHint(this.textStrikeout);
                 this.btnHighlightColor.updateHint(this.tipHighlightColor);
                 this.btnFontColor.updateHint(this.tipFontColor);

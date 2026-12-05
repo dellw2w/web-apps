@@ -60,6 +60,7 @@ define([
     'common/main/lib/view/OpenDialog',
     'common/main/lib/view/UserNameDialog',
     'common/main/lib/component/RadioBox',
+    'documenteditor/main/app/view/AiAutocomplete',
 ], function () {
     'use strict';
 
@@ -1023,6 +1024,10 @@ define([
             },
 
             closeEditor: function() {
+                if (this.aiAutocomplete) {
+                    this.aiAutocomplete.destroy();
+                    this.aiAutocomplete = null;
+                }
                 this.appOptions.canRequestClose && this.onRequestClose();
             },
 
@@ -1417,6 +1422,11 @@ define([
                 me.api.asc_registerCallback('asc_onConfirmAction',          _.bind(me.onConfirmAction, me));
                 Common.NotificationCenter.on('action:start',                _.bind(me.onLongActionBegin, me));
                 Common.NotificationCenter.on('action:end',                  _.bind(me.onLongActionEnd, me));
+
+                // AI 写作自动补全（默认关闭，开关在 AI 伴写面板）
+                if (!me.aiAutocomplete) {
+                    me.aiAutocomplete = new DE.Views.AiAutocomplete({api: me.api});
+                }
 
                 appHeader.setDocumentCaption(me.api.asc_getDocumentName());
                 me.updateWindowTitle(true);

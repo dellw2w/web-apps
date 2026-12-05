@@ -259,13 +259,17 @@ define([], function () { 'use strict';
             this.gridFontSize = props.get_DocGridFontSize ? props.get_DocGridFontSize() : undefined;
             this.gridFontName = props.get_DocGridFontName ? props.get_DocGridFontName() : undefined;
 
+            // 只有真实的行+字网格才显示文档里的网格字体；否则按公文默认显示仿宋三号
+            var bInitRealGrid = (2 === this._initialGridType) && this.gridLinePitch > 0
+                && undefined !== this.gridCharSpace && null !== this.gridCharSpace;
+
             // 记录初始显示值，用于判断用户是否真的修改过字体/字号
-            this._initialGridFontName = this.gridFontName || '仿宋_GB2312';
-            this._initialGridFontSize = this.gridFontSize || 16;
+            this._initialGridFontName = bInitRealGrid ? (this.gridFontName || '仿宋_GB2312') : '仿宋_GB2312';
+            this._initialGridFontSize = bInitRealGrid ? (this.gridFontSize || 16) : 16;
 
             this.cmbGridType.setValue(gridType);
-            this.cmbGridFont.setValue(this.gridFontName || '仿宋_GB2312');
-            this.cmbGridSize.setValue(this.gridFontSize || 16);
+            this.cmbGridFont.setValue(this._initialGridFontName);
+            this.cmbGridSize.setValue(this._initialGridFontSize);
             this.spnGridLines.setDisabled(0 === gridType);
             this.spnGridChars.setDisabled(2 !== gridType);
 
@@ -414,11 +418,12 @@ define([], function () { 'use strict';
             if (!this.properties)
                 return;
 
-            // 文档已经有网格字体/字号时（例如刚套用过模板），保留模板的值，
-            // 不再写回“仿宋_GB2312 + 三号”，避免改动模板的 docDefaults。
-            var bHasGridFont = !!(this.gridFontName || this.gridFontSize);
-            // 公文版心预设：显式允许把正文字体/字号写入文档默认文本属性
-            this._applyGridTextPr = !bHasGridFont;
+            // 是否已经存在真实的「行+字符网格」（只看 docGrid 本身，不看从正文样式推导出的字体）
+            var bHasRealGrid = (2 === this._initialGridType) && this.gridLinePitch > 0
+                && undefined !== this.gridCharSpace && null !== this.gridCharSpace;
+
+            // 只有存在真实网格时才保留模板的字体/字号；否则按公文版心写入仿宋三号
+            this._applyGridTextPr = !bHasRealGrid;
             // 公文版心预设：每次都强制整篇文档的段落行距为单倍（覆盖用户之前的直接行距设置）
             this._applySingleLineToAll = true;
 
@@ -436,15 +441,12 @@ define([], function () { 'use strict';
             props.put_GutterAtTop(false);
             props.put_MirrorMargins(false);
 
-            // 文档已经有完整的行+字网格（例如刚套用过模板）：模板的 linePitch/charSpace 是精调值，
-            // 按 22×28 重算会改变版心（592→579、1229→-848）。此时预设只校准页边距，
-            // 网格参数和行数/字数显示保持原样，避免点一下「公文版心」就改掉模板版式。
-            var bKeepGrid = (2 === this._initialGridType) && this.gridLinePitch > 0
-                && undefined !== this.gridCharSpace && null !== this.gridCharSpace;
+            // 只有真实的行+字网格才保留模板精调值；没有网格时按 22×28 写入
+            var bKeepGrid = bHasRealGrid;
 
             this.cmbGridType.setValue(2);
-            this.cmbGridFont.setValue(this.gridFontName || '仿宋_GB2312');
-            this.cmbGridSize.setValue(this.gridFontSize || 16);
+            this.cmbGridFont.setValue(bKeepGrid ? (this.gridFontName || '仿宋_GB2312') : '仿宋_GB2312');
+            this.cmbGridSize.setValue(bKeepGrid ? (this.gridFontSize || 16) : 16);
             this.spnGridLines.setDisabled(false);
             this.spnGridChars.setDisabled(false);
 

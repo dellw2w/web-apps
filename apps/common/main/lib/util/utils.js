@@ -1271,6 +1271,38 @@ define([], function () {
         }
     };
 
+    /**
+     * 判断字体是否包含中文字形（字体选择时决定应用到全部槽位还是仅西文槽位）
+     * 依据：字体名称含汉字、常见中文字体英文名，或 font_selection 中的
+     * OS/2 Unicode Range 2“CJK Unified Ideographs”位；无法判断时按中文字体处理。
+     */
+    Common.Utils.isCJKFontName = function (name) {
+        if (!name)
+            return true;
+
+        if (/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/.test(name))
+            return true;
+
+        if (/(^|[\s\-_])(simsun|nsimsun|simhei|simkai|simfang|fangsong|kaiti|heiti|yahei|dengxian|songti|stsong|stkaiti|stfangsong|stheiti|stxihei|mingliu|pmingliu)([\s\-_]|$)/i.test(name))
+            return true;
+
+        try {
+            var list = AscFonts.g_fontApplication.g_fontSelections.List,
+                found = false;
+            for (var i = 0, len = list.length; i < len; ++i) {
+                var select = list[i];
+                if (select && select.m_wsFontName === name) {
+                    found = true;
+                    if (select.m_ulUnicodeRange2 & (1 << 27)) // CJK Unified Ideographs
+                        return true;
+                }
+            }
+            return !found;
+        } catch (e) {
+            return true;
+        }
+    };
+
     Common.Utils.startFullscreenForElement = function (element) {
         if (element && (!navigator.userActivation || navigator.userActivation.isActive)) {
             if (element.requestFullscreen) {

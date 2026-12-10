@@ -1658,6 +1658,16 @@ define([
 
         // Ширина одного символа (в миллиметрах) для текущего абзаца
         getCharWidth: function() {
+            // 优先使用编辑器给出的字符宽度：已按字符网格步距和段落字号计算（与 Word/WPS 一致）
+            if (this.api && this.api.asc_GetCharIndentWidth) {
+                try {
+                    var width = this.api.asc_GetCharIndentWidth();
+                    if (width > 0.001)
+                        return width;
+                } catch (e) {
+                }
+            }
+
             var fontSize = 12;
             if (this.api && this.api.get_TextProps) {
                 try {

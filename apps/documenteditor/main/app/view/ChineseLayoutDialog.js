@@ -326,51 +326,40 @@ define([], function () { 'use strict';
             this.properties.put_DocGridFontName(bFontChanged ? sGridFontName : undefined);
             this.properties.put_DocGridFontSize((bSizeChanged && nGridFontSize > 0) ? nGridFontSize : undefined);
 
-            if (window.console)
-                console.log('[GridDebug] dialog apply',
-                    {gridType: gridType, linePitch: this.properties.get_DocGridLinePitch(),
-                     charSpace: this.properties.get_DocGridCharSpace(), hasProps: !!this.properties,
-                     hasApi: typeof this.api.asc_SetSectionProps});
-            if (window.localStorage)
-            {
-                try
-                {
-                    var arr = JSON.parse(localStorage.getItem('GridDebug') || '[]');
-                    arr.push({step: 'dialogApply', t: Date.now(), gridType: gridType,
-                        linePitch: this.properties.get_DocGridLinePitch(),
-                        charSpace: this.properties.get_DocGridCharSpace()});
-                    if (arr.length > 60) arr.splice(0, arr.length - 60);
-                    localStorage.setItem('GridDebug', JSON.stringify(arr));
-                }
-                catch (e) {}
-            }
-
-            // 启用行网格时，Word 只有在单倍行距下才会对齐到网格。
-            // 同步把文档默认段落行距切到单倍（等价于“多倍行距 1.0”），使界面与 Word 行为一致。
+            // 启用网格时，Word 只有在单倍行距下才会对齐到网格。
+            // 这里统一把各段落的“多倍/自动”行距规范为单倍（保留固定值/最小值），
+            // 否则只改文档默认值，带样式的段落不会跟随，看起来就是“设置不生效”。
             if (0 !== gridType)
-                this.applySingleLineSpacing(!!this._applySingleLineToAll);
+                this.applySingleLineSpacing(true);
             this._applySingleLineToAll = false;
 
             this.api.asc_SetSectionProps(this.properties);
         },
 
         applySingleLineSpacing: function(bForceAll) {
+            var oLogicDocument = (this.api && this.api.WordControl) ? this.api.WordControl.m_oLogicDocument : null;
+            var oStyles = oLogicDocument ? oLogicDocument.Styles : null;
+            if (!oStyles || !oStyles.Get_DefaultParaPr || !oStyles.Set_DefaultParaPr)
+                return;
+
+            var oDefaultParaPr = oStyles.Get_DefaultParaPr();
+            if (!oDefaultParaPr || !oDefaultParaPr.Copy)
+                return;
+
+            var oNewParaPr = oDefaultParaPr.Copy();
+            if (!oNewParaPr.Spacing)
+                oNewParaPr.Spacing = new AscWord.ParaSpacing();
+            oNewParaPr.Spacing.Line     = 1;
+            oNewParaPr.Spacing.LineRule = Asc.linerule_Auto;
+
+            // 把默认段落格式和逐段直接行距放进同一个历史点。
+            // 否则在自动保存之后直接调用 Set_DefaultParaPr 会触发 changesError，
+            // 改动也可能不在可保存的历史点里，表现为“设置不生效”。
+            var bAction = !!(oLogicDocument && oLogicDocument.StartAction && oLogicDocument.FinalizeAction);
             try
             {
-                var oLogicDocument = (this.api && this.api.WordControl) ? this.api.WordControl.m_oLogicDocument : null;
-                var oStyles = oLogicDocument ? oLogicDocument.Styles : null;
-                if (!oStyles || !oStyles.Get_DefaultParaPr || !oStyles.Set_DefaultParaPr)
-                    return;
-
-                var oDefaultParaPr = oStyles.Get_DefaultParaPr();
-                if (!oDefaultParaPr || !oDefaultParaPr.Copy)
-                    return;
-
-                var oNewParaPr = oDefaultParaPr.Copy();
-                if (!oNewParaPr.Spacing)
-                    oNewParaPr.Spacing = new AscWord.ParaSpacing();
-                oNewParaPr.Spacing.Line     = 1;
-                oNewParaPr.Spacing.LineRule = Asc.linerule_Auto;
+                if (bAction)
+                    oLogicDocument.StartAction(AscDFH.historydescription_Document_SetParagraphLineSpacing);
 
                 oStyles.Set_DefaultParaPr(oNewParaPr);
 
@@ -378,12 +367,6 @@ define([], function () { 'use strict';
                 var arrParagraphs = oLogicDocument.GetAllParagraphs ? oLogicDocument.GetAllParagraphs({All : true}) : null;
                 if (arrParagraphs)
                 {
-                    // 公文版心预设：段落上可能已有用户手动设置的直接行距（优先级高于默认值），
-                    // 只改默认值无法覆盖。因此预设每次都强制把各段落直接行距改为单倍，保留段前/段后。
-                    var bAction = !!(bForceAll && oLogicDocument.StartAction && oLogicDocument.FinalizeAction);
-                    if (bAction)
-                        oLogicDocument.StartAction(AscDFH.historydescription_Document_SetParagraphLineSpacing);
-
                     for (var i = 0; i < arrParagraphs.length; ++i)
                     {
                         var oParagraph = arrParagraphs[i];
@@ -401,9 +384,6 @@ define([], function () { 'use strict';
                         if (oParagraph.Recalc_RunsCompiledPr)
                             oParagraph.Recalc_RunsCompiledPr();
                     }
-
-                    if (bAction)
-                        oLogicDocument.FinalizeAction();
                 }
 
                 if (oLogicDocument.Recalculate)
@@ -412,6 +392,13 @@ define([], function () { 'use strict';
                     oLogicDocument.UpdateInterface();
             }
             catch (e) {}
+            finally
+            {
+                if (bAction)
+                {
+                    try { oLogicDocument.FinalizeAction(); } catch (e) {}
+                }
+            }
         },
 
         applyOfficialDocumentPreset: function() {

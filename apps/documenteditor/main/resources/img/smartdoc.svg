@@ -1,7 +1,19 @@
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M6 2.75H14.5L19 7.25V21.25H6V2.75Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M14.5 2.75V7.5H19" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M9 11.5H16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M9 14.5H13.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M16.9 14.6L17.7 16.3L19.5 16.5L18.2 17.7L18.55 19.45L16.9 18.6L15.25 19.45L15.6 17.7L14.3 16.5L16.1 16.3L16.9 14.6Z" fill="currentColor"/>
+<svg width="96" height="96" viewBox="110 90 915 915" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#444" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 文档主体：更小圆角 -->
+    <path d="M704 128H350Q245 128 220 220Q210 260 210 310V714Q210 804 245 850Q280 896 350 896H620"/>
+    <!-- 右上部分 -->
+    <path d="M704 128Q875 128 875 299V570"/>
+    <!-- 文档内容线条 -->
+    <path d="M345 361H646"/>
+    <path d="M345 550H517"/>
+    <!-- AI 星光：紫色渐变 -->
+    <path stroke="url(#aiGradient)" stroke-width="30" d="M812 704L825 755C834 790 861 817 896 826L947 839L896 852C861 861 834 888 825 923L812 974L799 923C790 888 763 861 728 852L677 839L728 826C763 817 790 790 799 755Z"/>
+  </g>
 </svg>

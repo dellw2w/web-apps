@@ -897,18 +897,6 @@ define([
                     this.mnuNumbersPicker = clone(this.mnuMarkersPicker);
                     this.mnuMultilevelPicker = clone(this.mnuMarkersPicker);
 
-                    this.btnOfficialElements = new Common.UI.Button({
-                        id: 'tlbtn-official-elements',
-                        cls: 'btn-toolbar x-huge icon-top',
-                        iconCls: 'toolbar__icon btn-chinese-layout',
-                        lock: [_set.viewFormMode, _set.disableOnStart],
-                        caption: '公文要素',
-                        dataHint: '1',
-                        dataHintDirection: 'bottom',
-                        dataHintOffset: 'small'
-                    });
-                    this.paragraphControls.push(this.btnOfficialElements);
-
                     // 智能公文：入口按钮（开始面板）与退出按钮（智能公文面板）
                     this.btnSmartDoc = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc',
@@ -934,12 +922,13 @@ define([
                     });
                     this.toolbarControls.push(this.btnSmartDocExit);
 
-                    // 智能公文：AI 伴写
+                    // 智能公文：AI 写作
                     this.btnSmartDocAi = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-ai',
                         cls: 'btn-toolbar x-huge icon-top',
                         iconImg: 'resources/img/ai-write.svg',
-                        caption: 'AI 伴写',
+                        // 用不换行空格，避免大按钮把标题拆成两行
+                        caption: 'AI\u00A0写作',
                         lock: [_set.viewFormMode, _set.disableOnStart],
                         dataHint: '1',
                         dataHintDirection: 'bottom',
@@ -951,8 +940,9 @@ define([
                     this.btnSmartDocComplete = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-complete',
                         cls: 'btn-toolbar x-huge icon-top',
-                        iconImg: 'resources/img/ai-write.svg',
+                        iconImg: 'resources/img/ai-complete.svg',
                         caption: '智能补全',
+                        hint: 'AI 识别上下文，适时续写内容，助你文思泉涌！',
                         enableToggle: true,
                         lock: [_set.viewFormMode, _set.disableOnStart],
                         dataHint: '1',
@@ -961,11 +951,24 @@ define([
                     });
                     this.toolbarControls.push(this.btnSmartDocComplete);
 
+                    // AI 全局设置：模型服务与代理地址
+                    this.btnSmartDocSettings = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-settings',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/ai-settings.svg',
+                        // 用不换行空格，避免大按钮把标题拆成两行
+                        caption: 'AI\u00A0设置',
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocSettings);
+
                     // 智能公文：公文设置组
                     this.btnSmartDocPageNum = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-pagenum',
                         cls: 'btn-toolbar x-huge icon-top',
-                        iconCls: 'toolbar__icon btn-pagenum',
+                        iconImg: 'resources/img/page-number.svg',
                         caption: '公文页码',
                         lock: [_set.viewFormMode, _set.disableOnStart],
                         dataHint: '1',
@@ -977,7 +980,7 @@ define([
                     this.btnSmartDocLayout = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-layout',
                         cls: 'btn-toolbar x-huge icon-top',
-                        iconCls: 'toolbar__icon btn-chinese-layout',
+                        iconImg: 'resources/img/chinese-layout.svg',
                         caption: '公文版式',
                         lock: [_set.viewFormMode, _set.disableOnStart],
                         dataHint: '1',
@@ -989,7 +992,7 @@ define([
                     this.btnSmartDocElements = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-elements',
                         cls: 'btn-toolbar x-huge icon-top',
-                        iconImg: 'resources/img/file-template.svg',
+                        iconImg: 'resources/img/official-elements.svg',
                         caption: '公文要素',
                         lock: [_set.viewFormMode, _set.disableOnStart],
                         dataHint: '1',
@@ -1001,7 +1004,7 @@ define([
                     this.btnSmartDocTemplate = new Common.UI.Button({
                         id: 'id-toolbar-btn-smartdoc-template',
                         cls: 'btn-toolbar x-huge icon-top',
-                        iconImg: 'resources/img/doc-template.svg',
+                        iconImg: 'resources/img/use-template.svg',
                         caption: '使用模板',
                         lock: [_set.viewFormMode, _set.disableOnStart],
                         dataHint: '1',
@@ -1021,6 +1024,20 @@ define([
                         dataHintOffset: 'small'
                     });
                     this.toolbarControls.push(this.btnSmartDocWords);
+
+                    // 公文校对：规则版检查标点、序号、数字、日期、重复字词与版式
+                    this.btnSmartDocProofread = new Common.UI.Button({
+                        id: 'id-toolbar-btn-smartdoc-proofread',
+                        cls: 'btn-toolbar x-huge icon-top',
+                        iconImg: 'resources/img/proofread.svg',
+                        caption: '公文校对',
+                        enableToggle: true,
+                        lock: [_set.viewFormMode, _set.disableOnStart],
+                        dataHint: '1',
+                        dataHintDirection: 'bottom',
+                        dataHintOffset: 'small'
+                    });
+                    this.toolbarControls.push(this.btnSmartDocProofread);
 
                     this.btnInsertTable = new Common.UI.Button({
                         id: 'tlbtn-inserttable',
@@ -2432,16 +2449,17 @@ define([
                 _injectComponent('#slot-btn-numbering', this.btnNumbers);
                 _injectComponent('#slot-btn-multilevels', this.btnMultilevels);
                 _injectComponent('#slot-btn-instable', this.btnInsertTable);
-                _injectComponent('#slot-btn-official-elements', this.btnOfficialElements);
                 _injectComponent('#slot-btn-smartdoc', this.btnSmartDoc);
                 _injectComponent('#slot-btn-smartdoc-exit', this.btnSmartDocExit);
                 _injectComponent('#slot-btn-smartdoc-ai', this.btnSmartDocAi);
                 _injectComponent('#slot-btn-smartdoc-complete', this.btnSmartDocComplete);
+                _injectComponent('#slot-btn-smartdoc-settings', this.btnSmartDocSettings);
                 _injectComponent('#slot-btn-smartdoc-pagenum', this.btnSmartDocPageNum);
                 _injectComponent('#slot-btn-smartdoc-layout', this.btnSmartDocLayout);
                 _injectComponent('#slot-btn-smartdoc-elements', this.btnSmartDocElements);
                 _injectComponent('#slot-btn-smartdoc-template', this.btnSmartDocTemplate);
                 _injectComponent('#slot-btn-smartdoc-words', this.btnSmartDocWords);
+                _injectComponent('#slot-btn-smartdoc-proofread', this.btnSmartDocProofread);
                 _injectComponent('#slot-btn-inschart', this.btnInsertChart);
                 _injectComponent('#slot-btn-instext', this.btnInsertText);
                 _injectComponent('#slot-btn-instextart', this.btnInsertTextArt);
@@ -2879,7 +2897,9 @@ define([
             },
 
             updateHints: function() {
-                this.btnSmartDocComplete.updateHint(['智能补全', 'AI 识别上下文，适时续写下一句，自然延续写作思路']);
+                // 单按钮的 hint 传数组时只会显示第一项，这里直接使用完整描述
+                this.btnSmartDocComplete.updateHint('AI 识别上下文，适时续写内容，助你文思泉涌！');
+                this.btnSmartDocProofread.updateHint(['公文校对', '内容校对：检查标点、错别字、序号、数字、日期与重复字词']);
                 this.btnStrikeout.updateHint(this.textStrikeout);
                 this.btnHighlightColor.updateHint(this.tipHighlightColor);
                 this.btnFontColor.updateHint(this.tipFontColor);

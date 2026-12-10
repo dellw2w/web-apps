@@ -104,15 +104,17 @@
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-template"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-elements"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-words"></span>
-                </div>
-                <div class="separator long"></div>
-                <div class="group">
-                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-exit"></span>
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-proofread"></span>
                 </div>
                 <div class="separator long"></div>
                 <div class="group" id="smartdoc-ai-group">
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-ai"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-smartdoc-complete"></span>
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-settings"></span>
+                </div>
+                <div class="separator long"></div>
+                <div class="group">
+                    <span class="btn-slot text x-huge" id="slot-btn-smartdoc-exit"></span>
                 </div>
             </section>
             <section class="panel" data-tab="ins" role="tabpanel" aria-labelledby="ins">
@@ -130,7 +132,6 @@
                     <span class="btn-slot text x-huge" id="slot-btn-insshape"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-inssmartart"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-inschart"></span>
-                    <span class="btn-slot text x-huge" id="slot-btn-official-elements"></span>
                 </div>
                 <div class="separator long"></div>
                 <div class="group">

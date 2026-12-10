@@ -299,3 +299,511 @@ label {
         }
     }
 }
+
+//------------------------------------------------------------------------------
+// 选区快捷设置浮动框
+//------------------------------------------------------------------------------
+#de-quick-format-toolbar {
+    position: fixed;
+    // 高于顶部工具栏（1001）与其标签页（1004），保证浮框下拉可延伸到工具栏上方
+    z-index: 1010;
+    display: none;
+    padding: 3px 5px;
+    background: var(--sk-background-toolbar-controls, #ffffff);
+    border: 1px solid var(--sk-border-toolbar, #d8d8d8);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    white-space: nowrap;
+    line-height: normal;
+
+    .de-qf-row {
+        display: flex;
+        align-items: center;
+    }
+
+    .de-qf-row + .de-qf-row {
+        margin-top: 3px;
+    }
+
+    .de-qf-slot {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .de-qf-font {
+        // 108px 使第一行右侧图标与第二行对齐按钮按列重合（整体步距 28px）
+        width: 108px;
+    }
+
+    .de-qf-size {
+        width: 64px;
+        margin-left: 4px;
+    }
+
+    .de-qf-sep {
+        width: 1px;
+        height: 18px;
+        margin: 0 3px;
+        background: var(--sk-border-toolbar, #e4e4e4);
+    }
+
+    .btn-toolbar.de-qf-btn {
+        width: 26px;
+        height: 26px;
+        margin: 0 1px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        border-radius: 3px;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        &.active {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .toolbar__icon {
+            margin: 3px auto;
+        }
+
+        svg.icon {
+            display: block;
+            width: 16px;
+            height: 16px;
+            margin: 5px auto;
+        }
+    }
+
+    // 分散对齐为内联 SVG，需与位图对齐图标的基线保持一致
+    #de-qf-align-distribute .icon {
+        position: relative;
+        top: 2px;
+    }
+
+    // 颜色按钮需容纳图标和右侧内联箭头，避免箭头与分隔线重合
+    #de-qf-color .btn-toolbar.de-qf-btn {
+        width: 34px;
+
+        .inner-box-caret {
+            // 收紧箭头两侧留白，使箭头完整落在按钮边界内
+            padding: 0 3px;
+        }
+    }
+
+    // 行距按钮与其它 26px 图标等宽，箭头改为绝对定位，保证上下两行右侧图标列对齐
+    #de-qf-linespace .btn-toolbar.de-qf-btn {
+        position: relative;
+        // 覆盖 .btn-group > .dropdown-toggle 的 min-width: 28px
+        width: 26px;
+        min-width: 26px;
+
+        // 左侧行距图标相对按钮左移，拉开与右侧箭头的间距
+        .toolbar__icon {
+            position: relative;
+            left: -3px;
+        }
+
+        .inner-box-caret {
+            position: absolute;
+            // 留出 2px，让箭头完整落在按钮的悬停底色内
+            right: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 0;
+        }
+    }
+
+    .input-group {
+        margin-bottom: 0;
+    }
+
+    .form-control {
+        height: 24px;
+        padding: 2px 6px;
+        font-size: 12px;
+    }
+
+    .dropdown-toggle {
+        height: 24px;
+        padding: 0 6px;
+    }
+
+    // AI 指令行：输入需求或使用预设指令处理选中文字
+    .de-qf-ai {
+        margin-top: 3px;
+        padding-top: 4px;
+        border-top: 1px solid var(--sk-border-toolbar, #e4e4e4);
+    }
+
+    .de-qf-ai-line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        // 与两行格式工具栏的自然宽度（379px）一致：浮框收紧后内容正好占满，
+        // AI 输入框由 flex 自适应缩短，不再单独撑宽浮框
+        width: 379px;
+    }
+
+    .de-qf-ai-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+    }
+
+    .de-qf-ai-input {
+        flex: 1;
+        min-width: 60px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        font-size: 12px;
+        color: var(--text-normal, #333c47);
+
+        &::placeholder {
+            color: #b3b9c2;
+        }
+    }
+
+    .de-qf-ai-actions {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+    }
+
+    .de-qf-ai-send {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #1f2329;
+        cursor: pointer;
+
+        &.show {
+            display: inline-flex;
+        }
+
+        &:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+    }
+
+    .de-qf-chip {
+        height: 22px;
+        padding: 0 10px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        background: rgba(0, 0, 0, 0.05);
+        font-size: 12px;
+        color: var(--text-normal, #333c47);
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.09);
+        }
+
+        &:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+    }
+
+    .de-qf-ai-more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 11px;
+        background: rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.09);
+        }
+
+        &:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+    }
+
+    .de-qf-ai-more-menu {
+        position: absolute;
+        top: 28px;
+        right: 0;
+        z-index: 20;
+        display: none;
+        padding: 4px;
+        background: #fff;
+        border: 1px solid var(--sk-border-toolbar, #e3e6ea);
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        white-space: nowrap;
+
+        &.show {
+            display: block;
+        }
+
+        .de-qf-chip {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border-radius: 4px;
+            background: transparent;
+
+            & + .de-qf-chip {
+                margin-top: 2px;
+            }
+
+            &:hover {
+                background: rgba(0, 0, 0, 0.06);
+            }
+        }
+    }
+
+    .de-qf-ai-status {
+        margin-top: 4px;
+        font-size: 11px;
+        line-height: 16px;
+        color: #9aa1ab;
+
+        &.err {
+            color: #c0392b;
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+// 智能补全：灰字末尾的操作提示条（Tab 接受 / Alt+↓ 换一个 / ✕ 忽略）
+//------------------------------------------------------------------------------
+#de-ai-complete-hint {
+    position: fixed;
+    z-index: 1009;
+    display: none;
+    align-items: center;
+    height: 30px;
+    padding: 0 4px;
+    background: #ffffff;
+    border: 1px solid #e3e6ea;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    font-size: 12px;
+    line-height: normal;
+    color: #333c47;
+    white-space: nowrap;
+    user-select: none;
+
+    &.de-ac-show {
+        display: flex;
+    }
+
+    .de-ac-hint-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 24px;
+        padding: 0 7px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        font-size: 12px;
+        color: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        svg {
+            display: block;
+            flex: 0 0 auto;
+        }
+    }
+
+    .de-ac-hint-sep {
+        width: 1px;
+        height: 16px;
+        margin: 0 2px;
+        background: #e8ebef;
+    }
+
+    .de-ac-hint-close {
+        padding: 0 6px;
+        color: #6b7280;
+    }
+}
+
+//------------------------------------------------------------------------------
+// AI 指令对比预览卡：原文 / 建议，对比后再替换
+//------------------------------------------------------------------------------
+#de-ai-diff-preview {
+    position: fixed;
+    z-index: 1015;
+    display: none;
+    flex-direction: column;
+    max-height: 50vh;
+    background: #ffffff;
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+    line-height: normal;
+    color: #333c47;
+
+    &.show {
+        display: flex;
+    }
+
+    .dp-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        border-bottom: 1px solid #eef0f3;
+    }
+
+    .dp-title {
+        font-weight: 600;
+    }
+
+    .dp-sub {
+        font-size: 12px;
+        color: #8a919c;
+    }
+
+    .dp-close {
+        margin-left: auto;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        font-size: 18px;
+        line-height: 22px;
+        color: #8a919c;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.06);
+            color: #333c47;
+        }
+    }
+
+    .dp-body {
+        display: flex;
+        gap: 10px;
+        flex: 1 1 auto;
+        min-height: 90px;
+        padding: 10px 12px;
+        overflow: hidden;
+    }
+
+    .dp-col {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .dp-col-title {
+        flex: 0 0 auto;
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: #8a919c;
+    }
+
+    .dp-text {
+        flex: 1 1 auto;
+        max-height: 240px;
+        min-height: 60px;
+        padding: 8px 10px;
+        overflow: auto;
+        background: #f7f8fa;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        line-height: 1.6;
+
+        .del {
+            background: #fdecec;
+            border-radius: 2px;
+            color: #b42318;
+            text-decoration: line-through;
+        }
+
+        .ins {
+            background: #e6f7ec;
+            border-radius: 2px;
+            color: #18794e;
+        }
+    }
+
+    .dp-foot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border-top: 1px solid #eef0f3;
+    }
+
+    .dp-status {
+        margin-right: auto;
+        font-size: 12px;
+        color: #8a919c;
+    }
+
+    .dp-btn {
+        height: 28px;
+        padding: 0 12px;
+        border: 1px solid #e3e6ea;
+        border-radius: 6px;
+        background: #ffffff;
+        font-size: 12px;
+        color: #333c47;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        &.primary {
+            background: #1f2329;
+            border-color: #1f2329;
+            color: #ffffff;
+
+            &:hover {
+                background: #333941;
+            }
+        }
+    }
+}

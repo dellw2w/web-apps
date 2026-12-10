@@ -41,8 +41,40 @@
  *
  */
 
-define([], function () {
+define([
+    'documenteditor/main/app/view/AiClient',
+    'documenteditor/main/app/view/AiDiffPreview'
+], function (AiClient, AiDiffPreview) {
     'use strict';
+
+    // 续写结果如果原样带出了上文，截掉开头重复的部分
+    function stripEchoedOriginal(text, original) {
+        var result = String(null === text || undefined === text ? '' : text).replace(/^\s+/, '');
+        var source = String(null === original || undefined === original ? '' : original).replace(/^\s+/, '');
+        if (!result || !source)
+            return result;
+
+        if (0 === result.indexOf(source))
+            return result.slice(source.length).replace(/^\s+/, '');
+
+        // 忽略空白差异：按非空白字符数对齐后再比对
+        var sourceCount = source.replace(/\s/g, '').length;
+        if (!sourceCount)
+            return result;
+
+        var matched = 0;
+        var index = 0;
+        for (; index < result.length && matched < sourceCount; ++index) {
+            if (!/\s/.test(result.charAt(index)))
+                ++matched;
+        }
+
+        var head = result.slice(0, index).replace(/\s/g, '');
+        if (head === source.replace(/\s/g, ''))
+            return result.slice(index).replace(/^\s+/, '');
+
+        return result;
+    }
 
     if (window.DE && window.DE.Controllers && window.DE.Controllers.DocumentHolder) {
         let dh = window.DE.Controllers.DocumentHolder.prototype;
@@ -106,6 +138,13 @@ define([], function () {
                     this.api.asc_SetMathInputType(Common.localStorage.getBool("de-equation-input-latex") ? Asc.c_oAscMathInputType.LaTeX : Asc.c_oAscMathInputType.Unicode);
                     this.api.asc_registerCallback('asc_onSingleChartSelectionChanged',  _.bind(this.onSingleChartSelectionChanged, this));
                     this.api.asc_registerCallback('asc_onHorRuleDblClick',             _.bind(this.onHLAdvanced, this));
+
+                    // 选区快捷设置浮动框：光标移动、选区取消、右键菜单时隐藏
+                    this.api.asc_registerCallback('asc_onCursorMove',                   _.bind(this.hideTextSelectionToolbar, this));
+                    this.api.asc_registerCallback('asc_onSelectionCancel',              _.bind(this.hideTextSelectionToolbar, this));
+                    this.api.asc_registerCallback('asc_onContextMenu',                  _.bind(this.hideTextSelectionToolbar, this));
+                    this.api.asc_registerCallback('asc_onPaintFormatChanged',          _.bind(this.onQuickCopyStyleChange, this));
+                    this.initTextSelectionToolbarEvents();
                 }
                 this.api.asc_registerCallback('asc_onShowForeignCursorLabel',       _.bind(this.onShowForeignCursorLabel, this));
                 this.api.asc_registerCallback('asc_onHideForeignCursorLabel',       _.bind(this.onHideForeignCursorLabel, this));
@@ -3186,6 +3225,1314 @@ define([], function () {
             if (data && data.length>0 && this.documentHolder && this.documentHolder.currentMenu && this.documentHolder.currentMenu.isVisible()){
                 this.documentHolder.updateCustomItems(this.documentHolder.currentMenu, data);
             }
+        };
+
+        //------------------------------------------------------------------------------
+        // 选区快捷设置浮动框：选中文本松开鼠标后，在选区上方显示常用格式控件
+        //------------------------------------------------------------------------------
+        dh.initTextSelectionToolbarEvents = function() {
+            if (this._qfEventsInited)
+                return;
+            this._qfEventsInited = true;
+
+            var me = this;
+            // 滚动条属于编辑器容器，但不是正文区；在滚动条上按下/抬起不应触发选区浮框
+            var isScrollbarTarget = function(target) {
+                return !!$(target).closest('#id_vertical_scroll, #id_horizontal_scroll, #id_panel_right, #id_horscrollpanel').length;
+            };
+            // 对比卡还在时，只收起贴着选区的小浮框，保留底部对比卡
+            var hidePanelForPreview = function() {
+                if (me._qfPanel && me._qfPanel.is(':visible'))
+                    me._qfPanel.hide();
+            };
+            this._qfOnDocumentMouseDown = function(e) {
+                if ($(e.target).closest('#de-quick-format-toolbar, .dropdown-menu, #de-ai-diff-preview').length)
+                    return;
+                if (isScrollbarTarget(e.target)) {
+                    if (me._qfAiPreview && me._qfAiPreview.isVisible())
+                        hidePanelForPreview();
+                    else
+                        me.hideTextSelectionToolbar();
+                    return;
+                }
+                if ($(e.target).closest('#editor_sdk').length > 0 &&
+                    undefined !== e.clientX && undefined !== e.clientY) {
+                    me._qfPressX = e.clientX;
+                    me._qfPressY = e.clientY;
+                    // 记录本次按下是否带 Shift：Shift+点击/拖动时按下点即抬起点，
+                    // 无法用按下-抬起位移判断方向，需要改用抬起点相对选区的位置判断
+                    me._qfShiftGesture = !!e.shiftKey;
+                }
+                me.hideTextSelectionToolbar();
+            };
+            this._qfOnDocumentMouseUp = function(e) {
+                if (!me.api || !me.mode || !me.mode.isEdit)
+                    return;
+                if (e && undefined !== e.button && 0 !== e.button)
+                    return;
+                if ($(e.target).closest('#de-quick-format-toolbar, .dropdown-menu, #de-ai-diff-preview').length)
+                    return;
+                if (isScrollbarTarget(e.target)) {
+                    clearTimeout(me._qfShowTimer);
+                    if (me._qfAiPreview && me._qfAiPreview.isVisible())
+                        hidePanelForPreview();
+                    else
+                        me.hideTextSelectionToolbar();
+                    return;
+                }
+                if ($(e.target).closest('#editor_sdk').length < 1)
+                    return;
+                if (undefined !== e.clientX && undefined !== e.clientY) {
+                    me._qfReleaseX = e.clientX;
+                    me._qfReleaseY = e.clientY;
+                }
+                clearTimeout(me._qfShowTimer);
+                me._qfShowTimer = setTimeout(function() {
+                    me.showTextSelectionToolbar();
+                }, 60);
+            };
+            this._qfOnDocumentKeyDown = function(e) {
+                if (e && e.target && $(e.target).closest('#de-quick-format-toolbar, .dropdown-menu, #de-ai-diff-preview').length)
+                    return;
+                var key = e.key || '';
+                if (key === 'Shift' || key === 'Control' || key === 'Alt' || key === 'Meta' || key === 'CapsLock')
+                    return;
+                me.hideTextSelectionToolbar();
+            };
+            this._qfOnDocumentScroll = function(e) {
+                if (e && e.target) {
+                    if ($(e.target).closest('#de-quick-format-toolbar, .dropdown-menu, #de-ai-diff-preview').length)
+                        return;
+                    // Chrome/Edge 下 SDK 的隐藏输入框（textarea#area_id）会随光标定位触发 scroll，
+                    // 并非用户滚动文档，不能据此隐藏浮框或清除待显示定时器
+                    var tagName = e.target.tagName;
+                    if (tagName === 'TEXTAREA' || tagName === 'INPUT')
+                        return;
+                }
+
+                // 滚动只是查看上下文时，不要丢掉还没应用的 AI 对比结果。
+                // 只收起贴着选区的小浮框，底部对比卡保持不动。
+                var type = e && e.type;
+                var keepPreview = (type === 'wheel' || type === 'scroll') &&
+                    me._qfAiPreview && me._qfAiPreview.isVisible();
+
+                if (keepPreview) {
+                    hidePanelForPreview();
+                    return;
+                }
+
+                me.hideTextSelectionToolbar();
+            };
+
+            document.addEventListener('mousedown', this._qfOnDocumentMouseDown, true);
+            document.addEventListener('pointerdown', this._qfOnDocumentMouseDown, true);
+            document.addEventListener('mouseup', this._qfOnDocumentMouseUp, true);
+            document.addEventListener('pointerup', this._qfOnDocumentMouseUp, true);
+            document.addEventListener('keydown', this._qfOnDocumentKeyDown, true);
+            document.addEventListener('scroll', this._qfOnDocumentScroll, true);
+            document.addEventListener('wheel', this._qfOnDocumentScroll, true);
+            window.addEventListener('resize', this._qfOnDocumentScroll);
+            window.addEventListener('blur', this._qfOnDocumentScroll);
+        };
+
+        dh.getQuickFontSizeData = function() {
+            var result = [];
+            try {
+                var controller = this.getApplication().getController('Toolbar');
+                var view = controller && controller.toolbar;
+                if (view && view._fontSizeChinese && view._fontSizeChinese.length)
+                    result = result.concat(view._fontSizeChinese);
+                if (view && view._fontSizeWestern && view._fontSizeWestern.length)
+                    result = result.concat(view._fontSizeWestern);
+            } catch (e) {
+            }
+
+            if (!result.length) {
+                result = [
+                    {value: '42_str', displayValue: '初号'},
+                    {value: '36_str', displayValue: '小初'},
+                    {value: '26_str', displayValue: '一号'},
+                    {value: '24_str', displayValue: '小一'},
+                    {value: '22_str', displayValue: '二号'},
+                    {value: '18_str', displayValue: '小二'},
+                    {value: '16_str', displayValue: '三号'},
+                    {value: '15_str', displayValue: '小三'},
+                    {value: '14_str', displayValue: '四号'},
+                    {value: '12_str', displayValue: '小四'},
+                    {value: '10.5_str', displayValue: '五号'},
+                    {value: '9_str', displayValue: '小五'},
+                    {value: 8, displayValue: '8'},
+                    {value: 9, displayValue: '9'},
+                    {value: 10, displayValue: '10'},
+                    {value: 11, displayValue: '11'},
+                    {value: 12, displayValue: '12'},
+                    {value: 14, displayValue: '14'},
+                    {value: 16, displayValue: '16'},
+                    {value: 18, displayValue: '18'},
+                    {value: 20, displayValue: '20'},
+                    {value: 24, displayValue: '24'},
+                    {value: 36, displayValue: '36'}
+                ];
+            }
+            return result;
+        };
+
+        dh.initTextSelectionToolbar = function() {
+            if (this._qfPanel)
+                return;
+
+            var me = this;
+            var getMenuLimit = function($menu) {
+                if (!$menu || !$menu.length)
+                    return 0;
+                var maxH = window.getComputedStyle($menu[0]).maxHeight;
+                return (maxH && maxH !== 'none') ? parseFloat(maxH) : 0;
+            };
+            var $panel = $(
+                '<div id="de-quick-format-toolbar" class="de-quick-format">' +
+                    '<div class="de-qf-row">' +
+                        '<div class="de-qf-slot" id="de-qf-copy"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-cut"></div>' +
+                        '<div class="de-qf-sep"></div>' +
+                        '<div class="de-qf-slot de-qf-font" id="de-qf-font"></div>' +
+                        '<div class="de-qf-slot de-qf-size" id="de-qf-size"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-incfont"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-decfont"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-decoffset"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-incoffset"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-linespace"></div>' +
+                    '</div>' +
+                    '<div class="de-qf-row">' +
+                        '<div class="de-qf-slot" id="de-qf-paste"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-copystyle"></div>' +
+                        '<div class="de-qf-sep"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-bold"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-italic"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-underline"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-strikeout"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-color"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-clearstyle"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-align-left"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-align-center"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-align-right"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-align-just"></div>' +
+                        '<div class="de-qf-slot" id="de-qf-align-distribute"></div>' +
+                    '</div>' +
+                    '<div class="de-qf-ai">' +
+                        '<div class="de-qf-ai-line">' +
+                            '<span class="de-qf-ai-logo" aria-hidden="true">' +
+                                '<svg viewBox="0 0 24 24" width="16" height="16" fill="none">' +
+                                    '<path d="M11 2.5l1.9 5.6L18.5 10l-5.6 1.9L11 17.5l-1.9-5.6L3.5 10l5.6-1.9L11 2.5z" fill="#7b61ff"/>' +
+                                    '<path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z" fill="#4f9cf9"/>' +
+                                '</svg>' +
+                            '</span>' +
+                            '<input id="de-qf-ai-input" class="de-qf-ai-input" placeholder="输入要求或提问" spellcheck="false" autocomplete="off">' +
+                            '<div class="de-qf-ai-actions">' +
+                                '<button type="button" class="de-qf-chip" data-cmd="translate">翻译</button>' +
+                                '<button type="button" class="de-qf-chip" data-cmd="polish">润色</button>' +
+                                '<button type="button" class="de-qf-chip" data-cmd="continue">续写</button>' +
+                                '<button type="button" class="de-qf-ai-more" id="de-qf-ai-more" title="更多">' +
+                                    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none">' +
+                                        '<circle cx="5" cy="12" r="1.6" fill="#555f6b"/><circle cx="12" cy="12" r="1.6" fill="#555f6b"/><circle cx="19" cy="12" r="1.6" fill="#555f6b"/>' +
+                                    '</svg>' +
+                                '</button>' +
+                                '<div class="de-qf-ai-more-menu" id="de-qf-ai-more-menu">' +
+                                    '<button type="button" class="de-qf-chip" data-cmd="rewrite">改写优化</button>' +
+                                    '<button type="button" class="de-qf-chip" data-cmd="check">内容检查</button>' +
+                                '</div>' +
+                            '</div>' +
+                            '<button id="de-qf-ai-send" class="de-qf-ai-send" type="button" title="发送">' +
+                                '<svg viewBox="0 0 24 24" width="14" height="14" fill="none">' +
+                                    '<path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>' +
+                        '<div class="de-qf-ai-status" id="de-qf-ai-status"></div>' +
+                    '</div>' +
+                '</div>'
+            );
+            $(document.body).append($panel);
+            this._qfPanel = $panel;
+            var makeButton = function(slot, id, icon, toggle, group) {
+                var isSvg = /^svgicon\s/.test(icon);
+                var btn = new Common.UI.Button({
+                    id: id,
+                    cls: 'btn-toolbar de-qf-btn',
+                    iconCls: isSvg ? icon : ('toolbar__icon ' + icon),
+                    enableToggle: !!toggle,
+                    toggleGroup: group
+                });
+                Common.Utils.injectComponent($panel.find(slot), btn);
+                return btn;
+            };
+
+            // 左侧剪贴板与格式刷
+            this._qfCopy = makeButton('#de-qf-copy', 'de-qf-btn-copy', 'btn-copy');
+            this._qfCut = makeButton('#de-qf-cut', 'de-qf-btn-cut', 'btn-cut');
+            this._qfPaste = makeButton('#de-qf-paste', 'de-qf-btn-paste', 'btn-paste');
+            this._qfCopyStyle = makeButton('#de-qf-copystyle', 'de-qf-btn-copystyle', 'svgicon svg-icon-format-painter', true);
+
+            this._qfCopy.on('click', function() {
+                if (me.api)
+                    me.api.Copy();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfCut.on('click', function() {
+                if (me.api)
+                    me.api.Cut();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfPaste.on('click', function() {
+                if (me.api)
+                    me.api.Paste();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfCopyStyle.on('click', function(btn) {
+                if (me.api)
+                    me.api.SetPaintFormat(btn.pressed ? 1 : 0);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+
+            this._qfFontName = new Common.UI.ComboBoxFonts({
+                cls: 'input-group-nr',
+                menuCls: 'scrollable-menu',
+                menuStyle: 'min-width: 325px;',
+                store: new Common.Collections.Fonts()
+            });
+            Common.Utils.injectComponent($panel.find('#de-qf-font'), this._qfFontName);
+            this._qfFontName._qfMenuMaxHeight = getMenuLimit(this._qfFontName.cmpEl.find('ul.dropdown-menu'));
+
+            // 复用主工具栏已加载的字体数据与缩略图，否则浮框字体列表为空、无法展开
+            var mainFontCombo = null;
+            try {
+                var toolbarView = this.getApplication().getController('Toolbar').toolbar;
+                mainFontCombo = toolbarView && toolbarView.cmbFontName;
+            } catch (e) {
+                mainFontCombo = null;
+            }
+            if (mainFontCombo && mainFontCombo.store && mainFontCombo.store.length) {
+                var qfFontStore = new Common.Collections.Fonts();
+                qfFontStore.add(mainFontCombo.store.toJSON().filter(function(font) {
+                    return !font.cloneid;
+                }));
+                this._qfFontName.fillFonts(qfFontStore);
+            }
+
+            this._qfFontName.on('selected', function(combo, record) {
+                if (me.api && record) {
+                    // 西文字体只应用到 Ascii/HAnsi 槽位，汉字继续使用原来的东亚字体
+                    if (Common.Utils.isCJKFontName(record.name))
+                        me.api.put_TextPrFontName(record.name);
+                    else
+                        me.api.put_TextPrFontNameLatin(record.name);
+                }
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfFontName.on('show:after', function(combo) {
+                me.positionQuickMenu(combo.cmpEl.find('ul.dropdown-menu'), '#de-qf-font', combo._qfMenuMaxHeight);
+            });
+
+            this._qfFontSize = new Common.UI.ComboBox({
+                cls: 'input-group-nr',
+                menuCls: 'scrollable-menu',
+                menuStyle: 'min-width: 70px;max-height: 380px;'
+            });
+            // 必须先渲染再 setData：setData 内部 onResetItems 会用 cmpEl 定位菜单，
+            // 未渲染时作用域会变成整个 document，导致其他下拉菜单被错误初始化
+            Common.Utils.injectComponent($panel.find('#de-qf-size'), this._qfFontSize);
+            this._qfFontSize._qfMenuMaxHeight = getMenuLimit(this._qfFontSize.cmpEl.find('ul.dropdown-menu'));
+            this._qfFontSize.setData(this.getQuickFontSizeData());
+            this._qfFontSize.on('selected', function(combo, record) {
+                var nSize = record ? parseFloat(record.value) : 0;
+                if (me.api && nSize > 0)
+                    me.api.put_TextPrFontSize(nSize);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfFontSize.on('show:after', function(combo) {
+                me.positionQuickMenu(combo.cmpEl.find('ul.dropdown-menu'), '#de-qf-size', combo._qfMenuMaxHeight);
+            });
+
+            this._qfIncFont = makeButton('#de-qf-incfont', 'de-qf-btn-incfont', 'btn-incfont');
+            this._qfDecFont = makeButton('#de-qf-decfont', 'de-qf-btn-decfont', 'btn-decfont');
+            this._qfDecOffset = makeButton('#de-qf-decoffset', 'de-qf-btn-decoffset', 'btn-decoffset');
+            this._qfIncOffset = makeButton('#de-qf-incoffset', 'de-qf-btn-incoffset', 'btn-incoffset');
+            this._qfBold = makeButton('#de-qf-bold', 'de-qf-btn-bold', 'btn-bold', true);
+            this._qfItalic = makeButton('#de-qf-italic', 'de-qf-btn-italic', 'btn-italic', true);
+            this._qfUnderline = makeButton('#de-qf-underline', 'de-qf-btn-underline', 'btn-underline', true);
+            this._qfStrikeout = makeButton('#de-qf-strikeout', 'de-qf-btn-strikeout', 'btn-strikeout', true);
+            this._qfClearStyle = makeButton('#de-qf-clearstyle', 'de-qf-btn-clearstyle', 'btn-clearstyle');
+
+            this._qfIncFont.on('click', function() {
+                if (me.api)
+                    me.api.FontSizeIn();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfDecFont.on('click', function() {
+                if (me.api)
+                    me.api.FontSizeOut();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfDecOffset.on('click', function() {
+                if (me.api)
+                    me.api.DecreaseIndent();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfIncOffset.on('click', function() {
+                if (me.api)
+                    me.api.IncreaseIndent();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfBold.on('click', function(btn) {
+                if (me.api)
+                    me.api.put_TextPrBold(btn.pressed);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfItalic.on('click', function(btn) {
+                if (me.api)
+                    me.api.put_TextPrItalic(btn.pressed);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfUnderline.on('click', function(btn) {
+                if (me.api)
+                    me.api.put_TextPrUnderline(btn.pressed);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfStrikeout.on('click', function(btn) {
+                if (me.api)
+                    me.api.put_TextPrStrikeout(btn.pressed);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfClearStyle.on('click', function() {
+                if (me.api)
+                    me.api.ClearFormating();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+
+            this._qfColor = new Common.UI.ButtonColored({
+                cls: 'btn-toolbar de-qf-btn',
+                iconCls: 'toolbar__icon btn-fontcolor',
+                menu: true,
+                auto: true,
+                takeFocusOnClose: true
+            });
+            Common.Utils.injectComponent($panel.find('#de-qf-color'), this._qfColor);
+            this._qfColor.setMenu();
+            if (this._qfColor.menu) {
+                this._qfColor._qfMenuMaxHeight = getMenuLimit(this._qfColor.menu.menuRoot);
+                this._qfColor.menu.on('show:after', function(menu) {
+                    me.positionQuickMenu(menu.menuRoot, '#de-qf-color', me._qfColor._qfMenuMaxHeight);
+                });
+            }
+            this._qfColor.on('color:select', function(btn, color) {
+                if (!me.api || !color)
+                    return;
+                me.api.put_TextColor(color.isAuto ? color.color : Common.Utils.ThemeColor.getRgbColor(color));
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+            this._qfColor.on('auto:select', function() {
+                if (!me.api)
+                    return;
+                var color = new Asc.asc_CColor();
+                color.put_auto(true);
+                me.api.put_TextColor(color);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+
+            this._qfAlignLeft = makeButton('#de-qf-align-left', 'de-qf-btn-align-left', 'btn-align-left', true, 'de-qf-align');
+            this._qfAlignCenter = makeButton('#de-qf-align-center', 'de-qf-btn-align-center', 'btn-align-center', true, 'de-qf-align');
+            this._qfAlignRight = makeButton('#de-qf-align-right', 'de-qf-btn-align-right', 'btn-align-right', true, 'de-qf-align');
+            this._qfAlignJust = makeButton('#de-qf-align-just', 'de-qf-btn-align-just', 'btn-align-just', true, 'de-qf-align');
+            this._qfAlignDistribute = makeButton('#de-qf-align-distribute', 'de-qf-btn-align-distribute', 'svgicon svg-icon-align-distribute', true, 'de-qf-align');
+            this._qfLineSpace = new Common.UI.Button({
+                id: 'de-qf-btn-linespace',
+                cls: 'btn-toolbar de-qf-btn',
+                iconCls: 'toolbar__icon btn-linespace',
+                menu: new Common.UI.Menu({
+                    style: 'min-width: 90px;',
+                    items: [
+                        {caption: '单倍行距', value: 1.0},
+                        {caption: '1.15 倍', value: 1.15},
+                        {caption: '1.5 倍', value: 1.5},
+                        {caption: '2.0 倍', value: 2.0},
+                        {caption: '2.5 倍', value: 2.5},
+                        {caption: '3.0 倍', value: 3.0}
+                    ]
+                })
+            });
+            Common.Utils.injectComponent($panel.find('#de-qf-linespace'), this._qfLineSpace);
+            this._qfLineSpace.menu.on('item:click', function(menu, item) {
+                if (me.api && typeof item.value === 'number')
+                    me.api.put_PrLineSpacing(c_paragraphLinerule.LINERULE_AUTO, item.value);
+                Common.NotificationCenter.trigger('edit:complete', me);
+            });
+
+            var onAlign = function(type) {
+                if (me.api)
+                    me.api.put_PrAlign(type);
+                me.updateTextSelectionToolbarState();
+                Common.NotificationCenter.trigger('edit:complete', me);
+            };
+            this._qfAlignLeft.on('click', function() { onAlign(1); });
+            this._qfAlignCenter.on('click', function() { onAlign(2); });
+            this._qfAlignRight.on('click', function() { onAlign(0); });
+            this._qfAlignJust.on('click', function() { onAlign(3); });
+            this._qfAlignDistribute.on('click', function() { onAlign(4); });
+
+            // 悬停提示与主工具栏保持一致的文案和快捷键
+            try {
+                var shortcutsController = this.getApplication().getController('Common.Controllers.Shortcuts');
+                var tbView = this.getApplication().getController('Toolbar').toolbar;
+                if (shortcutsController && tbView) {
+                    var hintLabel = function(prop, fallback) {
+                        return tbView[prop] || fallback;
+                    };
+                    shortcutsController.updateShortcutHints({
+                        Copy: {btn: this._qfCopy, label: hintLabel('tipCopy', '复制'), ignoreUpdates: true},
+                        Paste: {btn: this._qfPaste, label: hintLabel('tipPaste', '粘贴'), ignoreUpdates: true},
+                        Cut: {btn: this._qfCut, label: hintLabel('tipCut', '剪切'), ignoreUpdates: true},
+                        CopyFormat: {btn: this._qfCopyStyle, label: hintLabel('tipCopyStyle', '复制样式'), ignoreUpdates: true},
+                        IncreaseFontSize: {btn: this._qfIncFont, label: hintLabel('tipIncFont', '增大字号'), ignoreUpdates: true},
+                        DecreaseFontSize: {btn: this._qfDecFont, label: hintLabel('tipDecFont', '减小字号'), ignoreUpdates: true},
+                        UnIndent: {btn: this._qfDecOffset, label: hintLabel('tipDecPrLeft', '减少缩进'), ignoreUpdates: true},
+                        Indent: {btn: this._qfIncOffset, label: hintLabel('tipIncPrLeft', '增加缩进'), ignoreUpdates: true},
+                        Bold: {btn: this._qfBold, label: hintLabel('textBold', '加粗'), ignoreUpdates: true},
+                        Italic: {btn: this._qfItalic, label: hintLabel('textItalic', '斜体'), ignoreUpdates: true},
+                        Underline: {btn: this._qfUnderline, label: hintLabel('textUnderline', '下划线'), ignoreUpdates: true},
+                        Strikeout: {btn: this._qfStrikeout, label: hintLabel('textStrikeout', '删除线'), ignoreUpdates: true},
+                        LeftPara: {btn: this._qfAlignLeft, label: hintLabel('tipAlignLeft', '左对齐'), ignoreUpdates: true},
+                        CenterPara: {btn: this._qfAlignCenter, label: hintLabel('tipAlignCenter', '居中'), ignoreUpdates: true},
+                        RightPara: {btn: this._qfAlignRight, label: hintLabel('tipAlignRight', '右对齐'), ignoreUpdates: true},
+                        JustifyPara: {btn: this._qfAlignJust, label: hintLabel('tipAlignJust', '两端对齐'), ignoreUpdates: true},
+                        DistributePara: {btn: this._qfAlignDistribute, label: hintLabel('tipAlignDistribute', '分散对齐'), ignoreUpdates: true}
+                    });
+                    this._qfColor.updateHint(hintLabel('tipFontColor', '字体颜色'));
+                    this._qfClearStyle.updateHint(hintLabel('tipClearStyle', '清除样式'));
+                    this._qfLineSpace.updateHint(hintLabel('tipLineSpace', '行距'));
+                }
+            } catch (e) {
+            }
+
+            this.initQuickAiRow();
+        };
+
+        //------------------------------------------------------------------------------
+        // 选区快捷设置浮动框：AI 指令行
+        //------------------------------------------------------------------------------
+        dh.initQuickAiRow = function() {
+            var me = this,
+                $panel = this._qfPanel;
+
+            this._qfAiInput = $panel.find('#de-qf-ai-input');
+            this._qfAiSend = $panel.find('#de-qf-ai-send');
+            this._qfAiStatus = $panel.find('#de-qf-ai-status');
+            this._qfAiChips = $panel.find('.de-qf-chip');
+            this._qfAiMore = $panel.find('#de-qf-ai-more');
+            this._qfAiMoreMenu = $panel.find('#de-qf-ai-more-menu');
+
+            var syncSend = function() {
+                var has = !!String(me._qfAiInput.val() || '').replace(/^\s+|\s+$/g, '');
+                me._qfAiSend.toggleClass('show', has && !me._qfAiBusy);
+            };
+
+            this._qfAiInput.on('input', syncSend);
+            // 输入时关闭编辑器的键盘事件，避免文字被写进文档
+            this._qfAiInput.on('focus', function() {
+                try {
+                    me.api && me.api.asc_enableKeyEvents && me.api.asc_enableKeyEvents(false);
+                } catch (e) {}
+            });
+            this._qfAiInput.on('blur', function() {
+                try {
+                    me.api && me.api.asc_enableKeyEvents && me.api.asc_enableKeyEvents(true);
+                } catch (e) {}
+            });
+            this._qfAiInput.on('keydown', function(e) {
+                e.stopPropagation();
+                if (13 === e.keyCode || 13 === e.which) {
+                    e.preventDefault();
+                    var value = String(me._qfAiInput.val() || '');
+                    if (value.replace(/^\s+|\s+$/g, ''))
+                        me.runQuickAi(value, 'custom');
+                }
+            });
+
+            this._qfAiSend.on('click', function(e) {
+                e.preventDefault();
+                var value = String(me._qfAiInput.val() || '');
+                if (value.replace(/^\s+|\s+$/g, ''))
+                    me.runQuickAi(value, 'custom');
+            });
+
+            this._qfAiChips.on('click', function(e) {
+                e.preventDefault();
+                me._qfAiMoreMenu.removeClass('show');
+                me.onQuickAiCommand($(e.currentTarget).attr('data-cmd'));
+            });
+
+            this._qfAiMore.on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                me._qfAiMoreMenu.toggleClass('show');
+            });
+        };
+
+        // 预设指令：与后端改写提示词配合
+        dh.getQuickAiInstruction = function(cmd) {
+            switch (cmd) {
+                case 'polish':
+                    return '润色这段文字：保持原意和事实不变，使语言更规范、简洁、庄重，符合公文语体';
+                case 'rewrite':
+                    return '改写优化这段文字：保持原意和事实不变，使表达更清晰、逻辑更顺畅';
+                case 'translate':
+                    return '翻译这段文字：中文译为英文，英文译为中文；只输出译文，保持原有段落结构';
+                case 'continue':
+                    return '接着这段文字自然续写一段，保持原有语体和段落结构，不要重复已有内容';
+                default:
+                    return '';
+            }
+        };
+
+        dh.onQuickAiCommand = function(cmd) {
+            if ('check' === cmd) {
+                // 内容检查复用现有公文校对侧边栏
+                try {
+                    var controller = this.getApplication().getController('Toolbar');
+                    controller && controller.onSmartDocProofreadClick && controller.onSmartDocProofreadClick();
+                } catch (e) {}
+                this.hideTextSelectionToolbar();
+                return;
+            }
+
+            var instruction = this.getQuickAiInstruction(cmd);
+            if (instruction)
+                this.runQuickAi(instruction, cmd);
+        };
+
+        dh.setQuickAiStatus = function(text, isError) {
+            if (this._qfAiStatus)
+                this._qfAiStatus.text(text || '').toggleClass('err', !!isError);
+        };
+
+        dh.finishQuickAi = function() {
+            this._qfAiBusy = false;
+            this._qfAiAbort = null;
+
+            if (this._qfAiChips)
+                this._qfAiChips.prop('disabled', false);
+            if (this._qfAiInput)
+                this._qfAiInput.prop('disabled', false);
+            if (this._qfAiSend) {
+                this._qfAiSend.prop('disabled', false);
+                var has = !!String(this._qfAiInput.val() || '').replace(/^\s+|\s+$/g, '');
+                this._qfAiSend.toggleClass('show', has);
+            }
+        };
+
+        // 改写类指令：先展示“原文 / 建议”对比卡，确认后再替换
+        dh.getQuickAiPreviewTitle = function(cmd) {
+            switch (cmd) {
+                case 'polish':
+                    return '润色建议';
+                case 'rewrite':
+                    return '改写建议';
+                case 'translate':
+                    return '翻译建议';
+                default:
+                    return 'AI 建议';
+            }
+        };
+
+        dh.showQuickAiPreview = function(instruction, cmd, original) {
+            var me = this;
+
+            if (!this._qfAiPreview) {
+                var PreviewCtor = AiDiffPreview || (DE.Views && DE.Views.AiDiffPreview);
+                this._qfAiPreview = new PreviewCtor({
+                    onApply: function() {
+                        me.applyQuickAiPreview();
+                    },
+                    onRetry: function() {
+                        me.retryQuickAiPreview();
+                    },
+                    onCancel: function() {
+                        me._qfAiPreview && me._qfAiPreview.hide();
+                    },
+                    onCopy: function(text) {
+                        me.copyQuickAiResult(text);
+                    }
+                });
+            }
+
+            this._qfAiPreviewInstruction = instruction;
+            this._qfAiPreviewCmd = cmd;
+
+            var isTranslate = 'translate' === cmd;
+
+            this._qfAiPreview.show({
+                title: this.getQuickAiPreviewTitle(cmd),
+                original: original,
+                result: '',
+                streaming: true,
+                plain: isTranslate,
+                resultLabel: isTranslate ? '译文' : '建议'
+            });
+        };
+
+        dh.applyQuickAiPreview = function() {
+            var preview = this._qfAiPreview;
+            if (!preview || !preview.isVisible())
+                return;
+
+            var text = preview.getResult();
+            var original = preview.getOriginal();
+            var cmd = this._qfAiPreviewCmd || 'custom';
+
+            preview.hide();
+            this.applyQuickAiResult(original, cmd, text);
+        };
+
+        dh.retryQuickAiPreview = function() {
+            if (this._qfAiBusy)
+                return;
+
+            var instruction = this._qfAiPreviewInstruction;
+            var cmd = this._qfAiPreviewCmd;
+            if (!instruction)
+                return;
+
+            this.runQuickAi(instruction, cmd);
+        };
+
+        dh.copyQuickAiResult = function(text) {
+            text = String(null === text || undefined === text ? '' : text);
+            if (!text)
+                return;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                var promise = navigator.clipboard.writeText(text);
+                if (promise && promise['catch'])
+                    promise['catch'](function() {});
+                return;
+            }
+
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.left = '-9999px';
+            document.body.appendChild(area);
+            area.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(area);
+        };
+
+        // AI 请求 token：取消/接受后续写的迟到片段不应再写入
+        dh.nextQuickAiToken = function() {
+            this._qfAiToken = (this._qfAiToken || 0) + 1;
+            return this._qfAiToken;
+        };
+
+        dh.abortQuickAi = function() {
+            var abort = this._qfAiAbort;
+            this._qfAiAbort = null;
+            if (abort) {
+                try { abort.abort(); } catch (e) {}
+            }
+        };
+
+        dh.clearContinuationTimer = function() {
+            if (this._qfContinuationTimer) {
+                clearTimeout(this._qfContinuationTimer);
+                this._qfContinuationTimer = null;
+            }
+        };
+
+        dh.getContinuationCallbacks = function(instruction, original) {
+            var me = this;
+            return {
+                onAccept: function() {
+                    me.nextQuickAiToken();
+                    me.abortQuickAi();
+                    me.clearContinuationTimer();
+                    me._qfContinuationStarted = false;
+                    me.finishQuickAi();
+                    me.setQuickAiStatus('续写已插入');
+                    me.hideTextSelectionToolbar();
+                },
+                onRegenerate: function() {
+                    me.nextQuickAiToken();
+                    me.abortQuickAi();
+                    me.clearContinuationTimer();
+                    me._qfContinuationStarted = false;
+                    me.runQuickAi(instruction, 'continue', original);
+                },
+                onDismiss: function() {
+                    me.nextQuickAiToken();
+                    me.abortQuickAi();
+                    me.clearContinuationTimer();
+                    me._qfContinuationStarted = false;
+                    me.finishQuickAi();
+                    me.setQuickAiStatus('续写已取消');
+                }
+            };
+        };
+
+        // 流式续写：首个片段到达就开始插入灰字，后续片段每隔 150ms 追加
+        // skipSelectionCheck：“换一段”时选区已折叠，沿用上一次的上下文
+        dh.queueContinuationGhost = function(token, original, instruction, skipSelectionCheck) {
+            var me = this;
+            var autocomplete = null;
+            try {
+                autocomplete = this.getApplication().getController('Main').aiAutocomplete;
+            } catch (e) {}
+
+            if (this._qfAiToken !== token || this._qfContinuationUnsupported ||
+                !autocomplete || !autocomplete.showContinuation)
+                return;
+
+            var text = stripEchoedOriginal(this._qfAiResult, original);
+            if (!text)
+                return;
+
+            if (!this._qfContinuationStarted) {
+                // 首次插入前确认选区没变；“换一段”时选区已经折叠，跳过校验
+                if (!skipSelectionCheck) {
+                    var current = '';
+                    try {
+                        current = String(this.api.asc_GetSelectedText(false) || '');
+                    } catch (e) {}
+                    if (current !== original) {
+                        this.nextQuickAiToken();
+                        this.abortQuickAi();
+                        this.finishQuickAi();
+                        this.setQuickAiStatus('选区已变化，续写未插入', true);
+                        return;
+                    }
+                }
+
+                var callbacks = this.getContinuationCallbacks(instruction, original);
+                if (autocomplete.showContinuation(text, {
+                    streaming: true,
+                    onAccept: callbacks.onAccept,
+                    onRegenerate: callbacks.onRegenerate,
+                    onDismiss: callbacks.onDismiss
+                })) {
+                    this._qfContinuationStarted = true;
+                } else {
+                    this._qfContinuationUnsupported = true;
+                }
+                return;
+            }
+
+            if (this._qfContinuationTimer)
+                return;
+
+            this._qfContinuationTimer = setTimeout(function() {
+                me._qfContinuationTimer = null;
+                if (me._qfAiToken !== token || !me._qfContinuationStarted)
+                    return;
+
+                var latest = stripEchoedOriginal(me._qfAiResult, original);
+                if (latest)
+                    autocomplete.showContinuation(latest, {streaming: true});
+            }, 150);
+        };
+
+        // 对选中文本执行 AI 指令，结果应用到原选区
+        // contextOverride：续写“换一段”时沿用上一次的上下文，此时选区已折叠
+        dh.runQuickAi = function(instruction, cmd, contextOverride) {
+            var me = this;
+            var bContinuationRetry = ('continue' === cmd && undefined !== contextOverride);
+
+            if (!this.api || !this._qfPanel || this._qfAiBusy)
+                return;
+
+            instruction = String(null === instruction || undefined === instruction ? '' : instruction).replace(/^\s+|\s+$/g, '');
+            if (!instruction) {
+                this.setQuickAiStatus('请先输入要求', true);
+                return;
+            }
+
+            var original = '';
+            if (bContinuationRetry) {
+                original = String(contextOverride || '');
+            } else {
+                try {
+                    original = String(this.api.asc_GetSelectedText(false) || '');
+                } catch (e) {
+                    original = '';
+                }
+            }
+            if (!original.replace(/\s/g, '')) {
+                this.setQuickAiStatus('请先选中要处理的文字', true);
+                return;
+            }
+
+            if (!window.fetch) {
+                this.setQuickAiStatus('当前浏览器不支持 AI 请求', true);
+                return;
+            }
+
+            // 续写走流式灰字；润色、改写、翻译和自定义指令先走对比预览
+            var bPreview = 'continue' !== cmd;
+            var token = this.nextQuickAiToken();
+            var autocomplete = null;
+            if (!bPreview) {
+                try {
+                    autocomplete = this.getApplication().getController('Main').aiAutocomplete;
+                } catch (e) {}
+            }
+
+            this._qfContinuationStarted = false;
+            this._qfContinuationUnsupported = false;
+            this.clearContinuationTimer();
+
+            this._qfAiBusy = true;
+            this._qfAiResult = '';
+            this._qfAiChips.prop('disabled', true);
+            this._qfAiInput.prop('disabled', true);
+            this._qfAiSend.prop('disabled', true).removeClass('show');
+            this.setQuickAiStatus('生成中…', false);
+
+            if (bPreview)
+                this.showQuickAiPreview(instruction, cmd, original);
+
+            try {
+                this._qfAiAbort = window.AbortController ? new AbortController() : null;
+            } catch (e) {
+                this._qfAiAbort = null;
+            }
+
+            var requestMode = 'continue' === cmd ? 'continue' : 'rewrite';
+            AiClient.chatStream({
+                mode: requestMode,
+                instruction: instruction,
+                context: original
+            }, {
+                signal: this._qfAiAbort ? this._qfAiAbort.signal : undefined,
+                onText: function(text) {
+                    if (me._qfAiToken !== token)
+                        return;
+
+                    me._qfAiResult = String(me._qfAiResult || '') + text;
+
+                    if (bPreview) {
+                        if (me._qfAiPreview)
+                            me._qfAiPreview.setResult(me._qfAiResult, true);
+                        return;
+                    }
+
+                    me.queueContinuationGhost(token, original, instruction, bContinuationRetry);
+                }
+            }).then(function() {
+                if (me._qfAiToken !== token)
+                    return;
+
+                if (!bPreview) {
+                    me.clearContinuationTimer();
+                    me.finishQuickAi();
+
+                    var continuation = stripEchoedOriginal(
+                        String(me._qfAiResult || '').replace(/^\s+|\s+$/g, ''),
+                        original
+                    );
+                    me._qfAiResult = '';
+
+                    if (!continuation) {
+                        if (me._qfContinuationStarted && autocomplete && autocomplete.cancelContinuation)
+                            autocomplete.cancelContinuation();
+                        me._qfContinuationStarted = false;
+                        me.setQuickAiStatus('模型没有返回续写内容', true);
+                        return;
+                    }
+
+                    if (me._qfContinuationStarted && autocomplete && autocomplete.showContinuation) {
+                        // 流式灰字已存在，收尾并显示提示条
+                        autocomplete.showContinuation(continuation, {streaming: false});
+                        me.setQuickAiStatus('按 Tab 接受，Alt+↓ 换一段，Esc 忽略');
+                        return;
+                    }
+
+                    // 没有流式插入（旧 sdkjs / 首个片段为空）：整体开始灰字
+                    if (!bContinuationRetry) {
+                        var current = '';
+                        try {
+                            current = String(me.api.asc_GetSelectedText(false) || '');
+                        } catch (e) {}
+                        if (current !== original) {
+                            me.setQuickAiStatus('选区已变化，续写未插入', true);
+                            return;
+                        }
+                    }
+
+                    if (autocomplete && autocomplete.showContinuation) {
+                        var callbacks = me.getContinuationCallbacks(instruction, original);
+                        if (autocomplete.showContinuation(continuation, {
+                            onAccept: callbacks.onAccept,
+                            onRegenerate: callbacks.onRegenerate,
+                            onDismiss: callbacks.onDismiss
+                        })) {
+                            me._qfContinuationStarted = true;
+                            me.setQuickAiStatus('按 Tab 接受，Alt+↓ 换一段，Esc 忽略');
+                            return;
+                        }
+                    }
+
+                    // 旧脚本没有灰字续写接口时，退回直接插入
+                    me.applyQuickAiResult(original, 'continue', continuation);
+                    return;
+                }
+
+                var finalText = String(me._qfAiResult || '').replace(/^\s+|\s+$/g, '');
+                me.finishQuickAi();
+
+                if (!finalText) {
+                    if (me._qfAiPreview)
+                        me._qfAiPreview.hide();
+                    me.setQuickAiStatus('模型没有返回内容', true);
+                    return;
+                }
+
+                if (me._qfAiPreview)
+                    me._qfAiPreview.setResult(finalText, false);
+                me.setQuickAiStatus('请在下方对比后替换');
+            }).catch(function(error) {
+                if (me._qfAiToken !== token)
+                    return;
+                if (error && 'AbortError' === error.name)
+                    return;
+
+                me.clearContinuationTimer();
+                if (me._qfContinuationStarted) {
+                    if (autocomplete && autocomplete.cancelContinuation)
+                        autocomplete.cancelContinuation();
+                    me._qfContinuationStarted = false;
+                }
+                me.finishQuickAi();
+                if (bPreview && me._qfAiPreview)
+                    me._qfAiPreview.hide();
+                me.setQuickAiStatus((error && error.message) || 'AI 处理失败', true);
+            });
+        };
+
+        dh.applyQuickAiResult = function(original, cmd, textOverride) {
+            var result = String(undefined !== textOverride ? textOverride : (this._qfAiResult || ''))
+                .replace(/^\s+|\s+$/g, '');
+            this._qfAiResult = '';
+            this.finishQuickAi();
+
+            if (!result) {
+                this.setQuickAiStatus('模型没有返回内容', true);
+                return;
+            }
+
+            // 请求期间选区若被改动，放弃应用，避免覆盖到错误位置
+            var current = '';
+            try {
+                current = String(this.api.asc_GetSelectedText(false) || '');
+            } catch (e) {
+                current = '';
+            }
+            if (current !== original) {
+                this.setQuickAiStatus('选区已变化，结果未应用', true);
+                return;
+            }
+
+            // 续写是追加，其余指令整体替换选区内容
+            var text = 'continue' === cmd ? (original + '\n' + result) : result;
+            if (text === original) {
+                this.setQuickAiStatus('内容没有变化');
+                return;
+            }
+
+            var me = this;
+
+            // 优先用单撤销点替换：删除选区 + 插入结果在同一个历史动作里完成，
+            // 这样 Ctrl+Z 一次就能恢复原文，不会先出现空内容。
+            if (this.api.asc_AiReplaceSelection) {
+                var replaced = false;
+                try {
+                    replaced = this.api.asc_AiReplaceSelection(text);
+                } catch (e) {
+                    replaced = false;
+                }
+
+                if (replaced) {
+                    try {
+                        Common.NotificationCenter.trigger('edit:complete', me);
+                    } catch (e) {}
+                    me.setQuickAiStatus('已应用，可按 Ctrl+Z 撤销');
+                } else {
+                    me.setQuickAiStatus('应用失败：当前选区可能被锁定', true);
+                }
+                return;
+            }
+
+            // 旧版 sdkjs：先删除再粘贴，会有两个撤销点
+            try {
+                this.api.asc_Remove();
+            } catch (e) {}
+
+            this.api.asc_PasteData(
+                AscCommon.c_oAscClipboardDataFormat.Text,
+                text, undefined, undefined, false,
+                function() {
+                    try {
+                        me.api._finalizeAction && me.api._finalizeAction();
+                    } catch (e) {}
+                    try {
+                        var doc = me.api.WordControl.m_oLogicDocument;
+                        doc && doc.Recalculate && doc.Recalculate();
+                    } catch (e) {}
+                    Common.NotificationCenter.trigger('edit:complete', me);
+                    me.setQuickAiStatus('已应用，可按 Ctrl+Z 撤销');
+                },
+                false,
+                function() {
+                    me.setQuickAiStatus('应用失败：当前选区可能被锁定', true);
+                }
+            );
+        };
+
+        dh.updateTextSelectionToolbarState = function() {
+            if (!this.api || !this._qfPanel)
+                return;
+
+            var props = null;
+            try {
+                props = this.api.get_TextProps();
+            } catch (e) {
+                props = null;
+            }
+            if (!props)
+                return;
+
+            var textPr = props.get_TextPr ? props.get_TextPr() : null;
+            if (textPr) {
+                var font = textPr.get_FontFamily ? textPr.get_FontFamily() : null;
+                if (this._qfFontName && font && font.get_Name)
+                    this._qfFontName.setValue(font.get_Name());
+
+                var nSize = textPr.get_FontSize ? textPr.get_FontSize() : undefined;
+                if (this._qfFontSize && nSize > 0) {
+                    var sSize = nSize + '_str';
+                    var named = (this._qfFontSize.store && this._qfFontSize.store.findWhere)
+                        ? this._qfFontSize.store.findWhere({value: sSize}) : null;
+                    this._qfFontSize.setValue(named ? sSize : nSize);
+                }
+
+                this._qfBold && this._qfBold.toggle(textPr.get_Bold() === true, true);
+                this._qfItalic && this._qfItalic.toggle(textPr.get_Italic() === true, true);
+                this._qfUnderline && this._qfUnderline.toggle(textPr.get_Underline() === true, true);
+                this._qfStrikeout && this._qfStrikeout.toggle(textPr.get_Strikeout() === true, true);
+
+                // 初始化/刷新颜色面板的主题色与标准色，避免打开后全是白色空白块
+                if (this._qfColor) {
+                    try {
+                        var picker = this._qfColor.getPicker ? this._qfColor.getPicker() : null;
+                        if (picker && picker.updateColors) {
+                            picker.updateColors(Common.Utils.ThemeColor.getEffectColors(), Common.Utils.ThemeColor.getStandartColors());
+                        }
+                    } catch (e) {
+                    }
+                }
+
+                var color = textPr.get_Color ? textPr.get_Color() : null;
+                if (this._qfColor && color) {
+                    try {
+                        if (color.get_auto && color.get_auto())
+                            this._qfColor.setAutoColor(true);
+                        else
+                            this._qfColor.setColor(Common.Utils.ThemeColor.getHexColor(color.get_r(), color.get_g(), color.get_b()));
+                    } catch (e) {
+                    }
+                }
+            }
+
+            var paraPr = props.get_ParaPr ? props.get_ParaPr() : null;
+            var jc = (paraPr && paraPr.get_Jc) ? paraPr.get_Jc() : null;
+            this._qfAlignLeft && this._qfAlignLeft.toggle(jc === 1, true);
+            this._qfAlignCenter && this._qfAlignCenter.toggle(jc === 2, true);
+            this._qfAlignRight && this._qfAlignRight.toggle(jc === 0, true);
+            this._qfAlignJust && this._qfAlignJust.toggle(jc === 3, true);
+            this._qfAlignDistribute && this._qfAlignDistribute.toggle(jc === 4, true);
+        };
+
+        dh.showTextSelectionToolbar = function() {
+            if (!this.api || !this.mode || !this.mode.isEdit || this._isDisabled)
+                return;
+
+            var docProtection = this.documentHolder && this.documentHolder._docProtection;
+            if (docProtection && (docProtection.isReadOnly || docProtection.isFormsOnly || docProtection.isCommentsOnly))
+                return;
+
+            var bounds = null;
+            try {
+                bounds = this.api.asc_GetSelectionBounds();
+            } catch (e) {
+                bounds = null;
+            }
+            if (!bounds || bounds.length < 4)
+                return;
+
+            var p0 = bounds[0], p1 = bounds[1], p2 = bounds[2], p3 = bounds[3];
+            if (!p0 || !p1 || !p2 || !p3)
+                return;
+
+            // 空选区（光标）不弹出
+            var isCursor = Math.abs(p0[0] - p1[0]) < 0.5 && Math.abs(p0[1] - p1[1]) < 0.5 &&
+                Math.abs(p2[0] - p3[0]) < 0.5 && Math.abs(p2[1] - p3[1]) < 0.5 &&
+                Math.abs(p0[0] - p2[0]) < 0.5 && Math.abs(p0[1] - p2[1]) < 0.5;
+            if (isCursor)
+                return;
+
+            // 文档视图重建后，旧面板已不在 DOM 中，重新创建
+            if (this._qfPanel && !$.contains(document.documentElement, this._qfPanel[0]))
+                this._qfPanel = null;
+
+            this.initTextSelectionToolbar();
+            var $panel = this._qfPanel;
+            if (!$panel)
+                return;
+
+            var sdkEl = (this.documentHolder && this.documentHolder.cmpEl) ? this.documentHolder.cmpEl[0] : null;
+            if (!sdkEl)
+                return;
+            var oSdkRect = sdkEl.getBoundingClientRect();
+            if (!(oSdkRect.width > 0) || !(oSdkRect.height > 0))
+                return;
+
+            // asc_GetSelectionBounds 以绘图区（#id_main_view，不含标尺）为原点，
+            // 必须用它的实际位置换算，否则会整体偏移一截标尺高度
+            var viewEl = document.getElementById('id_main_view') || sdkEl;
+            var oViewRect = viewEl.getBoundingClientRect();
+
+            this.updateTextSelectionToolbarState();
+            // 每次重新弹出都清空上一次的 AI 提示和自定义指令
+            this.setQuickAiStatus('');
+            if (this._qfAiInput)
+                this._qfAiInput.val('');
+            if (this._qfAiSend)
+                this._qfAiSend.removeClass('show');
+
+            $panel.css({visibility: 'hidden', display: 'block', left: -9999, top: -9999});
+            var nWidth = $panel.outerWidth();
+            var nHeight = $panel.outerHeight();
+            if (!(nWidth > 0) || !(nHeight > 0)) {
+                $panel.hide();
+                return;
+            }
+
+            var x = Math.min(p0[0], p2[0]);
+            var topY = Math.min(p0[1], p2[1]);
+            var bottomY = Math.max(p1[1], p3[1]);
+            if (bottomY < 0 || topY > oViewRect.height) {
+                $panel.hide();
+                return;
+            }
+
+            // 拖动方向：从上往下选 → 紧贴末行下边界；从下往上选 → 紧贴首行上边界
+            var bBelow = false;
+            if (this._qfShiftGesture && undefined !== this._qfReleaseY) {
+                // Shift+点击/拖动：按下点就在抬起处，改看抬起点落在选区首行还是末行。
+                // 多行选区且抬起在末行 → 下方；抬起在首行或单行选区 → 上方
+                var nReleaseLocalY = this._qfReleaseY - oViewRect.top;
+                if ((p2[1] - p0[1]) > 1 && nReleaseLocalY >= p2[1] - 0.5)
+                    bBelow = true;
+            } else if (undefined !== this._qfPressY && undefined !== this._qfReleaseY &&
+                Math.abs(this._qfReleaseY - this._qfPressY) > 2) {
+                bBelow = (this._qfReleaseY > this._qfPressY);
+            }
+
+            var nLineTop = oViewRect.top + (bBelow ? p2[1] : p0[1]);
+            var nLineBottom = oViewRect.top + (bBelow ? p3[1] : p1[1]);
+
+            // 从下往上选（抬起在选区上方）→ 浮框紧贴选区上边界；从上往下选 → 紧贴下边界
+            var nAbove = nLineTop - nHeight - 2;
+            var nBelow = nLineBottom + 2;
+
+            var nMinTop = oViewRect.top + 4;
+            var nMaxTop = oViewRect.bottom - nHeight - 4;
+            var nMinLeft = oViewRect.left + 4;
+            var nMaxLeft = oViewRect.right - nWidth - 4;
+
+            var top = bBelow ? nBelow : nAbove;
+            if (top > nMaxTop)
+                top = nAbove;
+            if (top < nMinTop)
+                top = nBelow;
+            top = Math.max(nMinTop, Math.min(top, nMaxTop));
+
+            var left = Math.max(nMinLeft, Math.min(oViewRect.left + x, nMaxLeft));
+
+            $panel.css({left: left, top: top, visibility: '', display: 'block'});
+        };
+
+        // 下拉菜单统一贴在浮框上/下侧展开，避免压住字体、字号等控件；
+        // 下方空间不足时优先选择空间更大的一侧
+        dh.positionQuickMenu = function($menu, alignSelector, designMaxHeight) {
+            if (!this._qfPanel || !this._qfPanel.length || !$menu || !$menu.length)
+                return;
+
+            var panelEl = this._qfPanel[0];
+            var alignEl = this._qfPanel.find(alignSelector);
+            alignEl = alignEl.length ? alignEl[0] : panelEl;
+
+            // 先恢复菜单设计的最大高度，避免沿用组件按自身位置算出的过小值
+            $menu.css('max-height', designMaxHeight ? designMaxHeight + 'px' : 'none');
+
+            var vw = window.innerWidth;
+            var vh = window.innerHeight;
+            var margin = 4;
+            var gap = 2;
+
+            var panelRect = panelEl.getBoundingClientRect();
+            var spaceAbove = panelRect.top - margin;
+            var spaceBelow = vh - panelRect.bottom - margin;
+
+            var menuW = $menu.outerWidth();
+            var menuH = $menu.outerHeight();
+
+            var bAbove = (spaceBelow < menuH) && (spaceAbove > spaceBelow);
+            var avail = bAbove ? spaceAbove : spaceBelow;
+
+            if (menuH > avail - gap) {
+                $menu.css('max-height', Math.max(120, avail - gap) + 'px');
+                menuH = $menu.outerHeight();
+            }
+
+            var left = alignEl.getBoundingClientRect().left;
+            if (left + menuW > vw - margin)
+                left = vw - margin - menuW;
+            left = Math.max(margin, Math.round(left));
+
+            var top = bAbove ? (panelRect.top - gap - menuH) : (panelRect.bottom + gap);
+            top = Math.max(margin, Math.round(top));
+
+            $menu.css({
+                position: 'fixed',
+                left: left,
+                top: top,
+                right: 'auto',
+                bottom: 'auto',
+                margin: 0
+            });
+        };
+
+        dh.hideTextSelectionToolbar = function() {
+            clearTimeout(this._qfShowTimer);
+            // 浮框隐藏时收起「更多」菜单，避免下次显示时残留
+            this._qfAiMoreMenu && this._qfAiMoreMenu.removeClass('show');
+            // 对比卡依附于当前选区，浮框收起时一并关闭
+            this._qfAiPreview && this._qfAiPreview.hide();
+            if (this._qfPanel && this._qfPanel.is(':visible'))
+                this._qfPanel.hide();
+        };
+
+        dh.onQuickCopyStyleChange = function(state) {
+            if (this._qfCopyStyle)
+                this._qfCopyStyle.toggle(!!state, true);
         };
 
     }

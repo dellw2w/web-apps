@@ -29,6 +29,34 @@
     top: -1px;
 }
 
+// 智能公文：图标 34px，图标与标题间距 6px，整体垂直居中
+#id-toolbar-btn-smartdoc,
+#id-toolbar-btn-smartdoc-exit {
+    // 内容整体在按钮内垂直居中，而非贴底
+    justify-content: center;
+
+    .inner-box-icon {
+        // 取消 x-huge 默认的 flex-grow，避免吃掉剩余空间把标题顶到底部
+        flex-grow: 0;
+        height: 34px;
+    }
+
+    .inner-box-caption {
+        height: auto;
+        // 间距用 padding 控制，避免 line-height 的半行距在文字下方留白导致视觉重心偏上
+        padding: 6px 3px 0;
+    }
+
+    .caption {
+        line-height: 1;
+    }
+
+    img {
+        width: 34px;
+        height: 34px;
+    }
+}
+
 #id-toolbar-menu-symbols {
     display: inline-block;
     width: 158px;

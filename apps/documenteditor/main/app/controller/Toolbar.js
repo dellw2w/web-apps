@@ -380,7 +380,6 @@ define([
             toolbar.btnTimesNewRoman.on('click',                        _.bind(this.onTimesNewRomanClick, this));
             toolbar.btnChineseLayout.on('click',                        _.bind(this.onChineseLayoutClick, this));
             toolbar.btnTwoLinesInOne.on('click',                        _.bind(this.onTwoLinesInOneClick, this));
-            toolbar.btnOfficialElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.btnSmartDoc.on('click',                             _.bind(this.onSmartDocEnterClick, this));
             toolbar.btnSmartDocExit.on('click',                         _.bind(this.onSmartDocExitClick, this));
             toolbar.btnSmartDocPageNum.on('click',                      _.bind(this.onSmartDocPageNumClick, this));
@@ -389,13 +388,21 @@ define([
             toolbar.btnSmartDocElements.on('click',                     _.bind(this.onOfficialElementsClick, this));
             toolbar.btnSmartDocTemplate.on('click',                     _.bind(this.onSmartDocTemplateClick, this));
             toolbar.btnSmartDocWords.on('click',                        _.bind(this.onSmartDocWordsClick, this));
+            toolbar.btnSmartDocProofread.on('click',                    _.bind(this.onSmartDocProofreadClick, this));
             toolbar.btnSmartDocComplete.on('click',                     _.bind(this.onSmartDocCompleteClick, this));
+            toolbar.btnSmartDocSettings.on('click',                     _.bind(this.onAiSettingsClick, this));
             toolbar.btnSmartDocComplete.toggle(AiClient.isAutocompleteEnabled(), true);
 
             // 与「AI 伴写」弹窗里的勾选保持同步
             Common.NotificationCenter.on('ai:autocomplete-changed', _.bind(function() {
                 if (this.toolbar && this.toolbar.btnSmartDocComplete)
                     this.toolbar.btnSmartDocComplete.toggle(AiClient.isAutocompleteEnabled(), true);
+            }, this));
+
+            // 校对侧边栏的显示状态与工具栏按钮同步
+            Common.NotificationCenter.on('proofread:visibility', _.bind(function(visible) {
+                if (this.toolbar && this.toolbar.btnSmartDocProofread)
+                    this.toolbar.btnSmartDocProofread.toggle(!!visible, true);
             }, this));
             toolbar.cmbFontSize.on('selected',                          _.bind(this.onFontSizeSelect, this));
             toolbar.cmbFontSize.on('changed:before',                    _.bind(this.onFontSizeChanged, this, true));
@@ -1462,6 +1469,16 @@ define([
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },
 
+        applyFontName: function(name) {
+            if (!this.api || !name)
+                return;
+            // 西文字体只应用到 Ascii/HAnsi 槽位，汉字继续使用原来的东亚字体
+            if (Common.Utils.isCJKFontName(name))
+                this.api.put_TextPrFontName(name);
+            else
+                this.api.put_TextPrFontNameLatin(name);
+        },
+
         onFontNameSelect: function(combo, record) {
             if (this.api) {
                 if (record.isNewFont) {
@@ -1473,7 +1490,7 @@ define([
                         primary: 'yes',
                         callback: _.bind(function(btn) {
                             if (btn == 'yes') {
-                                this.api.put_TextPrFontName(record.name);
+                                this.applyFontName(record.name);
                             } else {
                                 combo.setValue(this.api.get_TextProps().get_TextPr().get_FontFamily().get_Name());
                             }
@@ -1481,7 +1498,7 @@ define([
                         }, this)
                     });
                 } else {
-                    this.api.put_TextPrFontName(record.name);
+                    this.applyFontName(record.name);
                 }
             }
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
@@ -1562,6 +1579,30 @@ define([
                 api: this.api
             });
             win.show();
+
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // AI 全局设置：模型服务、写作辅助与代理地址
+        onAiSettingsClick: function() {
+            var win = new DE.Views.AiSettingsDialog();
+            win.show();
+
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        // 公文校对：右侧边栏检查与定位/替换
+        onSmartDocProofreadClick: function() {
+            if (!this.api || !DE.Views.AiProofreadPanel)
+                return;
+
+            if (!this._proofreadPanel) {
+                this._proofreadPanel = new DE.Views.AiProofreadPanel({
+                    api: this.api
+                });
+            }
+
+            this._proofreadPanel.toggle();
 
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },

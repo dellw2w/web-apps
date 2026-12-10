@@ -8,6 +8,8 @@ define([], function () { 'use strict';
     var ENDPOINT_KEY = 'de-ai-endpoint-v2';
     var LEGACY_ENDPOINT_KEY = 'de-ai-endpoint';
     var AUTOCOMPLETE_KEY = 'de-ai-autocomplete';
+    // 用户在客户浏览器上自行填写的模型服务配置（地址 / Key / 模型），与服务端全局配置互不影响
+    var PROVIDER_KEY = 'de-ai-provider-v1';
 
     // 旧版本把接口地址保存成示例站（3000），会导致补全请求发错服务，升级时清掉
     try {
@@ -48,6 +50,38 @@ define([], function () { 'use strict';
         try {
             Common.localStorage.setBool(AUTOCOMPLETE_KEY, !!enabled);
         } catch (e) {}
+    }
+
+    function normalizeProviderConfig(value) {
+        value = value || {};
+        return {
+            baseUrl: trimString(value.baseUrl).replace(/\/+$/, ''),
+            apiKey: trimString(value.apiKey),
+            model: trimString(value.model)
+        };
+    }
+
+    // 读取客户本机保存的模型配置；未填写的字段为空字符串，由服务端回落到全局配置
+    function getProviderConfig() {
+        try {
+            var raw = Common.localStorage.getItem(PROVIDER_KEY);
+            return normalizeProviderConfig(raw ? JSON.parse(raw) : null);
+        } catch (e) {
+            return normalizeProviderConfig(null);
+        }
+    }
+
+    function setProviderConfig(value) {
+        var config = normalizeProviderConfig(value);
+        try {
+            Common.localStorage.setItem(PROVIDER_KEY, JSON.stringify(config));
+        } catch (e) {}
+        return config;
+    }
+
+    function hasProviderConfig(config) {
+        config = config || getProviderConfig();
+        return !!(config.baseUrl || config.apiKey || config.model);
     }
 
     // 逐行读取 SSE：data: {"text":"…"} / data: {"error":"…"} / data: [DONE]
@@ -125,10 +159,22 @@ define([], function () { 'use strict';
             return Promise.reject(new Error('请填写 AI 接口地址'));
         }
 
+        // 客户本机填了模型配置就随请求带上；未填写时由服务端使用全局配置
+        var payload = body || {};
+        var provider = getProviderConfig();
+        if (hasProviderConfig(provider)) {
+            payload = {};
+            for (var key in (body || {})) {
+                if (Object.prototype.hasOwnProperty.call(body, key))
+                    payload[key] = body[key];
+            }
+            payload.ai = provider;
+        }
+
         return window.fetch(endpoint + '/ai/chat', {
             method: 'POST',
             headers: {'Content-Type': 'application/json; charset=utf-8'},
-            body: JSON.stringify(body || {}),
+            body: JSON.stringify(payload),
             signal: handlers.signal
         }).then(function (response) {
             var contentType = response.headers.get('content-type') || '';
@@ -153,14 +199,88 @@ define([], function () { 'use strict';
         });
     }
 
+    /**
+     * 调用 DocService 的 /ai/proofread 执行本地规则校对。
+     * @param {Object} body     请求体（paragraphs/checks/format）
+     * @param {Object} handlers {signal}
+     * @returns {Promise<Object>}
+     */
+    function proofread(body, handlers) {
+        handlers = handlers || {};
+
+        if (!window.fetch) {
+            return Promise.reject(new Error('当前浏览器不支持请求'));
+        }
+
+        var endpoint = getEndpoint();
+        if (!endpoint) {
+            return Promise.reject(new Error('请填写 AI 接口地址'));
+        }
+
+        return window.fetch(endpoint + '/ai/proofread', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json; charset=utf-8'},
+            body: JSON.stringify(body || {}),
+            signal: handlers.signal
+        }).then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+                if (!response.ok) {
+                    throw new Error((data && data.error) || ('请求失败（HTTP ' + response.status + '）'));
+                }
+                return data || {};
+            });
+        });
+    }
+
+    /**
+     * 通过 DocService 的 /ai/models 代查模型服务支持的模型列表，避免浏览器直连造成跨域。
+     * @param {Object} providerConfig {baseUrl, apiKey, model}
+     * @param {Object} handlers       {signal, endpoint} endpoint 可临时覆盖代理地址而不落盘
+     * @returns {Promise<Array>}
+     */
+    function listModels(providerConfig, handlers) {
+        handlers = handlers || {};
+
+        if (!window.fetch) {
+            return Promise.reject(new Error('当前浏览器不支持请求'));
+        }
+
+        var endpoint = handlers.endpoint
+            ? trimString(handlers.endpoint).replace(/\/+$/, '')
+            : getEndpoint();
+        if (!endpoint) {
+            return Promise.reject(new Error('请填写 AI 接口地址'));
+        }
+
+        return window.fetch(endpoint + '/ai/models', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json; charset=utf-8'},
+            body: JSON.stringify({ai: normalizeProviderConfig(providerConfig)}),
+            signal: handlers.signal
+        }).then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+                if (!response.ok) {
+                    throw new Error((data && data.error) || ('请求失败（HTTP ' + response.status + '）'));
+                }
+                return (data && data.models) || [];
+            });
+        });
+    }
+
     return {
         ENDPOINT_KEY: ENDPOINT_KEY,
         AUTOCOMPLETE_KEY: AUTOCOMPLETE_KEY,
+        PROVIDER_KEY: PROVIDER_KEY,
         trimString: trimString,
         getEndpoint: getEndpoint,
         setEndpoint: setEndpoint,
         isAutocompleteEnabled: isAutocompleteEnabled,
         setAutocompleteEnabled: setAutocompleteEnabled,
-        chatStream: chatStream
+        getProviderConfig: getProviderConfig,
+        setProviderConfig: setProviderConfig,
+        hasProviderConfig: hasProviderConfig,
+        chatStream: chatStream,
+        proofread: proofread,
+        listModels: listModels
     };
 });

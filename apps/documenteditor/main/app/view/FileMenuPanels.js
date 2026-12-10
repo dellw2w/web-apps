@@ -521,6 +521,12 @@ define([], function () {
                     '<td><label><%= scope.strFontRender %></label></td>',
                     '<td><span id="fms-cmb-font-render"></span></td>',
                 '</tr>',
+                '<tr class="edit local-fonts">',
+                    '<td colspan="2"><div id="fms-chb-local-fonts"></div></td>',
+                '</tr>',
+                '<tr class="edit local-fonts">',
+                    '<td colspan="2"><label class="comment-text"><%= scope.txtLocalFontsHint %></label></td>',
+                '</tr>',
                 '<tr class="macros">',
                     '<td><label><%= scope.strMacrosSettings %></label></td>',
                     '<td>',
@@ -674,6 +680,14 @@ define([], function () {
             this.chAlignGuides = new Common.UI.CheckBox({
                 el: $markup.findById('#fms-chb-align-guides'),
                 labelText: this.textAlignGuides,
+                dataHint: '2',
+                dataHintDirection: 'left',
+                dataHintOffset: 'small'
+            });
+
+            this.chLocalFonts = new Common.UI.CheckBox({
+                el: $markup.findById('#fms-chb-local-fonts'),
+                labelText: this.txtLocalFonts,
                 dataHint: '2',
                 dataHintDirection: 'left',
                 dataHintOffset: 'small'
@@ -1103,6 +1117,14 @@ define([], function () {
             item && value && item.set('checked', !!value);
             item && value && this.cmbFontRender.cmpEl.find('#' + item.get('id') + ' a').addClass('checked');
 
+            if (this.chLocalFonts) {
+                var localFonts = DE.LocalFonts;
+                var localFontsEnabled = !!(localFonts && localFonts.isEnabled());
+                this.chLocalFonts.setValue(localFontsEnabled);
+                // 不支持的环境下不允许新开启，但已开启时仍允许关闭
+                this.chLocalFonts.setDisabled(!(localFonts && localFonts.isSupported()) && !localFontsEnabled);
+            }
+
             value = Common.Utils.InternalSettings.get("de-settings-unit");
             item = this.cmbUnit.store.findWhere({value: value});
             this.cmbUnit.setValue(item ? parseInt(item.get('value')) : Common.Utils.Metric.getDefaultMetric());
@@ -1163,6 +1185,8 @@ define([], function () {
         },
 
         applySettings: function() {
+            var me = this;
+
             Common.UI.Themes.setTheme(this.cmbTheme.getValue());
             if (!this.chDarkMode.isDisabled() && (this.chDarkMode.isChecked() !== Common.UI.Themes.isContentThemeDark()))
                 Common.UI.Themes.toggleContentTheme();
@@ -1187,6 +1211,21 @@ define([], function () {
             Common.localStorage.setItem("de-settings-fontrender", this.cmbFontRender.getValue());
             var item = this.cmbFontRender.store.findWhere({value: 'custom'});
             Common.localStorage.setItem("de-settings-cachemode", item && !item.get('checked') ? 0 : 1);
+
+            if (this.chLocalFonts && DE.LocalFonts) {
+                var localFontsEnabled = this.chLocalFonts.isChecked();
+                if (localFontsEnabled !== DE.LocalFonts.isEnabled()) {
+                    DE.LocalFonts.setEnabled(localFontsEnabled).catch(function () {
+                        me.chLocalFonts.setValue(DE.LocalFonts.isEnabled());
+                        Common.UI.warning({
+                            title: me.notcriticalErrorTitle,
+                            msg: me.txtLocalFontsFail,
+                            buttons: ['ok']
+                        });
+                    });
+                }
+            }
+
             Common.localStorage.setItem("de-settings-unit", this.cmbUnit.getValue());
             if (this.mode.isEdit && (this.mode.canChangeCoAuthoring || !Common.Utils.InternalSettings.get("de-settings-coauthmode")))
                 Common.localStorage.setItem("de-settings-autosave", this.chAutosave.isChecked() ? 1 : 0);
@@ -1371,7 +1410,10 @@ define([], function () {
         strTabStyle: 'Tab style',
         textFill: 'Fill',
         textLine: 'Line',
-        txtAppearance: 'Appearance'
+        txtAppearance: 'Appearance',
+        txtLocalFonts: 'Use local fonts to speed up loading (experimental)',
+        txtLocalFontsHint: 'Requires Chrome/Edge over HTTPS or localhost. Reopen the document after enabling; falls back to server fonts when no match.',
+        txtLocalFontsFail: 'Unable to access local fonts. Check browser permission; server fonts will be used.'
     }, DE.Views.FileMenuPanels.Settings || {}));
 
     DE.Views.FileMenuPanels.CreateNew = Common.UI.BaseView.extend(_.extend({

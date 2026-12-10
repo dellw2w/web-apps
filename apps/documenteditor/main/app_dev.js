@@ -275,6 +275,7 @@ require([
                     'documenteditor/main/app/view/AiWritingDialog',
                     'documenteditor/main/app/view/AiSettingsDialog',
                     'documenteditor/main/app/view/AiProofreadPanel',
+                    'documenteditor/main/app/view/LocalFonts',
                     'documenteditor/main/app/view/PageSizeDialog',
                     'documenteditor/main/app/view/CustomColumnsDialog',
                     'documenteditor/main/app/view/ListSettingsDialog',

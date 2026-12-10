@@ -61,6 +61,7 @@ define([
     'common/main/lib/view/UserNameDialog',
     'common/main/lib/component/RadioBox',
     'documenteditor/main/app/view/AiAutocomplete',
+    'documenteditor/main/app/view/LocalFonts',
 ], function () {
     'use strict';
 
@@ -206,6 +207,10 @@ define([
                 Common.UI.HintManager.init(this.api);
                 Common.UI.Themes.init(this.api);
                 Common.Controllers.LaunchController.init(this.api);
+
+                // 本机字体按需注入 provider，开关关闭或不可用时行为与原来完全一致
+                if (DE.LocalFonts)
+                    DE.LocalFonts.init();
 
                 if (this.api){
                     this.api.SetDrawingFreeze(true);

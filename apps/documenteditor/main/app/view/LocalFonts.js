@@ -339,6 +339,23 @@ define([], function () { 'use strict';
             }, 100);
     }
 
+    function clearCache() {
+        blobPromises = {};
+        return openDb().then(function (db) {
+            if (!db)
+                return;
+            return new Promise(function (resolve) {
+                try {
+                    var tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.oncomplete = tx.onerror = tx.onabort = function () { resolve(); };
+                    tx.objectStore(STORE_NAME).clear();
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }).catch(function () {});
+    }
+
     function setEnabled(value) {
         if (!value) {
             enabled = false;
@@ -351,9 +368,10 @@ define([], function () { 'use strict';
         if (!isSupported())
             return Promise.reject(new Error('unsupported'));
 
-        // 重新启用时清空内存索引，强制重新扫描
-        blobPromises = {};
-        return scan(true).then(function (index) {
+        // 重新启用时清空旧缓存，确保读取到最新的本机字体
+        return clearCache().then(function () {
+            return scan(true);
+        }).then(function (index) {
             if (!index)
                 throw new Error('denied');
             enabled = true;
@@ -383,17 +401,7 @@ define([], function () { 'use strict';
         setEnabled: setEnabled,
         isEnabled: function () { return enabled; },
         isSupported: isSupported,
-        clearCache: function () {
-            blobPromises = {};
-            return openDb().then(function (db) {
-                if (!db)
-                    return;
-                try {
-                    var tx = db.transaction(STORE_NAME, 'readwrite');
-                    tx.objectStore(STORE_NAME).clear();
-                } catch (e) {}
-            });
-        },
+        clearCache: clearCache,
         _resolve: resolveFont
     };
 

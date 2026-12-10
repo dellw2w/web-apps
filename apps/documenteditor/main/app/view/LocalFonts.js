@@ -186,7 +186,10 @@ define([], function () { 'use strict';
             fontIndex = buildIndex(fonts || []);
             scanFinished = true;
             return fontIndex;
-        }).catch(function () {
+        }).catch(function (e) {
+            // 便于排查权限策略/用户拒绝等问题，具体原因输出到控制台
+            if (window.console && console.warn)
+                console.warn('[LocalFonts] queryLocalFonts failed:', e);
             if (generation === scanGeneration) {
                 scanPromise = null;
                 scanFinished = true;

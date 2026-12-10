@@ -1299,7 +1299,8 @@
         iframe.allowFullscreen = true;
         iframe.setAttribute("allowfullscreen",""); // for IE11
         iframe.setAttribute("onmousewheel",""); // for Safari on Mac
-        iframe.setAttribute("allow", "autoplay; camera; microphone; display-capture;");
+        // local-fonts 需要显式委托给编辑器 iframe，否则跨域 iframe 内会被 Permissions Policy 拒绝
+        iframe.setAttribute("allow", "autoplay; camera; microphone; display-capture; local-fonts;");
 
 		if (config.type == "mobile")
 		{

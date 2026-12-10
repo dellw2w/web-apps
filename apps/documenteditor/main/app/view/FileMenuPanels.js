@@ -1413,7 +1413,7 @@ define([], function () {
         txtAppearance: 'Appearance',
         txtLocalFonts: 'Use local fonts to speed up loading (experimental)',
         txtLocalFontsHint: 'Requires Chrome/Edge over HTTPS or localhost. Reopen the document after enabling; falls back to server fonts when no match.',
-        txtLocalFontsFail: 'Unable to access local fonts. Check browser permission; server fonts will be used.'
+        txtLocalFontsFail: 'Unable to access local fonts. Allow the "Local fonts" permission in the site settings and try again; server fonts will be used.'
     }, DE.Views.FileMenuPanels.Settings || {}));
 
     DE.Views.FileMenuPanels.CreateNew = Common.UI.BaseView.extend(_.extend({

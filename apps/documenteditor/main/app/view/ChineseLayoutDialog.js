@@ -612,7 +612,13 @@ define([], function () { 'use strict';
         getCharsFromCharSpace: function() {
             var textWpt = this.getTextWidthMM() * 72 / 25.4;
             var charSpace = this.gridCharSpace || 0;
-            var pitch = this.getGridFontSize() + charSpace / 4096;
+            var nFontSize = this.getGridFontSize();
+            var pitch = nFontSize + charSpace / 4096;
+
+            // WPS 模板把压缩量写成正值，这里按压缩处理，显示与 WPS 一致的每行字数
+            if (charSpace > 0 && (charSpace / 4096) <= nFontSize / 4)
+                pitch = nFontSize - charSpace / 4096;
+
             if (textWpt <= 0 || !(pitch > 0.001))
                 return 28;
 
@@ -626,7 +632,15 @@ define([], function () { 'use strict';
                 return this.gridCharSpace || 0;
 
             // w:charSpace 以 1/4096 磅为单位
-            return Math.round((textWpt / nChars - this.getGridFontSize()) * 4096);
+            var nValue = Math.round((textWpt / nChars - this.getGridFontSize()) * 4096);
+
+            // 跟随文档原有的符号约定：已有负值（Word 生成）继续写负值；
+            // 已有正值或新建网格写正值，与产品自带的公文模板一致。
+            // WPS 用正值表示压缩，写回负值会让 WPS 打开后字符网格失效。
+            if (!(this.gridCharSpace < 0) && nValue < 0)
+                nValue = -nValue;
+
+            return nValue;
         },
 
         updateGridChars: function() {

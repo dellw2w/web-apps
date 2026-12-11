@@ -5,12 +5,12 @@
  * 面板负责问题列表、定位与替换；替换仍走 sdkjs 的校对 API。
  */
 
+// 说明：本文件会被打包进延迟加载包 app_pack.js，该包的构建配置（build/documenteditor.json
+// 的 postload）只映射 text 插件，不解析 jquery/underscore/backbone；因此这里不声明这三个
+// AMD 依赖，直接使用主包已注入的全局 $、_、Backbone（与 MailMergeEmailDlg 等一致）。
 define([
-    'jquery',
-    'underscore',
-    'backbone',
     'documenteditor/main/app/view/AiClient'
-], function ($, _, Backbone, AiClient) { 'use strict';
+], function (AiClient) { 'use strict';
 
     function escapeHtml(value) {
         return String(null === value || undefined === value ? '' : value)

@@ -311,12 +311,10 @@ define([], function () { 'use strict';
             else
                 this.properties.put_DocGridLinePitch(bLinesChanged ? this.getLinePitchFromLines() : this.gridLinePitch);
 
-            // 字符网格统一写 WPS 的正值约定（压缩量为正）：产品自带公文模板都是这种写法，
-            // 负值会让 WPS 打开后字符网格失效；已存成负值的文档在这里也能被修复
             if (2 === gridType)
-                this.properties.put_DocGridCharSpace(Math.abs(bCharsChanged ? this.getCharSpaceFromChars() : (this.gridCharSpace || 0)));
+                this.properties.put_DocGridCharSpace(bCharsChanged ? this.getCharSpaceFromChars() : this.gridCharSpace);
             else
-                this.properties.put_DocGridCharSpace(Math.abs(this.gridCharSpace || 0));
+                this.properties.put_DocGridCharSpace(this.gridCharSpace);
             // 只有用户实际改过字体/字号（或点了“公文版心”预设）才写回；
             // 未改动时写 undefined，避免把正文样式的值覆盖到文档默认文本属性上，导致正文变化。
             var bApplyTextPr = !!this._applyGridTextPr,
@@ -614,13 +612,7 @@ define([], function () { 'use strict';
         getCharsFromCharSpace: function() {
             var textWpt = this.getTextWidthMM() * 72 / 25.4;
             var charSpace = this.gridCharSpace || 0;
-            var nFontSize = this.getGridFontSize();
-            var pitch = nFontSize + charSpace / 4096;
-
-            // WPS 模板把压缩量写成正值，这里按压缩处理，显示与 WPS 一致的每行字数
-            if (charSpace > 0 && (charSpace / 4096) <= nFontSize / 4)
-                pitch = nFontSize - charSpace / 4096;
-
+            var pitch = this.getGridFontSize() + charSpace / 4096;
             if (textWpt <= 0 || !(pitch > 0.001))
                 return 28;
 
@@ -633,9 +625,8 @@ define([], function () { 'use strict';
             if (textWpt <= 0)
                 return this.gridCharSpace || 0;
 
-            // w:charSpace 以 1/4096 磅为单位。统一写 WPS 的正值约定（压缩量为正），
-            // 与产品自带的公文模板一致；写负值会让 WPS 打开后字符网格失效
-            return Math.abs(Math.round((textWpt / nChars - this.getGridFontSize()) * 4096));
+            // w:charSpace 以 1/4096 磅为单位
+            return Math.round((textWpt / nChars - this.getGridFontSize()) * 4096);
         },
 
         updateGridChars: function() {

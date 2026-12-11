@@ -4553,5 +4553,8 @@
   "DE.Views.TwoLinesInOneDialog.textBracketSquare": "方括號",
   "DE.Views.TwoLinesInOneDialog.textBracketAngle": "尖括號",
   "DE.Views.TwoLinesInOneDialog.textBracketCurly": "花括號",
-  "DE.Views.LeftMenu.tipHistory": "Version History"
+  "DE.Views.LeftMenu.tipHistory": "Version History",
+  "DE.Views.FileMenuPanels.Settings.txtLocalFonts": "Use local fonts to speed up loading (experimental)",
+  "DE.Views.FileMenuPanels.Settings.txtLocalFontsHint": "Requires Chrome/Edge over HTTPS or localhost. Reopen the document after enabling; falls back to server fonts when no match.",
+  "DE.Views.FileMenuPanels.Settings.txtLocalFontsFail": "Unable to access local fonts. Allow the \"Local fonts\" permission in the site settings and try again; server fonts will be used."
 }

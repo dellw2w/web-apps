@@ -4537,5 +4537,20 @@
   "DE.Views.ChineseLayoutDialog.textPageNum": "Page number",
   "DE.Views.ChineseLayoutDialog.textOfficialPageNum": "Insert official page number (— 1 —)",
   "DE.Views.ChineseLayoutDialog.textOfficialDocumentPreset": "Official layout (22 × 28)",
-  "DE.Views.LeftMenu.tipHistory": "Version History"
+  "DE.Views.LeftMenu.tipHistory": "Version History",
+  "DE.Views.FileMenuPanels.Settings.txtLocalFonts": "Use local fonts to speed up loading (experimental)",
+  "DE.Views.FileMenuPanels.Settings.txtLocalFontsHint": "Requires Chrome/Edge over HTTPS or localhost. Reopen the document after enabling; falls back to server fonts when no match.",
+  "DE.Views.FileMenuPanels.Settings.txtLocalFontsFail": "Unable to access local fonts. Allow the \"Local fonts\" permission in the site settings and try again; server fonts will be used.",
+  "DE.Views.Toolbar.tipTwoLinesInOne": "Two lines in one",
+  "DE.Views.TwoLinesInOneDialog.textTitle": "Two lines in one",
+  "DE.Views.TwoLinesInOneDialog.textEnable": "Enable two lines in one",
+  "DE.Views.TwoLinesInOneDialog.textText": "Text",
+  "DE.Views.TwoLinesInOneDialog.textBrackets": "Brackets",
+  "DE.Views.TwoLinesInOneDialog.textPreview": "Preview",
+  "DE.Views.TwoLinesInOneDialog.textEmptyPreview": "No preview",
+  "DE.Views.TwoLinesInOneDialog.textBracketNone": "None",
+  "DE.Views.TwoLinesInOneDialog.textBracketRound": "Parentheses",
+  "DE.Views.TwoLinesInOneDialog.textBracketSquare": "Square brackets",
+  "DE.Views.TwoLinesInOneDialog.textBracketAngle": "Angle brackets",
+  "DE.Views.TwoLinesInOneDialog.textBracketCurly": "Braces"
 }

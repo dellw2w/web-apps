@@ -306,10 +306,14 @@ define([], function () { 'use strict';
                 bLinesChanged = (undefined !== this._initialGridLines && nLines !== this._initialGridLines),
                 bCharsChanged = (undefined !== this._initialGridChars && nChars !== this._initialGridChars);
 
+            var nEffectiveLinePitch = (0 === gridType)
+                ? this.gridLinePitch
+                : (bLinesChanged ? this.getLinePitchFromLines() : this.gridLinePitch);
+
             if (0 === gridType)
                 this.properties.put_DocGridLinePitch(this.gridLinePitch);
             else
-                this.properties.put_DocGridLinePitch(bLinesChanged ? this.getLinePitchFromLines() : this.gridLinePitch);
+                this.properties.put_DocGridLinePitch(nEffectiveLinePitch);
 
             if (2 === gridType)
                 this.properties.put_DocGridCharSpace(bCharsChanged ? this.getCharSpaceFromChars() : this.gridCharSpace);
@@ -326,17 +330,53 @@ define([], function () { 'use strict';
             this.properties.put_DocGridFontName(bFontChanged ? sGridFontName : undefined);
             this.properties.put_DocGridFontSize((bSizeChanged && nGridFontSize > 0) ? nGridFontSize : undefined);
 
-            // 启用网格时，Word 只有在单倍行距下才会对齐到网格。
-            // 这里统一把各段落的“多倍/自动”行距规范为单倍（保留固定值/最小值），
-            // 否则只改文档默认值，带样式的段落不会跟随，看起来就是“设置不生效”。
+            // 启用网格时：多倍/自动行距统一规范为单倍；
+            // 正文段落的固定值/最小值对齐到网格行距的整数倍（行距类型不变），
+            // 否则 WPS/Word 打开时固定行距的段落不吸附网格，看起来就是“网格没生效”。
             if (0 !== gridType)
-                this.applySingleLineSpacing(true);
+                this.applySingleLineSpacing(true, nEffectiveLinePitch);
             this._applySingleLineToAll = false;
 
             this.api.asc_SetSectionProps(this.properties);
         },
 
-        applySingleLineSpacing: function(bForceAll) {
+        // 是否是“正文段落”：用于决定是否把固定行距对齐到网格行距。
+        // 排除表格单元格、页眉页脚，以及居中/右对齐或加粗的段落（版头、标题、发文字号、落款等要素）。
+        isBodyParagraph: function(oParagraph) {
+            if (!oParagraph || !oParagraph.Get_CompiledPr2)
+                return false;
+
+            if (oParagraph.IsTableCellContent && oParagraph.IsTableCellContent())
+                return false;
+
+            var oParent = oParagraph.Parent;
+            if (oParent && oParent.IsHdrFtr && oParent.IsHdrFtr())
+                return false;
+
+            var oCompiled = null;
+            try { oCompiled = oParagraph.Get_CompiledPr2(false); } catch (e) { oCompiled = null; }
+            if (!oCompiled)
+                return false;
+
+            var oParaPr = oCompiled.ParaPr || null;
+            if (oParaPr)
+            {
+                // 兜底数值：AscCommon 未加载时也能正确排除居中/右对齐
+                var nCenter = (undefined !== AscCommon.align_Center) ? AscCommon.align_Center : 1,
+                    nRight  = (undefined !== AscCommon.align_Right) ? AscCommon.align_Right : 2;
+
+                if (oParaPr.Jc === nCenter || oParaPr.Jc === nRight)
+                    return false;
+            }
+
+            // 标题、红头等要素通常加粗，正文不加粗
+            if (oCompiled.TextPr && oCompiled.TextPr.Bold)
+                return false;
+
+            return true;
+        },
+
+        applySingleLineSpacing: function(bForceAll, nLinePitchTwips) {
             var oLogicDocument = (this.api && this.api.WordControl) ? this.api.WordControl.m_oLogicDocument : null;
             var oStyles = oLogicDocument ? oLogicDocument.Styles : null;
             if (!oStyles || !oStyles.Get_DefaultParaPr || !oStyles.Set_DefaultParaPr)
@@ -351,6 +391,11 @@ define([], function () { 'use strict';
                 oNewParaPr.Spacing = new AscWord.ParaSpacing();
             oNewParaPr.Spacing.Line     = 1;
             oNewParaPr.Spacing.LineRule = Asc.linerule_Auto;
+
+            // 网格行距（mm）：w:docGrid/@linePitch 以 twip 为单位
+            var nPitchTwips = (undefined !== nLinePitchTwips && null !== nLinePitchTwips)
+                ? nLinePitchTwips : this.gridLinePitch;
+            var nGridPitchMM = (nPitchTwips > 0) ? (nPitchTwips * 25.4 / 1440) : 0;
 
             // 把默认段落格式和逐段直接行距放进同一个历史点。
             // 否则在自动保存之后直接调用 Set_DefaultParaPr 会触发 changesError，
@@ -373,11 +418,29 @@ define([], function () { 'use strict';
                         if (bForceAll && oParagraph.Set_Spacing)
                         {
                             // 固定值/最小值常被用来精确控制版头、表格行高等高度（模板里大量使用），
-                            // 由网格预设强行改成单倍会改变行高甚至裁字，因此只规范化“多倍行距”。
+                            // 不能强行改成单倍（会改变行高甚至裁字）；对正文段落改为
+                            // 把固定值对齐到网格行距的整数倍——行距类型不变，
+                            // WPS/Word 打开时行高同样等于网格行距，文档网格才真正生效。
                             var oDirectSpacing = oParagraph.Pr ? oParagraph.Pr.Spacing : null,
                                 nLineRule = oDirectSpacing ? oDirectSpacing.LineRule : undefined;
-                            if (nLineRule !== Asc.linerule_Exact && nLineRule !== Asc.linerule_AtLeast)
+
+                            if (nLineRule === Asc.linerule_Exact || nLineRule === Asc.linerule_AtLeast)
+                            {
+                                var nCurLine = oDirectSpacing.Line || 0;
+                                if (nGridPitchMM > 0.01 && nCurLine > 0 && this.isBodyParagraph(oParagraph))
+                                {
+                                    // 向上取整到整格，避免把已有的行高改小导致文字被裁
+                                    var nRows = Math.max(1, Math.ceil(nCurLine / nGridPitchMM - 0.02));
+                                    var nNewLine = nRows * nGridPitchMM;
+
+                                    if (Math.abs(nNewLine - nCurLine) > 0.05)
+                                        oParagraph.Set_Spacing({Line : nNewLine, LineRule : nLineRule}, false);
+                                }
+                            }
+                            else
+                            {
                                 oParagraph.Set_Spacing({Line : 1, LineRule : Asc.linerule_Auto}, false);
+                            }
                         }
                         if (oParagraph.Recalc_CompiledPr)
                             oParagraph.Recalc_CompiledPr();
